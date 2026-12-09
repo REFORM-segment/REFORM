@@ -34,6 +34,7 @@ from reform.data import COLUMNS, SOURCES  # noqa: E402
 from reform.stats import (  # noqa: E402
     TARGETS,
     bootstrap_ci,
+    dataset_bootstrap,
     dataset_level,
     holm,
     means,
@@ -198,6 +199,8 @@ def main(argv=None) -> int:
                  "signflip": {"reform_better": [d for d in COLUMNS if hf[d]["significant_holm_0.05"] and A[d].mean() > B[d].mean()],
                               "medclipseg_better": [d for d in COLUMNS if hf[d]["significant_holm_0.05"] and A[d].mean() < B[d].mean()]}}  # fmt: skip
     N["datasets_as_unit_mean10"] = dataset_level(A, B, TARGETS, a.margin)
+    dbs = dataset_bootstrap(A, B, TARGETS)
+    N["datasets_as_unit_bootstrap_mean10"] = {"ci95": [round(x, 1) for x in dbs["ci95"]], "detail": dbs}
     md += ["## Paired comparison with the MedCLIPSeg re-run (REFORM - MedCLIPSeg, Dice points)", "",
            f"mean10 {full['mean_targets']}", f"mean14 {full['mean_all_sets']}", ""]
 

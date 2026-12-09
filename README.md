@@ -43,7 +43,7 @@ Reproduce the paper (details and tolerances in `docs/reproducibility.md`):
 
 | level | what is recomputed | needs | time |
 |---|---|---|---|
-| `python scripts/paper_tables.py --check` | every table, statistic and result number of the paper (474 values) from `reference/` | nothing | 1 min |
+| `python scripts/paper_tables.py --check` | every table, statistic and result number of the paper (476 values) from `reference/` | nothing | 1 min |
 | `python scripts/paper_figures.py` | the paper's data figures, from `reference/` | nothing | 1 min |
 | `python scripts/data_tables.py --check` | the data appendix (dataset sizes, empty masks, clue shares) | data | 5 min |
 | `make reproduce-eval` | ensemble, decision layer, evaluation, tables, from the released maps | data, released maps | ~15 min CPU |

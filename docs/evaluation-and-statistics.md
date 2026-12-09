@@ -30,8 +30,10 @@ Writes `decisions.json`, `per_image_dsc.csv.gz` (columns `dataset, variant, stem
   with Holm correction over the 14 test sets (`holm`, `signflip_p`).
 * **Sensitivity**: without CVC-300 (9 targets / 13 sets) and without test images that copy source training or
   validation images (`reference/duplicate_pairs.csv`).
-* **Datasets as the unit** (`dataset_level`): t interval of the mean per-dataset difference and a random-effects
-  estimate. The paper's interval for this analysis ([−2.0, +3.5] on mean 10) came from an independent re-analysis
-  outside this repository; this code gives [−2.15, +3.61] (t) and [−2.02, +3.63] (random effects, Hartung-Knapp).
+* **Datasets as the resampling unit** (`dataset_bootstrap`): two-stage bootstrap of the mean per-dataset difference
+  on the ten targets; each of 10,000 draws (seed 0) resamples the datasets and then the images within each drawn
+  dataset. It gives [−1.98, +3.50], the paper's [−2.0, +3.5]; the bounds move by about 0.05 between seeds.
+  `dataset_level` adds a t interval of the mean per-dataset difference ([−2.15, +3.61]) and a random-effects
+  estimate ([−2.02, +3.63], Hartung-Knapp).
 
 All intervals cover the sampling of test images only; each method was trained with one seed.
