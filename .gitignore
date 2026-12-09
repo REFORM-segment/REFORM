@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data, model files and outputs (never committed)
+data/
+artifacts/
+runs/
+results/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.zip
