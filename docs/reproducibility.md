@@ -34,6 +34,7 @@ checked against that code and against the stored results, on CPU, with the envir
 | VLM weights | the encoder fingerprints recorded during training are reproduced (see `models.md`) |
 | Duplicate check | `reference/duplicate_pairs.csv` reproduced exactly |
 | Released checkpoints | every tensor identical to the checkpoints that produced the results |
+| `reform cache` + `reform predict` on CPU with a released plug-in and its policy (Open-PMC-CLIP, 3 UDIAT test images) | same prompt choice and patch count; presence within 1e-7; maps within 1/255 of the stored GPU maps |
 
 Not re-run for this release: training and prediction on a GPU with this code. The equivalence of training and
 prediction was established component by component on CPU, as listed above.
@@ -52,7 +53,8 @@ prediction was established component by component on CPU, as listed above.
    the reference cache.
 4. **Position embeddings resampled on CPU vs GPU.** BiomedCLIP, Open-PMC-CLIP and PubMedCLIP resample their position
    embeddings to 352 px on the device they are loaded on; bicubic resampling on CPU and GPU differs in the last bits.
-   Prediction on CPU therefore differs slightly from prediction on a GPU.
+   Prediction on CPU therefore differs slightly from prediction on a GPU (by at most 1/255 in the maps of the check
+   above).
 5. **MedCLIPSeg re-run.** MedCLIPSeg averages 30 stochastic forward passes with a fixed seed; other GPU types may
    change per-image values in the last digit.
 
