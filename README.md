@@ -28,7 +28,7 @@ values, ablations and sensitivity analyses are in `docs/results.md`.
 ## Quick start
 
 ```bash
-git clone https://github.com/REFORM-seg/REFORM.git && cd REFORM
+git clone https://github.com/REFORM-segment/REFORM.git && cd REFORM
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements/lock-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu   # or lock-cu128.txt on a GPU
 pip install -e . --no-deps
@@ -81,7 +81,17 @@ are not redistributed. Third-party components: `THIRD_PARTY_NOTICES.md`.
 
 ## Citation
 
-See `CITATION.cff`.
+```bibtex
+@misc{miri2026reform,
+  title  = {{REFORM}: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision-Language Segmentation},
+  author = {Miri, Tahir and Abdullazade, Arhun and Machiraju, Gautam and Koyejo, Sanmi and Lippert, Christoph},
+  year   = {2026},
+  note   = {Submitted to Medical Imaging with Deep Learning (MIDL) 2027},
+  url    = {https://github.com/REFORM-segment/REFORM}
+}
+```
+
+The same information is in `CITATION.cff`.
 
 ## Maintainers
 

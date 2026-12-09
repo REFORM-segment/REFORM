@@ -2,7 +2,7 @@
 # Every file is listed with its sha256 in reference/artifacts_sha256.txt.
 version: v1.0.0
 huggingface:
-  repo: REFORM-seg/REFORM          # model repository on the Hugging Face Hub
+  repo: REFORM-segment/REFORM      # model repository on the Hugging Face Hub
   revision: main
 zenodo:
   doi: null                          # filled in when the record is published

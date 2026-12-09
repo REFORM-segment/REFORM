@@ -13,6 +13,9 @@ Semantic versioning. Record every change in `CHANGELOG.md`. For a release: updat
 and `src/reform/__init__.py`, tag `vX.Y.Z`, create a GitHub release (Zenodo archives it automatically). New trained
 files get new archive names and checksums; never overwrite released files.
 
+When the paper is published, change `preferred-citation` in `CITATION.cff` (type `conference-paper`, venue,
+year) and the BibTeX entry in `README.md` to the published version.
+
 ## Updating dependencies
 
 The lock files pin the environment in which every result was verified; do not update them for convenience. If an

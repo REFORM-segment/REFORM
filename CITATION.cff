@@ -5,14 +5,41 @@ type: software
 version: 1.0.0
 date-released: "2026-12-11"
 license: Apache-2.0
-repository-code: "https://github.com/REFORM-seg/REFORM"
+repository-code: "https://github.com/REFORM-segment/REFORM"
 authors:
-  - name: "The REFORM authors"
+  - given-names: Tahir
+    family-names: Miri
+    affiliation: "Hasso Plattner Institute, Potsdam, Germany"
+  - given-names: Arhun
+    family-names: Abdullazade
+    affiliation: "Middle East Technical University, Ankara, Türkiye"
+  - given-names: Gautam
+    family-names: Machiraju
+    affiliation: "Stanford University, Stanford, CA, USA"
+  - given-names: Sanmi
+    family-names: Koyejo
+    affiliation: "Stanford University, Stanford, CA, USA"
+  - given-names: Christoph
+    family-names: Lippert
+    affiliation: "Hasso Plattner Institute, Potsdam, Germany"
 preferred-citation:
-  type: conference-paper
+  type: unpublished
   title: "REFORM: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision-Language Segmentation"
   authors:
-    - name: "The REFORM authors"
-  conference:
-    name: "Medical Imaging with Deep Learning (MIDL)"
-  year: 2027
+    - given-names: Tahir
+      family-names: Miri
+      affiliation: "Hasso Plattner Institute, Potsdam, Germany"
+    - given-names: Arhun
+      family-names: Abdullazade
+      affiliation: "Middle East Technical University, Ankara, Türkiye"
+    - given-names: Gautam
+      family-names: Machiraju
+      affiliation: "Stanford University, Stanford, CA, USA"
+    - given-names: Sanmi
+      family-names: Koyejo
+      affiliation: "Stanford University, Stanford, CA, USA"
+    - given-names: Christoph
+      family-names: Lippert
+      affiliation: "Hasso Plattner Institute, Potsdam, Germany"
+  year: 2026
+  notes: "Submitted to Medical Imaging with Deep Learning (MIDL) 2027."
