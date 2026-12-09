@@ -1,0 +1,4 @@
+# Ablation: train without clue dropout (the word-dropout paraphrases are kept).
+train:
+  text:
+    clue_dropout: null

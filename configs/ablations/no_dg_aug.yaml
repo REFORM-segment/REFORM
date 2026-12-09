@@ -1,0 +1,3 @@
+# Ablation: train without the modality-specific augmentation (all other settings unchanged).
+train:
+  dg_aug: null

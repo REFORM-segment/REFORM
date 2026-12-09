@@ -1,0 +1,6 @@
+# Variant: encoders at their native input size (224 px; position embeddings are not resampled).
+# Train, learn the patch policies and predict with this override; everything else is unchanged.
+encoder:
+  size: 224
+segmentator:
+  size: 224

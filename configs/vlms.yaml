@@ -1,0 +1,42 @@
+# Pinned frozen VLMs. Every file is downloaded at the given revision and checked against its sha256
+# (scripts/download_vlms.py; reform.encoders). Licences are those stated by the model authors.
+
+text_model:  # BiomedBERT tokenizer/config used by the BiomedCLIP, Open-PMC-CLIP and UniMed-CLIP text towers
+  repo: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract
+  revision: d673b8835373c6fa116d6d8006b33d48734e305d
+
+biomedclip:
+  repo: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+  revision: 9f341de24bfb00180f1b847274256e9b65a3a32e
+  filename: open_clip_pytorch_model.bin
+  sha256: 52cc993c5c5ff962bd0c60931874bc001e7e9b41666a385530f4a036294576be
+  licence: MIT
+
+open_pmc_clip:
+  repo: vector-institute/open-pmc-clip
+  revision: 7fe339b550c41624df2077e8045104aae374cc9b
+  filename: OPEN_PMC_CLIP.ckpt
+  sha256: e48869472550a7c80430f0d6bf7e2f71f2af59adfdcd2629250fec57818e5c94
+  architecture:  # the checkpoint's towers are BiomedCLIP's open_clip towers
+    repo: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+    revision: 9f341de24bfb00180f1b847274256e9b65a3a32e
+  licence: MIT
+
+pubmedclip:
+  repo: sarahESL/PubMedCLIP
+  revision: c5885a5c0ba8ac8d86341e57c8466e49783874c1
+  filename: PubMedCLIP_ViT32.pth
+  sha256: 56d244ea2e547b59fd0357eb17d481240eeb21590e5bae2c91ea0a55de82d9c6
+  licence: see the model card (stated as "cc")
+
+unimed_clip:
+  repo: UzairK/unimed-clip-vit-b16
+  revision: 84a67cb0331b511b630136e4878beaa5a3fdc657
+  filename: unimed-clip-vit-b16.pt
+  sha256: bfdce18ca2473c56717d114f838d9fbd1601f3a4ca398d0e40d92f662a2f2842
+  text_model: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract
+  context_length: 256
+  embed_dim: 512
+  mean: [0.48145466, 0.4578275, 0.40821073]  # the authors' get_mean_std()
+  std: [0.26862954, 0.26130258, 0.27577711]
+  licence: CC-BY-NC-4.0 (non-commercial research use)

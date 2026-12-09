@@ -1,0 +1,14 @@
+# Variant (not kept): fusion constants and ensemble weights chosen per modality on source validation data
+# (FIT/CHECK halves). Each member is predicted with these constants (reform predict --sigma-g --lambda-sp
+# --sp-segments) and ensembled with these weights (reform ensemble --weights <this file's weights as JSON>).
+# Result: 79.71 / 82.32 against 79.74 / 82.33 for the final method (docs/ablations.md).
+constants:
+  BUSI: {sigma_g: 0.1, lambda_sp: 0.2, sp_segments: 200}
+  Kvasir: {sigma_g: 0.05, lambda_sp: 1.0, sp_segments: 50}
+  BTMRI: {sigma_g: 0.1, lambda_sp: 1.0, sp_segments: 400}
+  ISIC: {sigma_g: 0.1, lambda_sp: 1.0, sp_segments: 50}
+weights:
+  BUSI: {biomedclip: 0.25, open_pmc_clip: 0.25, unimed_clip: 0.25, pubmedclip: 0.25}
+  Kvasir: {biomedclip: 0.333333333, open_pmc_clip: 0.25, unimed_clip: 0.25, pubmedclip: 0.166666667}
+  BTMRI: {biomedclip: 0.285714286, open_pmc_clip: 0.428571429, unimed_clip: 0.142857143, pubmedclip: 0.142857143}
+  ISIC: {biomedclip: 0.25, open_pmc_clip: 0.25, unimed_clip: 0.25, pubmedclip: 0.25}

@@ -1,0 +1,25 @@
+# The benchmark data: MedCLIPSeg's distribution of the 14 datasets (licence CC-BY-NC-4.0).
+# scripts/download_data.py downloads the zips at this revision, checks each sha256 and unpacks them into
+# REFORM_DATA_ROOT (default data/medclipseg). These are the exact files used for every result.
+repo: TahaKoleilat/MedCLIPSeg
+repo_type: dataset
+revision: b52c8f576b60f3687b8acc7a08fa45080163ee79
+licence: CC-BY-NC-4.0
+zips:
+  BUSI: 9834ca234a11fc20422f1d7060d830387a9bdf7304f4dcaa91dff0538b988543
+  BUSBRA: c177b7f693f6e8f0f686599d500fa2a550055e88d536f49d9893432920e7f569
+  BUSUC: 1b93c48a34678f17643fa4fa6808c66b983644106d192b83d4e62f1c8282e849
+  BUID: 03c6850dfb5726054c411c5941e542de345298dfe48a17a7992c6b9d9340b24a
+  UDIAT: 1e5ba4c97e7d7a284067965d2333cac276583f80ca7000bc5268dbc4bbcb92d0
+  Kvasir: 4b3bd0e07c033ec9be3f9b4b9504d8b4ed1921834427ddb8071e61d17655bb17
+  ColonDB: e14bd49b2b75cc9c22d59119be7f03ccaae91d0ecf01165c40e984b10fbdfa3f
+  ClinicDB: a7f2371271c5bd636f19907fe7dca2eab1eaea8251e9aae93a30183a49484351
+  CVC300: 9780f77a7c4efa147697bfeecc6d1db76e8e1f82be8d9016089e4d321e715aab
+  BKAI: 13ab27180fbe4765456daf00130dddfa36746cc7acc983b03f6c65fd8f5ca80b
+  BTMRI: b9a6cf13d7593ee500941772883f49edb665f11bb63645c8f16f16f6e5eba70a
+  BRISC: 6cc212ba783df58eb4e18ff86c59a0597d52f28181b400243cbd3d4cb1381726
+  ISIC: 759e0b1c0655b511485034d88525e7982a8401e5fb068c7e962a69063b86f5b7
+  UWaterlooSkinCancer: 4a659dd11196ab3a2d13a6d7429bdcda0a9d3ce3c8b19fafa5dddfe4d04d1d6b
+# Number of test images per dataset (3,648 in total).
+test_images: {BUSI: 78, BUSBRA: 282, BUSUC: 122, BUID: 35, UDIAT: 25, Kvasir: 100, ColonDB: 360, ClinicDB: 61,
+              CVC300: 60, BKAI: 100, BTMRI: 1005, BRISC: 1000, ISIC: 379, UWaterlooSkinCancer: 41}

@@ -1,0 +1,6 @@
+# Variant: a larger plug-in (width 384, 12 heads, wider decoder and pixel stem).
+model:
+  d: 384
+  heads: 12
+  dec_ch: [256, 128, 64, 64]
+  stem_ch: 64

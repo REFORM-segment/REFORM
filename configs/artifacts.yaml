@@ -1,0 +1,11 @@
+# Released files of REFORM v1.0.0 (licence CC-BY-NC-4.0, see LICENSE-ARTIFACTS.md).
+# Every file is listed with its sha256 in reference/artifacts_sha256.txt.
+version: v1.0.0
+huggingface:
+  repo: REFORM-seg/REFORM          # model repository on the Hugging Face Hub
+  revision: main
+zenodo:
+  doi: null                          # filled in when the record is published
+archives:
+  checkpoints: reform_checkpoints_v1.0.0.zip   # 16 plug-ins x {best, last} + training logs (688 MB)
+  predictions: reform_predictions_v1.0.0.zip   # fused maps of the 4 plug-ins, the ensemble and the reliability ablation (750 MB)

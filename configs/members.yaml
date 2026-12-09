@@ -1,0 +1,22 @@
+# The four plug-ins of the final REFORM ensemble (equal weights).
+# n_fuse: number of fusion blocks, chosen per VLM on source validation data (it changed the
+#   validation Dice by at most 0.6 points).
+# policy_constraints: restrictions of the patch-policy search per source dataset
+#   (min/max mean number of patches per image; exclude_default drops the fixed default policy).
+members:
+  biomedclip:
+    vlm: biomedclip
+    n_fuse: 2
+    policy_constraints:
+      BTMRI: {min_patches: 48, max_patches: 96, exclude_default: true}
+  open_pmc_clip:
+    vlm: open_pmc_clip
+    n_fuse: 4
+  unimed_clip:
+    vlm: unimed_clip
+    n_fuse: 4
+    policy_constraints:
+      BTMRI: {min_patches: 48, max_patches: 96, exclude_default: true}
+  pubmedclip:
+    vlm: pubmedclip
+    n_fuse: 2
