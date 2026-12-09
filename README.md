@@ -13,6 +13,9 @@ PubMedCLIP.
 This repository contains the complete code of the final method, the pinned environment, the released trained
 plug-ins and maps, and scripts that regenerate every table and number of the paper.
 
+Released trained plug-ins and maps (CC-BY-NC-4.0): [Hugging Face Hub](https://huggingface.co/REFORM-segment/REFORM)
+and [Zenodo, doi:10.5281/zenodo.25025615](https://doi.org/10.5281/zenodo.25025615).
+
 ## Results (MedCLIPSeg single-source domain-generalisation benchmark, Dice %)
 
 | | mean over the 10 unseen targets | mean over all 14 test sets |
@@ -48,7 +51,7 @@ Reproduce the paper (details and tolerances in `docs/reproducibility.md`):
 export REFORM_DATA_ROOT=$PWD/data/medclipseg
 python scripts/download_data.py            # benchmark data at a pinned revision, sha256-checked
 python scripts/download_vlms.py            # the four frozen VLMs at pinned revisions, sha256-checked
-python scripts/download_artifacts.py       # trained plug-ins and fused maps (Hugging Face Hub or Zenodo)
+python scripts/download_artifacts.py       # trained plug-ins and fused maps (Hugging Face Hub; or Zenodo, see docs/artifacts.md)
 make reproduce-eval
 ```
 

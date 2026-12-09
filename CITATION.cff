@@ -6,6 +6,10 @@ version: 1.0.0
 date-released: "2026-12-11"
 license: Apache-2.0
 repository-code: "https://github.com/REFORM-segment/REFORM"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25025615
+    description: "Trained plug-ins and fused maps (Zenodo)"
 authors:
   - given-names: Tahir
     family-names: Miri

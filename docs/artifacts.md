@@ -1,8 +1,21 @@
 # Released files
 
-Hosted on the Hugging Face Hub (`configs/artifacts.yaml`) and archived on Zenodo; licence CC-BY-NC-4.0
+Hosted on the Hugging Face Hub ([REFORM-segment/REFORM](https://huggingface.co/REFORM-segment/REFORM)) and archived on
+Zenodo ([doi:10.5281/zenodo.25025615](https://doi.org/10.5281/zenodo.25025615)), with identical files; licence CC-BY-NC-4.0
 (`LICENSE-ARTIFACTS.md`). `scripts/download_artifacts.py` downloads and verifies them against
-`reference/artifacts_sha256.txt` (per file for checkpoints, per folder for maps).
+`reference/artifacts_sha256.txt` (per file for checkpoints, per folder for maps). From Zenodo, download the two
+archives from the record and pass them with `--from-zip`:
+
+```bash
+python scripts/download_artifacts.py --from-zip reform_checkpoints_v1.0.0.zip reform_predictions_v1.0.0.zip
+```
+
+Archive checksums (sha256):
+
+```
+4aad98861ecc95ee711654ab67ec26060c55a4ca89dba70b81b546f3f6c34558  reform_checkpoints_v1.0.0.zip
+56441b4b4c0574fde7967297f480f5a9f3735968b2b8c6a6279718660aa41a07  reform_predictions_v1.0.0.zip
+```
 
 ## `reform_checkpoints_v1.0.0.zip` (721 MB)
 
