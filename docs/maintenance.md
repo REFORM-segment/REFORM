@@ -5,7 +5,9 @@
 * `v1.0.0` is the version of the paper. Its tag, its released files and `reference/` are never changed.
 * Any change that could alter a number must keep `pytest` green, including `tests/test_reference.py` (all paper
   numbers) and, for changes to the method code, the level-1 reproduction (`python scripts/reproduce.py eval`).
-* Changes go through pull requests reviewed by the other maintainer; the CPU tests run on every pull request.
+* Arhun Abdullazade maintains the repository: he reviews and merges every change and answers issues
+  (`.github/CODEOWNERS` requests his review on every pull request). Changes to `main` go through pull requests, for
+  everyone including the organisation owners, and are merged only when the CPU tests pass.
 
 ## Releases
 

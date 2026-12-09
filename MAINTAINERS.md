@@ -2,8 +2,8 @@
 
 | name | GitHub | role |
 |---|---|---|
-| Tahir Miri | @tahirmiri | author, maintainer |
-| Arhun Abdullazade | @ArkhunAbdullazade | author, maintainer (code, releases, reproducibility) |
+| Arhun Abdullazade | @ArkhunAbdullazade | maintainer: code, releases, reproducibility, issues and questions about the code |
+| Tahir Miri | @tahirmiri | author; follows the repository |
 
-Both maintainers are owners of the GitHub organisation. Every change to `main` goes through a pull request
-approved by the other maintainer, with the tests passing (`docs/maintenance.md`).
+Both are owners of the GitHub organisation. Arhun Abdullazade reviews and merges every change; every change to
+`main` goes through a pull request with the tests passing (`docs/maintenance.md`).
