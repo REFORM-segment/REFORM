@@ -1,0 +1,926 @@
+[
+ {
+  "vlm": "biomedclip",
+  "source": "BTMRI",
+  "head": "best",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 3,
+    "random": 16,
+    "hier": "L1L2",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "biomedclip",
+  "source": "BTMRI",
+  "head": "last",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 3,
+    "random": 32,
+    "hier": "none",
+    "superpixel": 0
+   },
+   "reliability": "uniform",
+   "lambda_g": 2.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "uniform",
+   "lambda_g": 2.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "biomedclip",
+  "source": "BUSI",
+  "head": "best",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 8,
+    "hier": "L2",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "biomedclip",
+  "source": "BUSI",
+  "head": "last",
+  "chosen_name": "table",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 16,
+    "hier": "L2",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": [
+    -0.5151596519464997,
+    -0.11006189973274902,
+    0.5580728796306963,
+    -0.7773144461984819,
+    1.2858278360810425,
+    -0.8342278848778717,
+    -0.17307329161007046,
+    1.8205654530969506,
+    -0.681476776076354,
+    -0.48995390684479045,
+    -0.22510324454948216,
+    -0.29454050031662954,
+    0.3669621099029635,
+    0.5441555254402259,
+    -0.5541363565011348,
+    0.24258476006711252,
+    0.06558211702156182,
+    -0.4495619695753221,
+    1.3658170962374168,
+    0.9377978961262718
+   ]
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "biomedclip",
+  "source": "ISIC",
+  "head": "best",
+  "chosen_name": "budget",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L2",
+    "superpixel": 64
+   },
+   "reliability": "learned",
+   "lambda_g": 1.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 1.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "biomedclip",
+  "source": "ISIC",
+  "head": "last",
+  "chosen_name": "budget",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 32,
+    "hier": "L2",
+    "superpixel": 64
+   },
+   "reliability": "learned",
+   "lambda_g": 1.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "uniform",
+   "lambda_g": 0.5,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "biomedclip",
+  "source": "Kvasir",
+  "head": "best",
+  "chosen_name": "budget",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L1L2",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 1.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": true,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "biomedclip",
+  "source": "Kvasir",
+  "head": "last",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 16,
+    "hier": "L1L2",
+    "superpixel": 0
+   },
+   "reliability": "uniform",
+   "lambda_g": 0.5,
+   "global_weight": 1.0,
+   "scale_power": 1.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 1.0,
+   "size_weight": false,
+   "reliability": "uniform",
+   "lambda_g": 0.5,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "open_pmc_clip",
+  "source": "BTMRI",
+  "head": "best",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 64,
+    "hier": "L1L2",
+    "superpixel": 32
+   },
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "open_pmc_clip",
+  "source": "BTMRI",
+  "head": "last",
+  "chosen_name": "table",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 32,
+    "hier": "L2",
+    "superpixel": 0
+   },
+   "reliability": "uniform",
+   "lambda_g": 4.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": [
+    -0.29507167763694275,
+    0.5250009662949366,
+    -0.18965908841442064,
+    -1.1427952066116496,
+    -0.09067565178933344,
+    -0.2922264548031751,
+    0.16283436186636763,
+    -0.24317267883946675,
+    1.6086182979098052,
+    -0.4603543553573123,
+    -0.25119765567927255,
+    0.845320871547235,
+    -0.8139677849759986,
+    -0.4706512663403765,
+    1.943616845547004,
+    1.4027427432931059,
+    0.23835355479472492,
+    0.5820190301741222,
+    -0.884826924578188,
+    -0.07802667949210723
+   ]
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "uniform",
+   "lambda_g": 4.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "open_pmc_clip",
+  "source": "BUSI",
+  "head": "best",
+  "chosen_name": "table",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 8,
+    "hier": "none",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": [
+    -0.33996905152976425,
+    0.10885997943906296,
+    -0.3763704611192069,
+    -0.18409020465288461,
+    0.0439283171475037,
+    0.5476432321025272,
+    -0.8078214224734181,
+    -0.28132956421759214,
+    0.4176576128724183,
+    -0.5680045035007886,
+    0.12819723154785376,
+    -0.07442021431120438,
+    -0.5586973508046583,
+    -0.11634420072383989,
+    0.48396476794846516,
+    -0.3277410127112215,
+    -0.2375263729209662,
+    0.15959876640724588,
+    -0.44352065292269277,
+    0.33428778207760823
+   ]
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "open_pmc_clip",
+  "source": "BUSI",
+  "head": "last",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 8,
+    "hier": "L2",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "open_pmc_clip",
+  "source": "ISIC",
+  "head": "best",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L1L2",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 0.5,
+   "global_weight": 2.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 0.5,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "open_pmc_clip",
+  "source": "ISIC",
+  "head": "last",
+  "chosen_name": "table",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L1L2",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 0.5,
+   "global_weight": 2.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": [
+    0.34746571805114057,
+    0.4087938893223535,
+    -0.21127040774530634,
+    -1.9575802161952045,
+    0.4204115499528206,
+    0.024947823834758014,
+    -0.945743427793083,
+    0.5605697100718434,
+    0.13235980166013508,
+    0.534951276973415,
+    -0.03823084117301847,
+    1.5058441374633125,
+    -0.0299353012504599,
+    -0.6522242208643546,
+    -0.8402803913115647,
+    0.5786353151011056,
+    -0.31665092375796244,
+    -0.36439577425759845,
+    1.4111416951185474,
+    -1.025536590436789
+   ]
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 0.5,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "open_pmc_clip",
+  "source": "Kvasir",
+  "head": "best",
+  "chosen_name": "default",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L2",
+    "superpixel": 0
+   },
+   "reliability": "uniform",
+   "lambda_g": 0.5,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": true,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "open_pmc_clip",
+  "source": "Kvasir",
+  "head": "last",
+  "chosen_name": "default",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L2",
+    "superpixel": 0
+   },
+   "reliability": "uniform",
+   "lambda_g": 0.5,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": true,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "pubmedclip",
+  "source": "BTMRI",
+  "head": "best",
+  "chosen_name": "budget",
+  "chosen": {
+   "budget": {
+    "grid": 4,
+    "random": 32,
+    "hier": "L2",
+    "superpixel": 32
+   },
+   "reliability": "learned",
+   "lambda_g": 1.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "pubmedclip",
+  "source": "BTMRI",
+  "head": "last",
+  "chosen_name": "table",
+  "chosen": {
+   "budget": {
+    "grid": 4,
+    "random": 64,
+    "hier": "L1L2",
+    "superpixel": 16
+   },
+   "reliability": "uniform",
+   "lambda_g": 4.0,
+   "global_weight": 2.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": [
+    0.0015184499006372781,
+    0.12018401168410567,
+    -1.479704158553594,
+    -0.3811452593305451,
+    -0.6007459973087643,
+    0.3523731017564815,
+    -0.46416968477445747,
+    -1.6746897377233556,
+    -0.28595618253541666,
+    -0.7941603067496846,
+    -1.2069998278641296,
+    0.6869455556726733,
+    0.5664878546458347,
+    0.1349882121617452,
+    -0.5116364590657903,
+    0.5151731750800751,
+    0.9405744335500323,
+    -0.6040482107677143,
+    1.00337122287032,
+    -0.3716264116283674
+   ]
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "uniform",
+   "lambda_g": 4.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "pubmedclip",
+  "source": "Kvasir",
+  "head": "best",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 3,
+    "random": 64,
+    "hier": "L1L2",
+    "superpixel": 16
+   },
+   "reliability": "uniform",
+   "lambda_g": 1.0,
+   "global_weight": 2.0,
+   "scale_power": 0.0,
+   "size_weight": true,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 0.0,
+   "size_weight": true,
+   "reliability": "uniform",
+   "lambda_g": 1.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "pubmedclip",
+  "source": "Kvasir",
+  "head": "last",
+  "chosen_name": "table",
+  "chosen": {
+   "budget": {
+    "grid": 3,
+    "random": 64,
+    "hier": "L1L2",
+    "superpixel": 16
+   },
+   "reliability": "uniform",
+   "lambda_g": 4.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": true,
+   "table": [
+    -0.5266857803023283,
+    -0.5305989767013015,
+    0.008595299019712552,
+    -0.7105524068487027,
+    -0.13315465958022457,
+    1.1606117204703967,
+    0.16228077743550143,
+    -1.3266926864263182,
+    0.17889348221497398,
+    -0.7356215004298784,
+    -0.6909465641258469,
+    -1.0804757950345019,
+    1.6002701825433259,
+    -0.9903303691458651,
+    -0.34265125956228737,
+    -0.2962290264148804,
+    -0.3895681729299862,
+    0.1232524226695183,
+    -0.15529987572750092,
+    0.3055820813805751
+   ]
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": true,
+   "reliability": "uniform",
+   "lambda_g": 4.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "unimed_clip",
+  "source": "BTMRI",
+  "head": "best",
+  "chosen_name": "budget",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 16,
+    "hier": "L2",
+    "superpixel": 16
+   },
+   "reliability": "learned",
+   "lambda_g": 1.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "uniform",
+   "lambda_g": 4.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "unimed_clip",
+  "source": "BTMRI",
+  "head": "last",
+  "chosen_name": "table",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L2",
+    "superpixel": 0
+   },
+   "reliability": "uniform",
+   "lambda_g": 4.0,
+   "global_weight": 0.5,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": [
+    1.0116369245213659,
+    0.6685576132621397,
+    -0.043488088483060405,
+    -0.6210223497206928,
+    0.35094291268392414,
+    0.7115749073370108,
+    0.848086021263569,
+    -0.07458078194884077,
+    1.0570892721058887,
+    -0.3056982858320514,
+    -0.09344224531948588,
+    0.6797400336797373,
+    -0.18397677179283334,
+    0.15798553780709118,
+    0.7717412827555559,
+    1.4139191229241055,
+    0.6318396355222555,
+    -0.6658588683642033,
+    -1.1128569030833828,
+    1.1609642224582415
+   ]
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "uniform",
+   "lambda_g": 4.0,
+   "global_weight": 0.5
+  }
+ },
+ {
+  "vlm": "unimed_clip",
+  "source": "BUSI",
+  "head": "best",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 16,
+    "hier": "L2",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "unimed_clip",
+  "source": "BUSI",
+  "head": "last",
+  "chosen_name": "table",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 8,
+    "hier": "L2",
+    "superpixel": 32
+   },
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": [
+    0.9136053868952482,
+    -0.20209051056887467,
+    0.42024554519157986,
+    -0.0062723226161282425,
+    0.6255630141963936,
+    -0.09072497006051168,
+    -1.5765603102803745,
+    1.3186300203636248,
+    0.17208928302299387,
+    0.3362370702287434,
+    -0.013792140497733807,
+    -1.0366503065958876,
+    -0.3406499872658472,
+    -0.7033773996039173,
+    0.9803390599015972,
+    0.3910976412312376,
+    -0.13376816574230863,
+    -0.3970324090820291,
+    0.9791153358168947,
+    0.2855801943868881
+   ]
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 1.0
+  }
+ },
+ {
+  "vlm": "unimed_clip",
+  "source": "ISIC",
+  "head": "best",
+  "chosen_name": "budget",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "none",
+    "superpixel": 16
+   },
+   "reliability": "learned",
+   "lambda_g": 1.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 1.0,
+   "size_weight": false,
+   "reliability": "uniform",
+   "lambda_g": 2.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "unimed_clip",
+  "source": "ISIC",
+  "head": "last",
+  "chosen_name": "budget",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "none",
+    "superpixel": 16
+   },
+   "reliability": "learned",
+   "lambda_g": 1.0,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 1.0,
+   "size_weight": false,
+   "reliability": "uniform",
+   "lambda_g": 2.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "unimed_clip",
+  "source": "Kvasir",
+  "head": "best",
+  "chosen_name": "weighting",
+  "chosen": {
+   "budget": {
+    "grid": 3,
+    "random": 4,
+    "hier": "none",
+    "superpixel": 0
+   },
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0,
+   "scale_power": 2.0,
+   "size_weight": true,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": true,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 2.0
+  }
+ },
+ {
+  "vlm": "unimed_clip",
+  "source": "Kvasir",
+  "head": "last",
+  "chosen_name": "default",
+  "chosen": {
+   "budget": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L2",
+    "superpixel": 0
+   },
+   "reliability": "uniform",
+   "lambda_g": 0.5,
+   "global_weight": 1.0,
+   "scale_power": 2.0,
+   "size_weight": false,
+   "table": null
+  },
+  "weighting_choice": {
+   "scale_power": 2.0,
+   "size_weight": false,
+   "reliability": "learned",
+   "lambda_g": 4.0,
+   "global_weight": 1.0
+  }
+ }
+]

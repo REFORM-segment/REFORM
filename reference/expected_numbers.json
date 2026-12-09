@@ -1,0 +1,665 @@
+{
+ "description": "Numbers printed in the paper (tables, results text, appendices). scripts/paper_tables.py --check recomputes each from the result files and compares; floats must agree to the printed rounding.",
+ "values": {
+  "ensemble": {
+   "mean10": 79.74,
+   "mean14": 82.33,
+   "ci95_mean10": [
+    78.09,
+    81.3
+   ],
+   "ci95_mean14": [
+    81.0,
+    83.58
+   ],
+   "per_dataset": {
+    "BUSI": 83.3,
+    "BUSBRA": 78.25,
+    "BUSUC": 81.52,
+    "BUID": 75.07,
+    "UDIAT": 77.32,
+    "Kvasir": 89.75,
+    "ColonDB": 71.21,
+    "ClinicDB": 82.21,
+    "CVC300": 88.85,
+    "BKAI": 80.54,
+    "BTMRI": 89.83,
+    "BRISC": 84.35,
+    "ISIC": 92.37,
+    "UWaterlooSkinCancer": 78.05
+   }
+  },
+  "plugins": {
+   "BiomedCLIP": {
+    "mean10": 75.57,
+    "mean14": 78.89,
+    "ci95_mean14": [
+     77.51,
+     80.23
+    ],
+    "per_dataset": {
+     "BUSI": 81.03,
+     "BUSBRA": 69.26,
+     "BUSUC": 76.27,
+     "BUID": 71.42,
+     "UDIAT": 72.57,
+     "Kvasir": 87.47,
+     "ColonDB": 64.85,
+     "ClinicDB": 74.8,
+     "CVC300": 84.39,
+     "BKAI": 78.79,
+     "BTMRI": 88.03,
+     "BRISC": 82.41,
+     "ISIC": 92.28,
+     "UWaterlooSkinCancer": 80.93
+    }
+   },
+   "Open-PMC-CLIP": {
+    "mean10": 78.57,
+    "mean14": 81.21,
+    "ci95_mean14": [
+     79.91,
+     82.48
+    ],
+    "per_dataset": {
+     "BUSI": 81.75,
+     "BUSBRA": 76.78,
+     "BUSUC": 83.7,
+     "BUID": 78.33,
+     "UDIAT": 74.68,
+     "Kvasir": 88.27,
+     "ColonDB": 68.92,
+     "ClinicDB": 80.78,
+     "CVC300": 84.97,
+     "BKAI": 73.48,
+     "BTMRI": 89.32,
+     "BRISC": 83.82,
+     "ISIC": 91.9,
+     "UWaterlooSkinCancer": 80.25
+    }
+   },
+   "UniMed-CLIP": {
+    "mean10": 75.04,
+    "mean14": 78.54,
+    "ci95_mean14": [
+     77.03,
+     79.94
+    ],
+    "per_dataset": {
+     "BUSI": 80.7,
+     "BUSBRA": 71.8,
+     "BUSUC": 78.39,
+     "BUID": 71.06,
+     "UDIAT": 73.65,
+     "Kvasir": 87.66,
+     "ColonDB": 64.96,
+     "ClinicDB": 77.89,
+     "CVC300": 80.91,
+     "BKAI": 75.57,
+     "BTMRI": 88.89,
+     "BRISC": 83.73,
+     "ISIC": 91.8,
+     "UWaterlooSkinCancer": 72.49
+    }
+   },
+   "PubMedCLIP": {
+    "mean10": 72.33,
+    "mean14": 76.3,
+    "ci95_mean14": [
+     74.93,
+     77.64
+    ],
+    "per_dataset": {
+     "BUSI": 80.97,
+     "BUSBRA": 57.39,
+     "BUSUC": 69.38,
+     "BUID": 66.88,
+     "UDIAT": 67.38,
+     "Kvasir": 85.45,
+     "ColonDB": 64.22,
+     "ClinicDB": 77.81,
+     "CVC300": 85.66,
+     "BKAI": 81.19,
+     "BTMRI": 86.33,
+     "BRISC": 78.55,
+     "ISIC": 92.21,
+     "UWaterlooSkinCancer": 74.8
+    }
+   }
+  },
+  "ensemble_without_clue_rules": {
+   "mean10": 78.93,
+   "mean14": 81.66
+  },
+  "best_single_per_dataset": {
+   "mean10": 79.48,
+   "mean14": 81.88,
+   "n_sets_open_pmc_clip": 10,
+   "plugin_beats_ensemble_on": [
+    "BUSUC",
+    "BUID",
+    "BKAI",
+    "UWaterlooSkinCancer"
+   ]
+  },
+  "table1": {
+   "n_best_of_12": 7,
+   "rank_mean10": 1,
+   "rank_mean14": 1,
+   "medclipseg_published": {
+    "mean10": 79.02,
+    "mean14": 81.9
+   },
+   "gap_to_medclipseg_where_not_best": {
+    "BUSI": -2.42,
+    "BUSUC": -2.85,
+    "BUID": -3.92,
+    "Kvasir": -0.4,
+    "ColonDB": -0.69,
+    "ISIC": -0.17,
+    "UWaterlooSkinCancer": -5.48
+   },
+   "second_on": [
+    "BUSI",
+    "Kvasir",
+    "ColonDB",
+    "ISIC"
+   ]
+  },
+  "medclipseg_rerun": {
+   "max_abs_diff_to_published": 0.07
+  },
+  "paired_vs_medclipseg": {
+   "mean10": {
+    "diff": 0.73,
+    "ci90": [
+     -0.38,
+     1.97
+    ],
+    "non_inferior_at_margin_2": true
+   },
+   "mean14": {
+    "diff": 0.44,
+    "ci90": [
+     -0.39,
+     1.33
+    ],
+    "non_inferior_at_margin_2": true
+   }
+  },
+  "images_better_worse": {
+   "better": 1852,
+   "worse": 1197,
+   "total": 3648
+  },
+  "sensitivity": {
+   "cvc300_duplicates_of_colondb": 54,
+   "exact_copies_of_source_train_val": {
+    "BTMRI": 105,
+    "ISIC": 3
+   },
+   "exact_or_near_copies_of_source_train_val": {
+    "BTMRI": 384,
+    "BRISC": 125,
+    "BUSI": 16,
+    "ISIC": 3,
+    "Kvasir": 1
+   },
+   "without_cvc300_mean9": {
+    "diff": -0.08,
+    "ci90": [
+     -1.26,
+     1.22
+    ],
+    "non_inferior_at_margin_2": true
+   },
+   "without_copies_mean10": {
+    "diff": 0.74,
+    "ci90": [
+     -0.4,
+     1.9
+    ]
+   }
+  },
+  "table3": {
+   "BiomedCLIP": {
+    "rules": [
+     "count",
+     "location"
+    ],
+    "calibration": {
+     "BUSI": false,
+     "Kvasir": true,
+     "ISIC": false,
+     "BTMRI": true
+    },
+    "alpha": {
+     "BUSI": 0.5,
+     "Kvasir": 0.5,
+     "ISIC": 0.0,
+     "BTMRI": 0.75
+    },
+    "val_dice": 84.88
+   },
+   "Open-PMC-CLIP": {
+    "rules": [
+     "count",
+     "location"
+    ],
+    "calibration": {
+     "BUSI": false,
+     "Kvasir": true,
+     "ISIC": true,
+     "BTMRI": true
+    },
+    "alpha": {
+     "BUSI": 0.75,
+     "Kvasir": 0.5,
+     "ISIC": 0.0,
+     "BTMRI": 0.75
+    },
+    "val_dice": 85.26
+   },
+   "UniMed-CLIP": {
+    "rules": [
+     "count",
+     "size",
+     "location"
+    ],
+    "calibration": {
+     "BUSI": false,
+     "Kvasir": false,
+     "ISIC": false,
+     "BTMRI": true
+    },
+    "alpha": {
+     "BUSI": 0.5,
+     "Kvasir": 0.5,
+     "ISIC": 0.0,
+     "BTMRI": 0.75
+    },
+    "val_dice": 84.27
+   },
+   "PubMedCLIP": {
+    "rules": [
+     "count",
+     "location"
+    ],
+    "calibration": {
+     "BUSI": false,
+     "Kvasir": true,
+     "ISIC": true,
+     "BTMRI": true
+    },
+    "alpha": {
+     "BUSI": 0.75,
+     "Kvasir": 0.5,
+     "ISIC": 0.25,
+     "BTMRI": 0.75
+    },
+    "val_dice": 84.09
+   },
+   "Ensemble": {
+    "rules": [
+     "count",
+     "location"
+    ],
+    "calibration": {
+     "BUSI": false,
+     "Kvasir": false,
+     "ISIC": true,
+     "BTMRI": true
+    },
+    "alpha": {
+     "BUSI": 0.5,
+     "Kvasir": 0.5,
+     "ISIC": 0.0,
+     "BTMRI": 0.75
+    },
+    "val_dice": 86.17
+   }
+  },
+  "patch_policies": {
+   "BiomedCLIP/BUSI": {
+    "grid": 2,
+    "random": 8,
+    "hier": "L2",
+    "superpixel": 0,
+    "patches": 14.45,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 4.0,
+    "whole_image": 2.0,
+    "table": false
+   },
+   "BiomedCLIP/Kvasir": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L1L2",
+    "superpixel": 0,
+    "patches": 29.04,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 1.0,
+    "whole_image": 1.0,
+    "table": false
+   },
+   "BiomedCLIP/BTMRI": {
+    "grid": 3,
+    "random": 16,
+    "hier": "L1L2",
+    "superpixel": 0,
+    "patches": 48.49,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 4.0,
+    "whole_image": 1.0,
+    "table": false
+   },
+   "BiomedCLIP/ISIC": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L2",
+    "superpixel": 64,
+    "patches": 75.9,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 1.0,
+    "whole_image": 1.0,
+    "table": false
+   },
+   "Open-PMC-CLIP/BUSI": {
+    "grid": 2,
+    "random": 8,
+    "hier": "none",
+    "superpixel": 0,
+    "patches": 12.71,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 4.0,
+    "whole_image": 2.0,
+    "table": true
+   },
+   "Open-PMC-CLIP/Kvasir": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L2",
+    "superpixel": 0,
+    "patches": 12.37,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "uniform",
+    "lambda_g": 0.5,
+    "whole_image": 1.0,
+    "table": false
+   },
+   "Open-PMC-CLIP/BTMRI": {
+    "grid": 2,
+    "random": 64,
+    "hier": "L1L2",
+    "superpixel": 32,
+    "patches": 102.32,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 4.0,
+    "whole_image": 1.0,
+    "table": false
+   },
+   "Open-PMC-CLIP/ISIC": {
+    "grid": 2,
+    "random": 4,
+    "hier": "L1L2",
+    "superpixel": 0,
+    "patches": 29.54,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 0.5,
+    "whole_image": 2.0,
+    "table": false
+   },
+   "UniMed-CLIP/BUSI": {
+    "grid": 2,
+    "random": 16,
+    "hier": "L2",
+    "superpixel": 0,
+    "patches": 21.68,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 4.0,
+    "whole_image": 2.0,
+    "table": false
+   },
+   "UniMed-CLIP/Kvasir": {
+    "grid": 3,
+    "random": 4,
+    "hier": "none",
+    "superpixel": 0,
+    "patches": 17.89,
+    "gamma": 2.0,
+    "size_word": true,
+    "reliability": "learned",
+    "lambda_g": 4.0,
+    "whole_image": 2.0,
+    "table": false
+   },
+   "UniMed-CLIP/BTMRI": {
+    "grid": 2,
+    "random": 16,
+    "hier": "L2",
+    "superpixel": 32,
+    "patches": 53.66,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 1.0,
+    "whole_image": 1.0,
+    "table": false
+   },
+   "UniMed-CLIP/ISIC": {
+    "grid": 2,
+    "random": 4,
+    "hier": "none",
+    "superpixel": 16,
+    "patches": 24.9,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 1.0,
+    "whole_image": 1.0,
+    "table": false
+   },
+   "PubMedCLIP/BUSI": {
+    "grid": 3,
+    "random": 32,
+    "hier": "L2",
+    "superpixel": 0,
+    "patches": 43.58,
+    "gamma": 2.0,
+    "size_word": true,
+    "reliability": "learned",
+    "lambda_g": 4.0,
+    "whole_image": 2.0,
+    "table": false
+   },
+   "PubMedCLIP/Kvasir": {
+    "grid": 3,
+    "random": 64,
+    "hier": "L1L2",
+    "superpixel": 16,
+    "patches": 96.43,
+    "gamma": 0.0,
+    "size_word": true,
+    "reliability": "uniform",
+    "lambda_g": 1.0,
+    "whole_image": 2.0,
+    "table": false
+   },
+   "PubMedCLIP/BTMRI": {
+    "grid": 4,
+    "random": 32,
+    "hier": "L2",
+    "superpixel": 32,
+    "patches": 90.4,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 1.0,
+    "whole_image": 1.0,
+    "table": false
+   },
+   "PubMedCLIP/ISIC": {
+    "grid": 2,
+    "random": 4,
+    "hier": "none",
+    "superpixel": 64,
+    "patches": 72.88,
+    "gamma": 2.0,
+    "size_word": false,
+    "reliability": "learned",
+    "lambda_g": 1.0,
+    "whole_image": 1.0,
+    "table": false
+   }
+  },
+  "ablation": {
+   "multi_patch_vs_single_view": [
+    2.65,
+    5.73
+   ],
+   "per_image_prompt_choice_vs_original": [
+    0.26,
+    2.19
+   ],
+   "count_and_location_rules_on_calibration": [
+    0.78,
+    1.02
+   ],
+   "patch_policy_vs_fixed": [
+    0.41,
+    1.28
+   ],
+   "best_vs_last_checkpoint": [
+    0.5,
+    1.43
+   ],
+   "expected_dice_vs_fixed_threshold_mean14": [
+    0.57,
+    1.87
+   ],
+   "calibration": [
+    -0.06,
+    0.7
+   ],
+   "rewritten_prompt_for_every_image_hurts": [
+    "UniMed-CLIP",
+    "PubMedCLIP"
+   ],
+   "denser_mri_budgets_max_abs_change": 0.01,
+   "ensemble_vs_best_single": {
+    "mean10": 1.17,
+    "ci10": [
+     0.34,
+     2.04
+    ]
+   },
+   "modality_specific_augmentation": {
+    "mean10": 2.52,
+    "ci10": [
+     1.43,
+     3.62
+    ]
+   },
+   "clue_dropout": {
+    "mean10": 0.54,
+    "ci10": [
+     -0.13,
+     1.24
+    ]
+   },
+   "learned_reliability": {
+    "mean10": 0.46,
+    "ci10": [
+     0.1,
+     0.82
+    ]
+   },
+   "larger_plugins": {
+    "BiomedCLIP": -1.47,
+    "Open-PMC-CLIP": -0.49,
+    "UniMed-CLIP": 1.4,
+    "PubMedCLIP": 0.93
+   },
+   "native_input_size_vs_final": {
+    "mean10": -0.46,
+    "ci10": [
+     -1.5,
+     0.45
+    ]
+   },
+   "per_modality_constants_vs_final": {
+    "mean10": -0.03,
+    "ci10": [
+     -0.35,
+     0.29
+    ]
+   },
+   "policy_searches": {
+    "n": 28,
+    "gamma_2": 26,
+    "learned_reliability": 18,
+    "size_word_weighting": 3,
+    "negative_gamma": 0
+   },
+   "size_rule_kept_by": [
+    "UniMed-CLIP"
+   ]
+  },
+  "holm": {
+   "bootstrap": {
+    "reform_better": [
+     "BUSBRA",
+     "CVC300",
+     "BTMRI",
+     "BRISC"
+    ],
+    "medclipseg_better": [
+     "BUSUC"
+    ]
+   },
+   "signflip": {
+    "reform_better": [
+     "BUSBRA",
+     "CVC300",
+     "BTMRI",
+     "BRISC"
+    ],
+    "medclipseg_better": [
+     "BUSUC"
+    ]
+   }
+  },
+  "ensemble_patches_per_image": {
+   "BUSI": 92,
+   "Kvasir": 156,
+   "BTMRI": 295,
+   "ISIC": 203
+  }
+ },
+ "not_reproduced": {
+  "datasets_as_unit_mean10_ci95": {
+   "paper": [
+    -2.0,
+    3.5
+   ],
+   "note": "Computed outside this repository in an independent re-analysis of the per-image Dice. scripts/paper_tables.py computes, with datasets as the unit, a t interval of [-2.15, +3.61] and a random-effects (DerSimonian-Laird, Hartung-Knapp) interval of [-2.02, +3.63]."
+  }
+ }
+}

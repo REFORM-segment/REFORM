@@ -1,0 +1,30 @@
+{
+ "description": "Content digests (reform.cache.cache_digest) of the patch cache built on the GPU hosts used for the results. Rebuild with `reform cache` and compare with `reform cache --check`.",
+ "files": {
+  "BKAI_test.pkl": "381e026b23a89aa00721d91d0ca690df7f8eb9d13b56f14137a255e5f2c9782f",
+  "BKAI_val.pkl": "394d69c82220d403c9f51c818fd122ca33151301ecdcfc211afbe01feb98526d",
+  "BRISC_test.pkl": "502769130c6a61f3e5a3a345e887232ea56ab734c338e9193a87cba5e5de0a2b",
+  "BRISC_val.pkl": "5ea84020d06d2c4d2d00103c3f4c6eeaf1a8b302e29ae8eb010eaa04f32e304b",
+  "BTMRI_test.pkl": "402bbfb3f0335d623dcab0e9af95fd8032e8907a9a26a8df5dbadc5ee286c8fe",
+  "BTMRI_val.pkl": "4822717b3f5ec0b6e2e1bed86fe02de048e5a0a160efe2b8674f7c58204eb03d",
+  "BUID_test.pkl": "bcbd828e19c5a4aae36a9cdcd2b877939f48ddf966e1b0740b38537d93966ecf",
+  "BUID_val.pkl": "9d640397a0c97aeb2101a30d3ed3c3d38b98339213867d088ce3fd27e68abbb7",
+  "BUSBRA_test.pkl": "603c223b8c974c7938d201ad80b35f654ef545c931afe9da902779aa1b39855b",
+  "BUSBRA_val.pkl": "e235d323af704998f4233520967ec083b6b63f95f69bff7c354ff714cee46920",
+  "BUSI_test.pkl": "532a6a9953c1dd06af9150ceda29f9c0ef0c6163d5e999f92d955e09db337a1e",
+  "BUSI_val.pkl": "eb068bd457e2eff504dbcacca10defd06df41d4be4cca65f5449049714969366",
+  "BUSUC_test.pkl": "9f351895adfd11a1418cd371380fea9005006a42da6a18d47cbf244a98d72777",
+  "BUSUC_val.pkl": "1da46f36c900e7e3122af8085ff50d6719cdb05b155f56e5e6c00541f98f7329",
+  "CVC300_test.pkl": "773061f7ab4695b8b01395b15512e8589a046e955e4a64fe949116bb2b3ddb0c",
+  "ClinicDB_test.pkl": "e08992043d8905ab075c26135e34403631cab2ae1bd17943d14b45c08c83632d",
+  "ClinicDB_val.pkl": "aa3673eddb929703a99b9862d33e8f761e80ce99700e5d6a3a5c7f4586bcba2b",
+  "ColonDB_test.pkl": "030b819d6c0c66b60028fd39e418c7ed28170fea49fb031c481b0b9dc0109fc5",
+  "ISIC_test.pkl": "611bc32233c722fbd4401a0132872e60832ba9301a17d89f0dd5a6d7dfef1f5b",
+  "ISIC_val.pkl": "4311566d77cb93a1a8828ae89917b20c3640bf1a5f75edfb63d2edbe87a94c47",
+  "Kvasir_test.pkl": "340ffbe2344c8dfeced88872992417d3f477e96784fa098a4dafeebf5ab63eb2",
+  "Kvasir_val.pkl": "b2c2ac0c43eb92bfeff0bfcd2c4f858a2579a663dcfd4739a5bfd6f146b5f95b",
+  "UDIAT_test.pkl": "7e0b510580d68c5df6a518653970bfef421108682453a58a79d33c7407eed8b8",
+  "UDIAT_val.pkl": "09590c3f34859e04aeccd63d73263a8edf8a6a4eadb2d86180b380c66e0b0867",
+  "UWaterlooSkinCancer_test.pkl": "17e7f3a4d09a963f48abbf12612a02d52e60ee24b4cf6ea4582a9b3b34a28dc1"
+ }
+}
