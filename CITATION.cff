@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "REFORM: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision-Language Segmentation"
+type: software
+version: 1.0.0
+date-released: "2026-12-11"
+license: Apache-2.0
+repository-code: "https://github.com/REFORM-seg/REFORM"
+authors:
+  - name: "The REFORM authors"
+preferred-citation:
+  type: conference-paper
+  title: "REFORM: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision-Language Segmentation"
+  authors:
+    - name: "The REFORM authors"
+  conference:
+    name: "Medical Imaging with Deep Learning (MIDL)"
+  year: 2027
