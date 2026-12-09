@@ -9,10 +9,10 @@ dist/
 .ruff_cache/
 
 # Data, model files and outputs (never committed)
-data/
-artifacts/
-runs/
-results/
+/data/
+/artifacts/
+/runs/
+/results/
 *.pt
 *.pth
 *.ckpt
