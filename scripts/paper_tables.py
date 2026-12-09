@@ -26,6 +26,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -60,6 +61,38 @@ def row_means(s: dict) -> dict:
 
 def r2(x):
     return round(float(x), 2)
+
+
+def figure_bootstraps(full: dict, without_rules: dict, n: int = 2000, seed: int = 0) -> dict:
+    """The three bootstraps of the paper's figure on the count and location rules, drawn in the paper's order.
+
+    One random stream serves, in this order, the final ensemble, the ensemble without the count and location rules,
+    and their paired difference (final minus without rules); each resamples the images within every dataset, in
+    ``COLUMNS`` order. ``full``, ``without_rules``: {dataset: per-image Dice in [0, 1] indexed by image stem}.
+    Returns {"full" | "without_rules" | "rules_gain": {"mean10" | "mean14": (point, 2.5 %, 97.5 %)}} in Dice points.
+    The paired interval differs from ``reform.stats.paired_rows`` (a fresh stream) only by Monte-Carlo noise.
+    """
+    rng = np.random.default_rng(seed)
+    targets = [c for c in COLUMNS if c not in SOURCES]
+
+    def boot(a, b=None):
+        out, per = {}, {}
+        for c in COLUMNS:
+            stems = sorted(a[c].index)
+            x = a[c].loc[stems].to_numpy(float) * 100
+            y = b[c].loc[stems].to_numpy(float) * 100 if b is not None else np.zeros_like(x)
+            idx = rng.integers(0, x.size, size=(n, x.size))
+            per[c] = (x[idx] - y[idx]).mean(1)
+            out[c] = x.mean() - y.mean()
+        res = {}
+        for k, cs in (("mean10", targets), ("mean14", COLUMNS)):
+            s = np.mean([per[c] for c in cs], 0)
+            res[k] = (float(np.mean([out[c] for c in cs])), *(float(v) for v in np.percentile(s, [2.5, 97.5])))
+        return res
+
+    f = boot(full)
+    w = boot(without_rules)
+    return {"full": f, "without_rules": w, "rules_gain": boot(full, without_rules)}
 
 
 def main(argv=None) -> int:
@@ -248,6 +281,54 @@ def main(argv=None) -> int:
     }
     N["ablation"] = abl
     md += ["## Table 2: what worked and what did not (change in mean10)", "", "```", json.dumps(abl, indent=1), "```", ""]
+
+    # ------------------------------------------------------------------ further numbers of the text, captions and appendices
+    tr = pd.read_csv(arc / "training_runs" / "runs.csv")
+    final_runs = tr[((tr.configuration == "depth 2") & tr.vlm.isin(["biomedclip", "pubmedclip"]))
+                    | ((tr.configuration == "depth 4") & tr.vlm.isin(["open_pmc_clip", "unimed_clip"]))]  # fmt: skip
+    params = final_runs.groupby("vlm").n_trainable_params.first()
+    larger = tr[tr.configuration == "larger plug-in"].groupby("vlm").n_trainable_params.first()
+    ratio = [larger[v] / params[v] for v in params.index]
+    vc = json.loads((arc / "validation_choices.json").read_text())
+    t5 = json.loads((ref / "published_medclipseg_table5.json").read_text())["ood_mean10"]
+    nat = {m: row_means(ap_pi(f"{m}_native_input_size")) for m in MEMBERS}
+    ens_nat = row_means(ap_pi("ensemble_native_input_size"))
+    sel = row_means(ap_pi("ensemble_selected_members"))
+    nodg = row_means(ap_pi("open_pmc_clip_no_dg_aug"))
+    others10 = sorted((v["mean10"] for m, v in table.items() if m not in (mcs_name, "REFORM")), reverse=True)
+    fb = figure_bootstraps(ens, series(pi["ensemble"], "cal"))
+    per_set = [v["diff"] for v in full["per_dataset"].values()]
+    patches = [p["patches"] for p in pol.values()]
+    gain = fb["rules_gain"]
+    N["further"] = {
+        "published_means": {m: {"mean10": r2(v["mean10"]), "mean14": r2(v["mean14"])} for m, v in table.items() if m != "REFORM"},
+        "medclipseg_lead_over_next_best_mean10": r2(table[mcs_name]["mean10"] - others10[0]),
+        "paired_per_test_set_range": [r2(min(per_set)), r2(max(per_set))],
+        "count_location_rules_gain_paired": {"mean10": r2(gain["mean10"][0]), "ci95_mean10": [r2(x) for x in gain["mean10"][1:]],
+                                             "mean14": r2(gain["mean14"][0]), "ci95_mean14": [r2(x) for x in gain["mean14"][1:]]},
+        "busbra_without_modality_specific_augmentation": round(nodg["BUSBRA"] - rows["open_pmc_clip"]["BUSBRA"], 1),
+        "primary_selected_members_ensemble": {"mean10": r2(sel["mean10"]), "mean14": r2(sel["mean14"])},
+        "native_input_size": {"plugins_raised_mean10": sum(nat[m]["mean10"] > rows[m]["mean10"] for m in MEMBERS),
+                              "ensemble_gain_over_best_member": r2(ens_nat["mean10"] - max(nat[m]["mean10"] for m in MEMBERS)),
+                              "final_ensemble_gain_over_best_member": r2(rows["ensemble"]["mean10"] - max(rows[m]["mean10"] for m in MEMBERS))},
+        "per_modality_constants_max_validation_gain": r2(max(c["chosen"]["check"] - c["shared"]["check"]
+                                                            for c in vc["per_modality_constants"].values())),
+        "input_size_choice": {"all_chose_the_smaller": all(int(x["selected"]) == min(map(int, x["val_dsc"])) for x in vc["input_size"].values()),
+                              "biomedclip_val_dsc": [r2(vc["input_size"]["biomedclip"]["val_dsc"][k]) for k in ("352", "448")]},
+        "fusion_depth_max_validation_change": round(max(max(x["val_dsc"].values()) - min(x["val_dsc"].values())
+                                                        for x in vc["fusion_depth"].values()), 1),
+        "medclipseg_table5_lead_over_same_vlm_plugin": {MEMBERS[m]: r2(t5[MEMBERS[m]] - rows[m]["mean10"])
+                                                        for m in ("unimed_clip", "biomedclip", "pubmedclip")},
+        "patches_per_vlm_range": [int(round(min(patches))), int(round(max(patches)))],
+        "trainable_params_millions": {"range": [round(params.min() / 1e6, 1), round(params.max() / 1e6, 1)],
+                                      "ensemble_per_source": round(final_runs.groupby("source").n_trainable_params.sum().max() / 1e6, 1)},
+        "training": {"runs": len(tr), "total_gpu_minutes": int(round(tr.train_minutes.sum())),
+                     "max_minutes": round(tr.train_minutes.max(), 1),
+                     "final_plugins_minutes": [int(round(final_runs.train_minutes.min())), int(round(final_runs.train_minutes.max()))],
+                     "larger_plugin_param_ratio": [round(min(ratio), 1), round(max(ratio), 1)]},
+        "development_step_to_final_plugin_mean10": r2(m10(169) - m10(43)),
+    }  # fmt: skip
+    md += ["## Further numbers of the text, captions and appendices", "", "```", json.dumps(N["further"], indent=1), "```", ""]
 
     (out / "paper_numbers.json").write_text(json.dumps(N, indent=1))
     (out / "paper_tables.md").write_text("\n".join(md) + "\n")

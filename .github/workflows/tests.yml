@@ -17,6 +17,7 @@ jobs:
         run: |
           pip install -r requirements/lock-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
           pip install -e . --no-deps
+          pip install -r requirements/figures.txt
           pip install pytest==9.2.0
       - name: Tests (including every number of the paper)
         run: pytest -q

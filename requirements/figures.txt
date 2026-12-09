@@ -1,0 +1,8 @@
+# Extra packages for scripts/paper_figures.py and scripts/qualitative_panel.py, installed on top of lock-cpu.txt or
+# lock-cu128.txt. matplotlib 3.10.9 is the version that drew the paper's figures; with it the figures are identical.
+matplotlib==3.10.9
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+pyparsing==3.3.3

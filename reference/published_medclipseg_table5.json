@@ -1,0 +1,5 @@
+{
+ "source": "MedCLIPSeg (Koleilat et al.), arXiv:2602.20423v1, Table 5 (backbone ablation), values read verbatim. OOD = mean Dice (%) over the ten unseen target test sets (mean10 in this repository); MedCLIPSeg's full model uses UniMed-CLIP. These rows are MedCLIPSeg's own runs; per-dataset values are not published.",
+ "ood_mean10": {"UniMed-CLIP": 79.02, "BiomedCLIP": 77.08, "PubMedCLIP": 73.05, "OpenAI CLIP": 74.81},
+ "id_mean4": {"UniMed-CLIP": 89.11, "BiomedCLIP": 88.70, "PubMedCLIP": 86.67, "OpenAI CLIP": 88.48}
+}

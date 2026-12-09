@@ -1,0 +1,161 @@
+{
+ "description": "Mean source-validation Dice (%) of the full fused pipeline behind development choices. input_size and fusion_depth: all source-validation images, last checkpoint, tuned fusion. per_modality_constants: the patch-policy split of the validation images (FIT = even, CHECK = odd positions of a subsample of at most 150); 'chosen' is the configuration picked on FIT, 'shared' the shared constants with equal ensemble weights.",
+ "input_size": {
+  "biomedclip": {
+   "selected": 352,
+   "val_dsc": {
+    "352": 83.30547705830212,
+    "448": 82.98138988140298
+   }
+  },
+  "open_pmc_clip": {
+   "selected": 352,
+   "val_dsc": {
+    "352": 84.30352832304587,
+    "448": 83.91468530348027
+   }
+  },
+  "unimed_clip": {
+   "selected": 352,
+   "val_dsc": {
+    "352": 82.9706728064727,
+    "448": 82.39644756432901
+   }
+  },
+  "pubmedclip": {
+   "selected": 352,
+   "val_dsc": {
+    "352": 81.57611354322354,
+    "448": 81.51989395190772
+   }
+  }
+ },
+ "fusion_depth": {
+  "biomedclip": {
+   "selected": 2,
+   "val_dsc": {
+    "2": 83.30547705830212,
+    "4": 82.70121511384149,
+    "6": 82.85233872681276
+   }
+  },
+  "open_pmc_clip": {
+   "selected": 4,
+   "val_dsc": {
+    "2": 84.30352832304587,
+    "4": 84.68218313211305,
+    "6": 84.35614979829448
+   }
+  },
+  "unimed_clip": {
+   "selected": 4,
+   "val_dsc": {
+    "2": 82.9706728064727,
+    "4": 83.33663920543876,
+    "6": 83.21558116228965
+   }
+  },
+  "pubmedclip": {
+   "selected": 2,
+   "val_dsc": {
+    "2": 81.57611354322354,
+    "4": 81.42408111311684,
+    "6": 81.49279504163513
+   }
+  }
+ },
+ "per_modality_constants": {
+  "BUSI": {
+   "n_fit": 39,
+   "n_check": 39,
+   "constants": {
+    "sigma_g": 0.1,
+    "lambda_sp": 0.2,
+    "sp_segments": 200
+   },
+   "weights": {
+    "biomedclip": 0.25,
+    "open_pmc_clip": 0.25,
+    "unimed_clip": 0.25,
+    "pubmedclip": 0.25
+   },
+   "chosen": {
+    "fit": 86.94795729258121,
+    "check": 86.00501173581833
+   },
+   "shared": {
+    "fit": 86.94795729258121,
+    "check": 86.00501173581833
+   }
+  },
+  "Kvasir": {
+   "n_fit": 50,
+   "n_check": 50,
+   "constants": {
+    "sigma_g": 0.05,
+    "lambda_sp": 1.0,
+    "sp_segments": 50
+   },
+   "weights": {
+    "biomedclip": 0.333333333,
+    "open_pmc_clip": 0.25,
+    "unimed_clip": 0.25,
+    "pubmedclip": 0.166666667
+   },
+   "chosen": {
+    "fit": 88.147007079795,
+    "check": 90.22833395004272
+   },
+   "shared": {
+    "fit": 87.94610593095422,
+    "check": 90.07103776931763
+   }
+  },
+  "BTMRI": {
+   "n_fit": 75,
+   "n_check": 75,
+   "constants": {
+    "sigma_g": 0.1,
+    "lambda_sp": 1.0,
+    "sp_segments": 400
+   },
+   "weights": {
+    "biomedclip": 0.285714286,
+    "open_pmc_clip": 0.428571429,
+    "unimed_clip": 0.142857143,
+    "pubmedclip": 0.142857143
+   },
+   "chosen": {
+    "fit": 73.38984313358863,
+    "check": 80.32375379403433
+   },
+   "shared": {
+    "fit": 73.16340132554372,
+    "check": 79.77202578385672
+   }
+  },
+  "ISIC": {
+   "n_fit": 45,
+   "n_check": 45,
+   "constants": {
+    "sigma_g": 0.1,
+    "lambda_sp": 1.0,
+    "sp_segments": 50
+   },
+   "weights": {
+    "biomedclip": 0.25,
+    "open_pmc_clip": 0.25,
+    "unimed_clip": 0.25,
+    "pubmedclip": 0.25
+   },
+   "chosen": {
+    "fit": 93.84481774436104,
+    "check": 93.42505733172098
+   },
+   "shared": {
+    "fit": 93.70327936278449,
+    "check": 93.38440352016025
+   }
+  }
+ }
+}

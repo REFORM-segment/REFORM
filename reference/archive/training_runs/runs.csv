@@ -1,0 +1,89 @@
+configuration,vlm,source,description,input_size,epochs,n_train_images,n_trainable_params,train_minutes,best_epoch,best_val_proxy_dsc,encoder_frozen_verified
+prototype,biomedclip,BUSI,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,60,624,4301923,2.328349002202352,,,True
+prototype,biomedclip,Kvasir,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,50,800,4301923,2.724305538336436,,,True
+prototype,biomedclip,BTMRI,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,20,2738,4301923,3.5329070607821147,,,True
+prototype,biomedclip,ISIC,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,40,810,4301923,6.408525510629018,,,True
+prototype,open_pmc_clip,BUSI,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,60,624,4301923,3.087616284688314,,,True
+prototype,open_pmc_clip,Kvasir,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,50,800,4301923,3.349638267358144,,,True
+prototype,open_pmc_clip,BTMRI,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,20,2738,4301923,5.4391657630602515,,,True
+prototype,open_pmc_clip,ISIC,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,40,810,4301923,6.978892687956492,,,True
+prototype,pubmedclip,BUSI,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,60,624,4245667,2.868529756863912,,,True
+prototype,pubmedclip,Kvasir,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,50,800,4245667,3.0700281500816344,,,True
+prototype,pubmedclip,BTMRI,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,20,2738,4245667,5.354559858640035,,,True
+prototype,pubmedclip,ISIC,"native input size, fusion depth 2, no modality-specific augmentation, no clue dropout, no reliability head",,40,810,4245667,7.016275691986084,,,True
+depth 2,biomedclip,BUSI,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,60,624,4321316,3.243143089612325,36.0,85.55576923076924,True
+depth 2,biomedclip,Kvasir,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,50,800,4321316,3.359152873357137,18.0,84.16990000000001,True
+depth 2,biomedclip,BTMRI,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,20,2738,4321316,4.742121152083079,12.0,65.70775170325511,True
+depth 2,biomedclip,ISIC,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,40,810,4321316,2.7418250679969787,26.0,92.46266666666668,True
+depth 2,open_pmc_clip,BUSI,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,60,624,4321316,3.8246665080388387,24.0,84.40038461538461,True
+depth 2,open_pmc_clip,Kvasir,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,50,800,4321316,3.942825488249461,20.0,86.49619999999999,True
+depth 2,open_pmc_clip,BTMRI,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,20,2738,4321316,5.585320130983988,6.0,67.34169568508705,True
+depth 2,open_pmc_clip,ISIC,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,40,810,4321316,3.21511553923289,10.0,92.56655555555555,True
+depth 2,unimed_clip,BUSI,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,60,624,4321316,4.120304922262828,16.0,83.48551282051281,True
+depth 2,unimed_clip,Kvasir,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,50,800,4321316,4.1207735697428385,26.0,85.29450000000001,True
+depth 2,unimed_clip,BTMRI,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,20,2738,4321316,6.037281894683838,8.0,65.25413323239971,True
+depth 2,unimed_clip,ISIC,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,40,810,4321316,3.3805266578992206,20.0,93.00377777777776,True
+depth 2,pubmedclip,BUSI,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,60,624,4265060,2.103692086537679,30.0,81.98846153846155,True
+depth 2,pubmedclip,Kvasir,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,50,800,4265060,2.262429634730021,26.0,80.6358,True
+depth 2,pubmedclip,BTMRI,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,20,2738,4265060,3.2548791726430255,8.0,59.11006056018169,True
+depth 2,pubmedclip,ISIC,"input 352 px, fusion depth 2 (final plug-ins of BiomedCLIP and PubMedCLIP)",352.0,40,810,4265060,1.7952508608500162,22.0,92.06255555555552,True
+"depth 2, larger input",biomedclip,BUSI,"input 448 px, fusion depth 2",448.0,60,624,4321316,3.942753565311432,28.0,83.72653846153847,True
+"depth 2, larger input",biomedclip,Kvasir,"input 448 px, fusion depth 2",448.0,50,800,4321316,4.172478636105855,26.0,83.7121,True
+"depth 2, larger input",biomedclip,BTMRI,"input 448 px, fusion depth 2",448.0,20,2738,4321316,5.928924568494161,12.0,66.72401968205904,True
+"depth 2, larger input",biomedclip,ISIC,"input 448 px, fusion depth 2",448.0,40,810,4321316,3.3384164889653523,20.0,93.20177777777778,True
+"depth 2, larger input",open_pmc_clip,BUSI,"input 448 px, fusion depth 2",448.0,60,624,4321316,4.677923353513082,26.0,83.60358974358975,True
+"depth 2, larger input",open_pmc_clip,Kvasir,"input 448 px, fusion depth 2",448.0,50,800,4321316,4.897174441814423,18.0,86.2789,True
+"depth 2, larger input",open_pmc_clip,BTMRI,"input 448 px, fusion depth 2",448.0,20,2738,4321316,7.00410928328832,12.0,68.57178652535958,True
+"depth 2, larger input",open_pmc_clip,ISIC,"input 448 px, fusion depth 2",448.0,40,810,4321316,3.946440251668294,30.0,92.483,True
+"depth 2, larger input",unimed_clip,BUSI,"input 448 px, fusion depth 2",448.0,60,624,4321316,5.643641400337219,16.0,82.2148717948718,True
+"depth 2, larger input",unimed_clip,Kvasir,"input 448 px, fusion depth 2",448.0,50,800,4321316,6.025268638134003,20.0,84.9293,True
+"depth 2, larger input",unimed_clip,BTMRI,"input 448 px, fusion depth 2",448.0,20,2738,4321316,8.183446037769318,8.0,66.62065859197578,True
+"depth 2, larger input",unimed_clip,ISIC,"input 448 px, fusion depth 2",448.0,40,810,4321316,4.7029946128527325,22.0,92.93355555555559,True
+"depth 2, larger input",pubmedclip,BUSI,"input 448 px, fusion depth 2",448.0,60,624,4265060,3.376015357176463,34.0,81.76833333333333,True
+"depth 2, larger input",pubmedclip,Kvasir,"input 448 px, fusion depth 2",448.0,50,800,4265060,3.531546405951182,18.0,83.13530000000002,True
+"depth 2, larger input",pubmedclip,BTMRI,"input 448 px, fusion depth 2",448.0,20,2738,4265060,4.796109978357951,12.0,62.037691143073424,True
+"depth 2, larger input",pubmedclip,ISIC,"input 448 px, fusion depth 2",448.0,40,810,4265060,2.966356178124746,28.0,92.5458888888889,True
+depth 4,open_pmc_clip,BUSI,"input 352 px, fusion depth 4 (final plug-ins of Open-PMC-CLIP and UniMed-CLIP)",352.0,60,624,6955556,4.990757739543914,36.0,84.4724358974359,True
+depth 4,open_pmc_clip,Kvasir,"input 352 px, fusion depth 4 (final plug-ins of Open-PMC-CLIP and UniMed-CLIP)",352.0,50,800,6955556,5.218119970957438,32.0,87.0773,True
+depth 4,open_pmc_clip,BTMRI,"input 352 px, fusion depth 4 (final plug-ins of Open-PMC-CLIP and UniMed-CLIP)",352.0,20,2738,6955556,10.70848451455434,10.0,68.05647236941711,True
+depth 4,open_pmc_clip,ISIC,"input 352 px, fusion depth 4 (final plug-ins of Open-PMC-CLIP and UniMed-CLIP)",352.0,40,810,6955556,4.190086154143016,34.0,92.5601111111111,True
+depth 4,unimed_clip,BUSI,"input 352 px, fusion depth 4 (final plug-ins of Open-PMC-CLIP and UniMed-CLIP)",352.0,60,624,6955556,3.609600587685903,28.0,83.12064102564104,True
+depth 4,unimed_clip,Kvasir,"input 352 px, fusion depth 4 (final plug-ins of Open-PMC-CLIP and UniMed-CLIP)",352.0,50,800,6955556,3.780914572874705,22.0,86.40150000000001,True
+depth 4,unimed_clip,BTMRI,"input 352 px, fusion depth 4 (final plug-ins of Open-PMC-CLIP and UniMed-CLIP)",352.0,20,2738,6955556,5.437622737884522,14.0,65.00546555639667,True
+depth 4,unimed_clip,ISIC,"input 352 px, fusion depth 4 (final plug-ins of Open-PMC-CLIP and UniMed-CLIP)",352.0,40,810,6955556,3.3916682322820026,28.0,93.02055555555555,True
+depth 4,pubmedclip,BUSI,"input 352 px, fusion depth 4",352.0,60,624,6899300,4.617592247327169,28.0,81.62423076923076,True
+depth 4,pubmedclip,Kvasir,"input 352 px, fusion depth 4",352.0,50,800,6899300,4.749693298339844,22.0,80.36840000000001,True
+depth 4,pubmedclip,BTMRI,"input 352 px, fusion depth 4",352.0,20,2738,6899300,6.657089964548747,14.0,59.12246025738076,True
+depth 4,pubmedclip,ISIC,"input 352 px, fusion depth 4",352.0,40,810,6899300,3.8099151849746704,26.0,92.0728888888889,True
+depth 6,pubmedclip,BUSI,"input 352 px, fusion depth 6",352.0,60,624,9533540,5.206375237305959,38.0,81.64589743589742,True
+depth 6,pubmedclip,Kvasir,"input 352 px, fusion depth 6",352.0,50,800,9533540,5.635722776254018,14.0,79.86260000000003,True
+depth 6,pubmedclip,BTMRI,"input 352 px, fusion depth 6",352.0,20,2738,9533540,7.755207371711731,14.0,58.81264950794852,True
+depth 6,pubmedclip,ISIC,"input 352 px, fusion depth 6",352.0,40,810,9533540,4.331331559022268,24.0,91.98833333333334,True
+larger plug-in,biomedclip,BUSI,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 2",352.0,60,624,9231236,5.862054506937663,24.0,83.81153846153848,True
+larger plug-in,biomedclip,Kvasir,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 2",352.0,50,800,9231236,5.512561281522115,24.0,84.14059999999999,True
+larger plug-in,biomedclip,BTMRI,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 2",352.0,20,2738,9231236,9.642536922295887,14.0,65.01931112793339,True
+larger plug-in,biomedclip,ISIC,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 2",352.0,40,810,9231236,4.117972902456919,24.0,92.63844444444445,True
+larger plug-in,pubmedclip,BUSI,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 2",352.0,60,624,9169924,4.583087042967478,18.0,82.86358974358973,True
+larger plug-in,pubmedclip,Kvasir,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 2",352.0,50,800,9169924,5.933667063713074,26.0,80.76050000000002,True
+larger plug-in,pubmedclip,BTMRI,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 2",352.0,20,2738,9169924,6.711893240610759,8.0,60.715200605601815,True
+larger plug-in,pubmedclip,ISIC,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 2",352.0,40,810,9169924,4.715698663393656,28.0,92.47377777777778,True
+larger plug-in,open_pmc_clip,BUSI,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 4",352.0,60,624,15148676,7.526034899552664,48.0,84.33076923076919,True
+larger plug-in,open_pmc_clip,Kvasir,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 4",352.0,50,800,15148676,7.326392698287964,28.0,86.9756,True
+larger plug-in,open_pmc_clip,BTMRI,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 4",352.0,20,2738,15148676,9.520321257909139,12.0,67.7302952308857,True
+larger plug-in,open_pmc_clip,ISIC,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 4",352.0,40,810,15148676,5.244762122631073,16.0,92.93866666666666,True
+larger plug-in,unimed_clip,BUSI,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 4",352.0,60,624,15148676,6.327418657143911,30.0,84.42910256410255,True
+larger plug-in,unimed_clip,Kvasir,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 4",352.0,50,800,15148676,7.2362614949544275,28.0,84.9656,True
+larger plug-in,unimed_clip,BTMRI,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 4",352.0,20,2738,15148676,9.390799740950266,10.0,67.24797880393642,True
+larger plug-in,unimed_clip,ISIC,"width 384, 12 heads, decoder 256-128-64-64, stem 64, fusion depth 4",352.0,40,810,15148676,6.063670829931895,20.0,92.81488888888889,True
+ablation: no modality-specific augmentation,open_pmc_clip,BUSI,final Open-PMC-CLIP plug-in without modality-specific augmentation,352.0,60,624,6955556,5.431012976169586,58.0,83.96538461538461,True
+ablation: no modality-specific augmentation,open_pmc_clip,Kvasir,final Open-PMC-CLIP plug-in without modality-specific augmentation,352.0,50,800,6955556,5.317793381214142,24.0,87.2056,True
+ablation: no modality-specific augmentation,open_pmc_clip,BTMRI,final Open-PMC-CLIP plug-in without modality-specific augmentation,352.0,20,2738,6955556,8.164997510115306,14.0,67.98506434519304,True
+ablation: no modality-specific augmentation,open_pmc_clip,ISIC,final Open-PMC-CLIP plug-in without modality-specific augmentation,352.0,40,810,6955556,3.323956620693207,14.0,93.08855555555554,True
+ablation: no clue dropout,open_pmc_clip,BUSI,final Open-PMC-CLIP plug-in without clue dropout,352.0,60,624,6955556,5.434566140174866,32.0,85.21846153846153,True
+ablation: no clue dropout,open_pmc_clip,Kvasir,final Open-PMC-CLIP plug-in without clue dropout,352.0,50,800,6955556,5.432864511013031,20.0,86.65710000000003,True
+ablation: no clue dropout,open_pmc_clip,BTMRI,final Open-PMC-CLIP plug-in without clue dropout,352.0,20,2738,6955556,6.623581643899282,12.0,67.7670552611658,True
+ablation: no clue dropout,open_pmc_clip,ISIC,final Open-PMC-CLIP plug-in without clue dropout,352.0,40,810,6955556,4.875405029455821,14.0,92.78322222222222,True
+ablation: native input size,open_pmc_clip,BUSI,final Open-PMC-CLIP plug-in at the encoder's native input size,224.0,60,624,6955556,3.5834214528401693,32.0,83.405,True
+ablation: native input size,open_pmc_clip,Kvasir,final Open-PMC-CLIP plug-in at the encoder's native input size,224.0,50,800,6955556,4.869155593713125,20.0,85.71320000000001,True
+ablation: native input size,open_pmc_clip,BTMRI,final Open-PMC-CLIP plug-in at the encoder's native input size,224.0,20,2738,6955556,7.19758491118749,8.0,63.00929598788796,True
+ablation: native input size,open_pmc_clip,ISIC,final Open-PMC-CLIP plug-in at the encoder's native input size,224.0,40,810,6955556,3.1712475140889484,14.0,92.67466666666667,True

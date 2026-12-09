@@ -651,6 +651,120 @@
    "Kvasir": 156,
    "BTMRI": 295,
    "ISIC": 203
+  },
+  "further": {
+   "published_means": {
+    "LViT": {
+     "mean10": 64.99,
+     "mean14": 70.22
+    },
+    "CLIPSeg": {
+     "mean10": 69.22,
+     "mean14": 73.72
+    },
+    "DenseCLIP": {
+     "mean10": 58.11,
+     "mean14": 63.7
+    },
+    "ZegCLIP": {
+     "mean10": 61.33,
+     "mean14": 65.85
+    },
+    "SAN": {
+     "mean10": 69.87,
+     "mean14": 74.04
+    },
+    "MaPLe": {
+     "mean10": 59.3,
+     "mean14": 64.23
+    },
+    "MaPLe + Decoder": {
+     "mean10": 66.85,
+     "mean14": 71.98
+    },
+    "VLSM-Adapter": {
+     "mean10": 73.28,
+     "mean14": 76.85
+    },
+    "CausalCLIPSeg": {
+     "mean10": 53.86,
+     "mean14": 61.76
+    },
+    "CAT-Seg": {
+     "mean10": 74.57,
+     "mean14": 77.86
+    },
+    "MedCLIPSeg": {
+     "mean10": 79.02,
+     "mean14": 81.9
+    }
+   },
+   "medclipseg_lead_over_next_best_mean10": 4.45,
+   "paired_per_test_set_range": [
+    -5.49,
+    8.0
+   ],
+   "count_location_rules_gain_paired": {
+    "mean10": 0.81,
+    "ci95_mean10": [
+     0.53,
+     1.08
+    ],
+    "mean14": 0.67,
+    "ci95_mean14": [
+     0.46,
+     0.89
+    ]
+   },
+   "busbra_without_modality_specific_augmentation": -9.8,
+   "primary_selected_members_ensemble": {
+    "mean10": 79.99,
+    "mean14": 82.52
+   },
+   "native_input_size": {
+    "plugins_raised_mean10": 3,
+    "ensemble_gain_over_best_member": 0.25,
+    "final_ensemble_gain_over_best_member": 1.17
+   },
+   "per_modality_constants_max_validation_gain": 0.55,
+   "input_size_choice": {
+    "all_chose_the_smaller": true,
+    "biomedclip_val_dsc": [
+     83.31,
+     82.98
+    ]
+   },
+   "fusion_depth_max_validation_change": 0.6,
+   "medclipseg_table5_lead_over_same_vlm_plugin": {
+    "UniMed-CLIP": 3.98,
+    "BiomedCLIP": 1.51,
+    "PubMedCLIP": 0.72
+   },
+   "patches_per_vlm_range": [
+    12,
+    102
+   ],
+   "trainable_params_millions": {
+    "range": [
+     4.3,
+     7.0
+    ],
+    "ensemble_per_source": 22.5
+   },
+   "training": {
+    "runs": 88,
+    "total_gpu_minutes": 440,
+    "max_minutes": 10.7,
+    "final_plugins_minutes": [
+     2,
+     11
+    ],
+    "larger_plugin_param_ratio": [
+     2.1,
+     2.2
+    ]
+   },
+   "development_step_to_final_plugin_mean10": -0.09
   }
  },
  "not_reproduced": {
@@ -661,5 +775,235 @@
    ],
    "note": "Computed outside this repository in an independent re-analysis of the per-image Dice. scripts/paper_tables.py computes, with datasets as the unit, a t interval of [-2.15, +3.61] and a random-effects (DerSimonian-Laird, Hartung-Knapp) interval of [-2.02, +3.63]."
   }
+ },
+ "data_values": {
+  "description": "Values of the paper's data appendix (datasets table and clue table) that scripts/data_tables.py --check recomputes from the benchmark data. Deviating values are listed in data_not_reproduced.",
+  "total_test_images": 3648,
+  "datasets": {
+   "BUSI": {
+    "test_images": 78,
+    "empty_test_masks": 13,
+    "train_images": 624,
+    "val_images": 78,
+    "median_long_side_px": 564
+   },
+   "BUSBRA": {
+    "test_images": 282,
+    "empty_test_masks": 0
+   },
+   "BUSUC": {
+    "test_images": 122,
+    "empty_test_masks": 0,
+    "median_long_side_px": 256
+   },
+   "BUID": {
+    "test_images": 35,
+    "empty_test_masks": 0
+   },
+   "UDIAT": {
+    "test_images": 25,
+    "empty_test_masks": 0
+   },
+   "Kvasir": {
+    "test_images": 100,
+    "empty_test_masks": 0,
+    "train_images": 800,
+    "val_images": 100,
+    "median_long_side_px": 621
+   },
+   "ColonDB": {
+    "test_images": 360,
+    "empty_test_masks": 0,
+    "median_long_side_px": 574
+   },
+   "ClinicDB": {
+    "test_images": 61,
+    "empty_test_masks": 0,
+    "median_long_side_px": 384
+   },
+   "CVC300": {
+    "test_images": 60,
+    "empty_test_masks": 0,
+    "median_long_side_px": 574
+   },
+   "BKAI": {
+    "test_images": 100,
+    "empty_test_masks": 0,
+    "median_long_side_px": 1280
+   },
+   "BTMRI": {
+    "test_images": 1005,
+    "empty_test_masks": 405,
+    "train_images": 2738,
+    "val_images": 1321
+   },
+   "BRISC": {
+    "test_images": 1000,
+    "empty_test_masks": 140,
+    "median_long_side_px": 512
+   },
+   "ISIC": {
+    "test_images": 379,
+    "empty_test_masks": 0,
+    "train_images": 810,
+    "val_images": 90,
+    "median_long_side_px": 1024
+   },
+   "UWaterlooSkinCancer": {
+    "test_images": 41,
+    "empty_test_masks": 0,
+    "median_long_side_px": 1024
+   }
+  },
+  "clue_share_pct": {
+   "BUSI": {
+    "location": 83,
+    "size": 83,
+    "count": 83,
+    "colour": 0
+   },
+   "BUSBRA": {
+    "location": 100,
+    "size": 0,
+    "count": 0,
+    "shape": 0,
+    "colour": 0
+   },
+   "BUSUC": {
+    "location": 100,
+    "size": 0,
+    "count": 0,
+    "shape": 0,
+    "colour": 0
+   },
+   "BUID": {
+    "location": 100,
+    "size": 0,
+    "count": 0,
+    "shape": 0,
+    "colour": 0
+   },
+   "UDIAT": {
+    "location": 100,
+    "size": 0,
+    "count": 0,
+    "shape": 0,
+    "colour": 0
+   },
+   "Kvasir": {
+    "location": 100,
+    "size": 100,
+    "count": 100
+   },
+   "ColonDB": {
+    "location": 100,
+    "size": 100
+   },
+   "ClinicDB": {
+    "location": 100,
+    "size": 100
+   },
+   "CVC300": {
+    "location": 100,
+    "size": 100
+   },
+   "BKAI": {
+    "location": 100,
+    "size": 100
+   },
+   "ISIC": {
+    "location": 100,
+    "size": 100,
+    "count": 100
+   },
+   "UWaterlooSkinCancer": {
+    "location": 100,
+    "size": 0,
+    "count": 0,
+    "shape": 0,
+    "colour": 100
+   },
+   "BTMRI": {
+    "location": 53,
+    "size": 0,
+    "count": 0,
+    "shape": 0
+   },
+   "BRISC": {
+    "location": 79,
+    "size": 0,
+    "count": 0,
+    "shape": 0,
+    "colour": 1
+   }
+  }
+ },
+ "data_not_reproduced": {
+  "median_long_side_px": {
+   "note": "The paper's values are the median of 30 randomly drawn training images per dataset (seed not recorded). scripts/data_tables.py uses all training images.",
+   "paper": {
+    "BUSBRA": 405,
+    "BUID": 560,
+    "UDIAT": 524,
+    "BTMRI": 512
+   },
+   "all_training_images": {
+    "BUSBRA": 385,
+    "BUID": 584,
+    "UDIAT": 518,
+    "BTMRI": 442
+   }
+  },
+  "clue_share_pct": {
+   "note": "The paper's values come from an earlier keyword count whose word lists were not kept. scripts/data_tables.py counts the clues that REFORM's sentence parser finds, which recognises more shape and colour words.",
+   "paper": {
+    "BUSI": {
+     "shape": 83
+    },
+    "Kvasir": {
+     "shape": 75,
+     "colour": 88
+    },
+    "polyp targets": {
+     "count": "99-100",
+     "shape": "35-53",
+     "colour": "90-97"
+    },
+    "ISIC": {
+     "shape": 70,
+     "colour": 97
+    },
+    "BTMRI": {
+     "colour": 4
+    }
+   },
+   "parser": {
+    "BUSI": {
+     "shape": 82
+    },
+    "Kvasir": {
+     "shape": 98,
+     "colour": 94
+    },
+    "polyp targets": {
+     "count": "100",
+     "shape": "96-100",
+     "colour": "97-100"
+    },
+    "ISIC": {
+     "shape": 99,
+     "colour": 100
+    },
+    "BTMRI": {
+     "colour": 1
+    }
+   }
+  }
+ },
+ "rankdice": {
+  "description": "Appendix A: on 568 source-validation maps of the final ensemble (all of Kvasir, BUSI and ISIC, 300 of BTMRI drawn with seed 0), the expected-Dice cut chose the same mask size as exact RankDice on 561, with at most 0.10 Dice points of expected loss on the others. Checked by scripts/rankdice_check.py --check (needs the released maps).",
+  "maps": 568,
+  "same_size": 561,
+  "max_regret": 0.1
  }
 }
