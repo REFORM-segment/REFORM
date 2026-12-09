@@ -35,14 +35,17 @@ git clone https://github.com/REFORM-segment/REFORM.git && cd REFORM
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements/lock-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu   # or lock-cu128.txt on a GPU
 pip install -e . --no-deps
-pytest -q                                  # 23 tests, CPU, no data needed; includes every number of the paper
+pip install -r requirements/figures.txt    # matplotlib, for the figures
+pytest -q                                  # 24 tests, CPU, no data needed; includes every number of the paper
 ```
 
 Reproduce the paper (details and tolerances in `docs/reproducibility.md`):
 
 | level | what is recomputed | needs | time |
 |---|---|---|---|
-| `python scripts/paper_tables.py --check` | all tables and statistics from the per-image results in `reference/` | nothing | 1 min |
+| `python scripts/paper_tables.py --check` | every table, statistic and result number of the paper (474 values) from `reference/` | nothing | 1 min |
+| `python scripts/paper_figures.py` | the paper's data figures, from `reference/` | nothing | 1 min |
+| `python scripts/data_tables.py --check` | the data appendix (dataset sizes, empty masks, clue shares) | data | 5 min |
 | `make reproduce-eval` | ensemble, decision layer, evaluation, tables, from the released maps | data, released maps | ~15 min CPU |
 | `make reproduce-infer` | patch cache, prediction with the released plug-ins and patch policies, then the above | data, VLMs, released plug-ins, a GPU | ~8 GPU-hours |
 | `make reproduce-full` | training of the 16 plug-ins, patch-policy learning, then the above | data, VLMs, a GPU | ~15 GPU-hours |

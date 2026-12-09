@@ -22,7 +22,10 @@ The lock files pin the environment in which every result was verified; do not up
 update is necessary (security fix, a platform that no longer installs the old versions):
 
 1. create a fresh environment with the new versions and regenerate the lock file (`pip freeze`);
-2. run `pytest -q` and `python scripts/reproduce.py eval`; level 1 must still match exactly;
+2. run `pytest -q` and `python scripts/reproduce.py eval`; level 1 must still match exactly; with the data and the
+   released maps, also `python scripts/data_tables.py --check` and `python scripts/rankdice_check.py --check`; and
+   redraw the figures (`make paper-figures`, `scripts/qualitative_panel.py`) and compare them with the previous
+   release (a newer matplotlib may move single pixels; `requirements/figures.txt` pins the version of the paper);
 3. if a GPU is available, run `python scripts/reproduce.py infer` and compare the means with the paper (tolerances in
    `reproducibility.md`);
 4. record the new versions and the verification in `CHANGELOG.md`.

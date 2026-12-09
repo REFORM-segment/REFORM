@@ -24,5 +24,9 @@ Scripts:
 | `scripts/download_data.py`, `download_vlms.py`, `download_artifacts.py` | pinned, checksum-verified downloads |
 | `scripts/reproduce.py {eval,infer,full}` | the reproduction levels (`reproducibility.md`) |
 | `scripts/paper_tables.py [--results DIR] --check` | all tables and statistics of the paper, checked |
+| `scripts/paper_figures.py` | the paper's data figures (needs `requirements/figures.txt`) |
+| `scripts/qualitative_panel.py --predictions DIR --medclipseg-outputs DIR` | the paper's qualitative figure (data, released maps, MedCLIPSeg re-run) |
+| `scripts/data_tables.py --check` | the data appendix: dataset sizes, empty masks, image sizes, clue shares (needs the data) |
+| `scripts/rankdice_check.py --predictions DIR` | the expected-Dice cut against exact RankDice on source-validation maps |
 | `scripts/find_duplicates.py` | duplicate images of the benchmark |
 | `scripts/medclipseg_rerun/run.sh` | MedCLIPSeg re-run for the paired comparison |
