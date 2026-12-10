@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="404" viewBox="0 0 360 404" role="img" aria-labelledby="title description">
+<title id="title">Paired Dice differences on the MedCLIPSeg benchmark</title>
+<desc id="description">10 unseen targets, +0.73, 90% CI −0.38 to +1.97. All 14 test sets, +0.44, 90% CI −0.39 to +1.33. Without CVC-300, −0.08, 90% CI −1.26 to +1.22. Without source overlaps, +0.74, 90% CI −0.40 to +1.90. The post hoc margin is minus two Dice points.</desc>
+<rect width="360" height="404" fill="#fff"/>
+<g font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+<text x="18.00" y="30" fill="#2b1d21" font-size="22" font-weight="680" text-anchor="start">Paired Dice differences</text>
+<text x="18.00" y="52" fill="#655154" font-size="14" font-weight="400" text-anchor="start">REFORM minus MedCLIPSeg re-run</text>
+<text x="18.00" y="71" fill="#655154" font-size="14" font-weight="400" text-anchor="start">90% confidence intervals</text>
+<text x="76.67" y="91" fill="#a64517" font-size="13" font-weight="400" text-anchor="middle">−2 margin</text>
+<text x="180.00" y="91" fill="#655154" font-size="13" font-weight="400" text-anchor="middle">No difference</text>
+<path d="M23.00 212L335.00 212" fill="none" stroke="#e7d8d6" stroke-width="1"/>
+<path d="M76.67 100L76.67 350" fill="none" stroke="#a64517" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M180.00 100L180.00 350" fill="none" stroke="#998184" stroke-width="1.4"/>
+<path d="M25.00 350L335.00 350" fill="none" stroke="#998184" stroke-width="1"/>
+<path d="M25.00 350L25.00 355" fill="none" stroke="#998184" stroke-width="1"/>
+<text x="25.00" y="374" fill="#655154" font-size="14" font-weight="400" text-anchor="middle">−3</text>
+<path d="M76.67 350L76.67 355" fill="none" stroke="#998184" stroke-width="1"/>
+<text x="76.67" y="374" fill="#655154" font-size="14" font-weight="400" text-anchor="middle">−2</text>
+<path d="M128.33 350L128.33 355" fill="none" stroke="#998184" stroke-width="1"/>
+<text x="128.33" y="374" fill="#655154" font-size="14" font-weight="400" text-anchor="middle">−1</text>
+<path d="M180.00 350L180.00 355" fill="none" stroke="#998184" stroke-width="1"/>
+<text x="180.00" y="374" fill="#655154" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M231.67 350L231.67 355" fill="none" stroke="#998184" stroke-width="1"/>
+<text x="231.67" y="374" fill="#655154" font-size="14" font-weight="400" text-anchor="middle">+1</text>
+<path d="M283.33 350L283.33 355" fill="none" stroke="#998184" stroke-width="1"/>
+<text x="283.33" y="374" fill="#655154" font-size="14" font-weight="400" text-anchor="middle">+2</text>
+<path d="M335.00 350L335.00 355" fill="none" stroke="#998184" stroke-width="1"/>
+<text x="335.00" y="374" fill="#655154" font-size="14" font-weight="400" text-anchor="middle">+3</text>
+<rect x="18" y="104" width="324" height="22" fill="#fff"/>
+<text x="18.00" y="120" fill="#2b1d21" font-size="14" font-weight="650" text-anchor="start">10 unseen targets</text>
+<text x="342.00" y="120" fill="#655154" font-size="13" font-weight="400" text-anchor="end">+0.73  [−0.38, +1.97]</text>
+<path d="M160.37 137L281.78 137" fill="none" stroke="#ac193d" stroke-width="2.4"/>
+<path d="M160.37 132L160.37 142" fill="none" stroke="#ac193d" stroke-width="1.5"/>
+<path d="M281.78 132L281.78 142" fill="none" stroke="#ac193d" stroke-width="1.5"/>
+<circle cx="217.72" cy="137" r="4.8" fill="#ac193d" stroke="#fff" stroke-width="1.2"/>
+<rect x="18" y="158" width="324" height="22" fill="#fff"/>
+<text x="18.00" y="174" fill="#2b1d21" font-size="14" font-weight="650" text-anchor="start">All 14 test sets</text>
+<text x="342.00" y="174" fill="#655154" font-size="13" font-weight="400" text-anchor="end">+0.44  [−0.39, +1.33]</text>
+<path d="M159.85 191L248.72 191" fill="none" stroke="#ac193d" stroke-width="2.4"/>
+<path d="M159.85 186L159.85 196" fill="none" stroke="#ac193d" stroke-width="1.5"/>
+<path d="M248.72 186L248.72 196" fill="none" stroke="#ac193d" stroke-width="1.5"/>
+<circle cx="202.73" cy="191" r="4.8" fill="#ac193d" stroke="#fff" stroke-width="1.2"/>
+<rect x="18" y="228" width="324" height="22" fill="#fff"/>
+<text x="18.00" y="244" fill="#2b1d21" font-size="14" font-weight="650" text-anchor="start">Without CVC-300</text>
+<text x="342.00" y="244" fill="#655154" font-size="13" font-weight="400" text-anchor="end">−0.08  [−1.26, +1.22]</text>
+<path d="M114.90 261L243.03 261" fill="none" stroke="#ac193d" stroke-width="2.4"/>
+<path d="M114.90 256L114.90 266" fill="none" stroke="#ac193d" stroke-width="1.5"/>
+<path d="M243.03 256L243.03 266" fill="none" stroke="#ac193d" stroke-width="1.5"/>
+<circle cx="175.87" cy="261" r="4.8" fill="#ac193d" stroke="#fff" stroke-width="1.2"/>
+<rect x="18" y="282" width="324" height="22" fill="#fff"/>
+<text x="18.00" y="298" fill="#2b1d21" font-size="14" font-weight="650" text-anchor="start">Without source overlaps</text>
+<text x="342.00" y="298" fill="#655154" font-size="13" font-weight="400" text-anchor="end">+0.74  [−0.40, +1.90]</text>
+<path d="M159.33 315L278.17 315" fill="none" stroke="#ac193d" stroke-width="2.4"/>
+<path d="M159.33 310L159.33 320" fill="none" stroke="#ac193d" stroke-width="1.5"/>
+<path d="M278.17 310L278.17 320" fill="none" stroke="#ac193d" stroke-width="1.5"/>
+<circle cx="218.23" cy="315" r="4.8" fill="#ac193d" stroke="#fff" stroke-width="1.2"/>
+<text x="180.00" y="388" fill="#655154" font-size="15" font-weight="400" text-anchor="middle">Difference (Dice points)</text>
+</g>
+</svg>

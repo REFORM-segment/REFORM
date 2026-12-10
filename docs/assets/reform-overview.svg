@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="411" viewBox="0 0 560 411" role="img" aria-labelledby="title description">
+  <title id="title">How REFORM fuses regional predictions</title>
+  <desc id="description">A schematic showing overlapping image patches read through a frozen vision-language model. A trained external plug-in predicts probability and squared error for each patch. An edge-aware reconstruction combines the patch maps into a single relevance map.</desc>
+  <defs>
+    <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
+      <path d="M 19 0 H 0 V 19" fill="none" stroke="#e8cfc1" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#ac193d" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="560" height="411" fill="#fff3eb"/>
+  <path d="M0 61H560M0 329H560" stroke="#e6cfc9"/>
+  <g fill="#54202d" font-family="'Segoe UI', Arial, sans-serif">
+    <text x="29" y="37" font-size="19" font-weight="650">From regional evidence to a global map</text>
+    <text x="34" y="301" font-size="16" font-weight="650">Overlapping patches</text>
+    <text x="373" y="301" font-size="16" font-weight="650">Fused relevance map</text>
+    <text x="280" y="175" text-anchor="middle" font-size="16" font-weight="650">Edge-aware</text>
+    <text x="280" y="198" text-anchor="middle" font-size="16" font-weight="650">fusion</text>
+    <text x="30" y="363" font-size="15">Frozen vision–language model features feed a plug-in.</text>
+    <text x="30" y="387" font-size="15">With learned reliability, higher error reduces a vote’s weight.</text>
+  </g>
+  <g fill="#fffbfa" stroke="#cba5a2">
+    <rect x="34" y="100" width="152" height="171"/>
+    <rect x="374" y="100" width="152" height="171"/>
+  </g>
+  <g fill="url(#grid)">
+    <rect x="35" y="101" width="150" height="169"/>
+    <rect x="375" y="101" width="150" height="169"/>
+  </g>
+  <g transform="translate(34 100)" stroke-width="1.5">
+    <rect x="19" y="19" width="95" height="114" fill="#fbe0c9" fill-opacity=".65" stroke="#b64c18"/>
+    <rect x="57" y="57" width="76" height="95" fill="#f9c6a5" fill-opacity=".55" stroke="#ba5a36"/>
+    <rect x="38" y="76" width="76" height="76" fill="none" stroke="#ac193d" stroke-dasharray="4 3"/>
+    <path d="M57 76H95V95H114V114H95V133H57V114H38V95H57Z" fill="#e96d38" fill-opacity=".50" stroke="#ac193d"/>
+  </g>
+  <path d="M199 218H359" stroke="#ac193d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <g transform="translate(374 100)">
+    <path d="M28 96C28 74 52 60 76 57C105 52 130 73 132 94C136 120 108 144 76 144C52 144 26 121 28 96Z" fill="#fbdac1"/>
+    <path d="M43 98C43 79 58 70 78 67C100 63 118 79 118 98C119 117 99 132 78 132C58 132 43 117 43 98Z" fill="#f7af82"/>
+    <path d="M55 98C55 89 64 80 79 78C91 76 104 86 105 98C107 110 91 121 79 120C65 120 55 108 55 98Z" fill="#de633e"/>
+    <path d="M67 99C67 92 73 88 81 88C90 87 94 93 94 100C94 107 88 111 81 111C74 111 67 106 67 99Z" fill="#ac193d"/>
+  </g>
+</svg>

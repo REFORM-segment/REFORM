@@ -1,0 +1,14 @@
+# REFORM figure sources
+
+The web plates were adapted from the unpublished REFORM manuscript by Tahir Miri, Arhun Abdullazade, Gautam Machiraju, Sanmi Koyejo and Christoph Lippert. The manuscript attributes its original artwork under CC BY 4.0. Third-party benchmark images retain their own terms.
+
+| Figures | Source and web treatment |
+| --- | --- |
+| 1–2 | Manuscript pp. 4–5. The architecture labels and paths are retained. Schematic tiles replace the input-image insets. |
+| 3 | Manuscript p. 10. The full plate shows the original reference and predicted contours, labels and scores over plain backgrounds. The separately displayed Kvasir-SEG pair retains the image and overlays, with acquisition text masked. |
+| 4–7 | Manuscript pp. 25–28. The original validation curves, ablations, capacity and timing plots are cropped to their figure boundaries, with the axes and legends retained. |
+| 8–9 | Manuscript pp. 34–35. The original benchmark comparison and development plots are cropped to their figure boundaries, with the axes and legends retained. |
+
+The Kvasir-SEG source-test example uses image `cju30ajhw09sx0988qyahx9s8` from Kvasir-SEG, by Jha et al. (MMM 2020). Its per-image Dice is 0.5063 for the MedCLIPSeg re-run and 0.7134 for REFORM. Refer to the [dataset publication](https://doi.org/10.1007/978-3-030-37734-2_37) and [Simula terms of use](https://datasets.simula.no/kvasir-seg/).
+
+To regenerate the quantitative plots from the recorded data, use [`scripts/paper_figures.py`](../../../scripts/paper_figures.py) from the repository root. The [qualitative script](../../../scripts/qualitative_panel.py) reproduces the original selection and checks each displayed Dice score. The website’s [benchmark CSV](../benchmark.csv) combines test-set sizes from [`configs/data.yaml`](../../../configs/data.yaml), REFORM scores from [`reference/expected_numbers.json`](../../../reference/expected_numbers.json), and baseline scores from [`reference/published_table2.csv`](../../../reference/published_table2.csv). All CSV rows describe test sets, and the `split` column identifies the source or target role. Scores are in percent.

@@ -1,5 +1,15 @@
 # REFORM documentation
 
+Start with the [repository overview](../README.md) for the method and benchmark results.
+For a local research walkthrough, follow the [project-site preview instructions](project-site.md).
+
+| Goal | Start here |
+| --- | --- |
+| Check the headline numbers without downloading models or images | [Reproducibility](reproducibility.md) |
+| Recompute segmentation scores from fused maps | [Artifacts](artifacts.md) and [reproducibility](reproducibility.md#evaluate-from-fused-maps) |
+| Run a released plug-in or train one | [Installation](installation.md), [command reference](usage.md), and [training](training.md) |
+| Evaluate what the results support | [Benchmark data](data.md), [results](results.md), and [statistics](evaluation-and-statistics.md) |
+
 | page | content |
 |---|---|
 | [installation.md](installation.md) | environment, GPU/CPU installation, Docker |
@@ -14,7 +24,7 @@
 | [ablations.md](ablations.md) | every row of the ablation table: definition, provenance, how to re-run |
 | [configuration.md](configuration.md) | every configuration key |
 | [usage.md](usage.md) | command-line reference with inputs and outputs of each step |
-| [artifacts.md](artifacts.md) | released plug-ins and maps, file layout, checksums |
+| [artifacts.md](artifacts.md) | checkpoint and map archives, file layout, checksums |
 | [reproducibility.md](reproducibility.md) | reproduction levels, verification performed, tolerances, known sources of variation, compute |
 | [troubleshooting.md](troubleshooting.md) | common problems |
 | [maintenance.md](maintenance.md) | for maintainers: releases, dependency updates, re-verification |

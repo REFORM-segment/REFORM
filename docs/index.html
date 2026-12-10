@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REFORM | Read-only medical vision–language segmentation</title>
+  <meta name="description" content="REFORM turns medical images and text into segmentation masks using frozen vision–language models and error-weighted multi-patch reconstruction.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="REFORM | Read-only medical vision–language segmentation">
+  <meta property="og:description" content="Patch-level predictions from frozen medical vision–language models, reconstructed into one segmentation map.">
+  <meta property="og:url" content="https://reform-segment.github.io/REFORM/">
+  <meta property="og:image" content="https://reform-segment.github.io/REFORM/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="REFORM schematic of overlapping patches fused into one relevance map.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/reform-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="frame masthead">
+      <a class="brand" href="#top"><img src="assets/reform-mark.svg" alt="" width="32" height="32">REFORM</a>
+      <nav aria-label="Project">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="figures.html">Figures and data</a>
+        <a href="#reproduce">Reproduce</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="frame introduction" aria-labelledby="project-title">
+      <div class="intro-text">
+        <h1 id="project-title">Read-only medical segmentation</h1>
+        <p class="lead">REFORM segments the finding described in a sentence. It trains an external plug-in on features from pretrained medical <span class="term">vision–language</span> encoders and keeps the encoder weights frozen during training.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/REFORM-segment/REFORM/blob/main/REFORM-paper.pdf">Read paper (PDF)</a>
+          <a class="button" href="https://github.com/REFORM-segment/REFORM">View source code</a>
+        </div>
+      </div>
+      <figure class="overview hero-schematic">
+        <img src="assets/reform-overview.svg" width="560" height="411" alt="Overlapping image patches contribute to one image-wide relevance map. When learned reliability is enabled, higher predicted error reduces a patch pixel’s weight.">
+        <figcaption>Fusion schematic. <a href="#method">See how REFORM builds the mask.</a></figcaption>
+      </figure>
+      <div class="study-credit">
+        <p class="authors"><span>Tahir Miri<sup>1</sup></span>, <span>Arhun Abdullazade<sup>2</sup></span>, <span>Gautam Machiraju<sup>3</sup></span>, <span>Sanmi Koyejo<sup>3,*</sup></span>, <span>Christoph Lippert<sup>1,4,*</sup></span></p>
+        <ul class="affiliations" aria-label="Author affiliations">
+          <li><sup>1</sup> Hasso Plattner Institute</li>
+          <li><sup>2</sup> Middle East Technical University</li>
+          <li><sup>3</sup> Stanford University</li>
+          <li><sup>4</sup> Hasso Plattner Institute for Digital Health at Mount Sinai, Icahn School of Medicine at Mount&nbsp;Sinai</li>
+        </ul>
+        <p class="affiliations">* Joint senior authorship</p>
+      </div>
+    </section>
+
+    <section class="results-section" id="results" aria-labelledby="results-title">
+      <div class="frame section">
+        <div class="section-head">
+          <h2 id="results-title">Segmentation benchmark</h2>
+          <p>One source dataset per modality supplies the training and validation images. The MedCLIPSeg protocol evaluates 3,648 images across four source test sets and 10 unseen target datasets.</p>
+        </div>
+        <div class="results-grid">
+          <div class="results-summary">
+            <table class="data-table summary-table" aria-describedby="dice-note">
+              <caption>Mean Dice (%) by test-set group</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">10 targets</th><th scope="col">All 14 sets</th></tr></thead>
+              <tbody>
+                <tr class="featured"><th scope="row">REFORM ensemble</th><td>79.74</td><td>82.33</td></tr>
+                <tr><th scope="row">Open-PMC-CLIP plug-in</th><td>78.57</td><td>81.21</td></tr>
+                <tr><th scope="row">MedCLIPSeg (published)</th><td>79.02</td><td>81.90</td></tr>
+              </tbody>
+            </table>
+            <p id="dice-note" class="note">Dice measures mask overlap. Each dataset contributes equally to its group mean. REFORM’s 95% intervals are 78.09–81.30 across targets and 81.00–83.58 across all sets.</p>
+          </div>
+          <figure class="paired-plot">
+            <picture>
+              <source media="(max-width: 36rem)" srcset="assets/evidence/paired-dice-compact.svg" width="360" height="404">
+              <img src="assets/evidence/paired-dice.svg" width="560" height="401" alt="Paired differences in Dice points, with 90% confidence intervals. Ten targets +0.73 [−0.38, +1.97]. All test sets +0.44 [−0.39, +1.33]. Excluding CVC-300 −0.08 [−1.26, +1.22]. Excluding source overlaps +0.74 [−0.40, +1.90]." loading="lazy">
+            </picture>
+            <figcaption>The sensitivity rows omit CVC-300 or target images that duplicate or nearly duplicate source training or validation images. <a href="assets/evidence/paired-dice.svg">Full-size chart</a>.</figcaption>
+          </figure>
+          <div class="results-interpretation">
+            <h3>Paired comparison against the re-run</h3>
+            <p>On the same images, REFORM scored +0.73 Dice points across targets and +0.44 across all sets versus the MedCLIPSeg re-run. Both 90% intervals clear the post hoc −2-point non-inferiority margin and include zero. The intervals reflect test-image sampling with one training seed per method.</p>
+            <p>Dataset-level differences go both ways. After Holm correction across 14 tests, the re-run scored higher on BUSUC, and REFORM scored higher on four sets.</p>
+            <p class="section-link"><a href="figures.html#benchmark">Dataset scores and full benchmark analysis</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame section example-layout" id="example" aria-labelledby="example-title">
+      <div class="example-copy">
+        <h2 id="example-title">A Kvasir-SEG case in context</h2>
+        <p>This colonoscopy image had the largest Dice gain for REFORM among the 100 Kvasir-SEG source-test images. Across the full set, mean Dice was 89.75% for REFORM and 90.14% for the MedCLIPSeg re-run.</p>
+        <p class="section-link"><a href="figures.html#qualitative">Qualitative comparisons and image credits</a></p>
+      </div>
+      <figure class="case-study">
+        <div class="case-panel">
+          <div class="case-header"><strong>Kvasir-SEG source test</strong><span>Dice scores</span></div>
+          <div class="comparison-pair" role="group" aria-label="Kvasir-SEG source-test comparison">
+            <div><img src="assets/figures/figure-03-kvasir-medclipseg.webp" width="375" height="376" alt="MedCLIPSeg predicts only a small part of the rightmost region outlined in red. Dice 0.51." loading="lazy"><p>MedCLIPSeg re-run</p></div>
+            <div><img src="assets/figures/figure-03-kvasir-reform.webp" width="375" height="375" alt="REFORM fills more of the rightmost outlined region on the same image. Dice 0.71." loading="lazy"><p>REFORM ensemble</p></div>
+          </div>
+          <div class="case-legend"><span><i aria-hidden="true"></i> Reference outline</span><span><i aria-hidden="true"></i> Predicted mask</span></div>
+        </div>
+        <figcaption>One test image with acquisition text masked. Scores in the panels are on the 0–1 Dice scale.</figcaption>
+      </figure>
+    </section>
+
+    <section class="frame section" id="method" aria-labelledby="method-title">
+      <div class="section-head">
+        <h2 id="method-title">How REFORM works</h2>
+        <p>The plug-in reads intermediate image and text features. A policy selected on validation data chooses the patches and their reconstruction weights for each encoder and source dataset.</p>
+      </div>
+      <div class="method-layout">
+        <ol class="method-steps">
+          <li><h3>Predict on patches</h3><p>The plug-in estimates the probability and squared error at each pixel. A separate head estimates presence from the sentence.</p></li>
+          <li><h3>Reconstruct the image</h3><p>An edge-aware reconstruction combines overlapping predictions. When a policy uses learned reliability, predictions with larger estimated errors receive less weight.</p></li>
+          <li><h3>Produce the mask</h3><p>The ensemble averages maps and presence scores from BiomedCLIP, Open-PMC-CLIP, UniMed-CLIP and PubMedCLIP. An adaptive threshold and selected text-guided rules determine the mask.</p></li>
+        </ol>
+        <div class="method-evidence">
+          <h3>What the ablations measured</h3>
+          <p>Multi-patch reconstruction gained <strong>2.65 to 5.73 Dice points</strong> over one whole-image view across four two-block development plug-ins, with text and threshold held fixed.</p>
+          <p>An Open-PMC-CLIP comparison isolated learned reliability at <strong>+0.46 Dice points</strong> over uniform reliability (95% paired CI 0.10 to 0.82). Both comparisons report mean Dice across the 10 target datasets.</p>
+          <p class="section-link"><a href="figures.html#architecture">Full architecture and equations</a></p>
+          <p class="section-link"><a href="figures.html#benchmark-analysis">Ablation plots</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame section" id="limitations" aria-labelledby="limitations-title">
+      <div class="section-head">
+        <h2 id="limitations-title">Evaluation boundaries</h2>
+        <p>The benchmark measures transfer across datasets in four imaging modalities. The protocol’s prompts, overlapping data and prior use of the test sets limit the conclusions.</p>
+      </div>
+      <dl class="boundary-list">
+        <div><dt>Text derived from masks</dt><dd>Breast ultrasound and colonoscopy captions include count, size and location words derived from reference masks. Without the count and location rules, the ensemble scores 78.93 across targets and 81.66 across all sets. This ablation retains the captions, presence gate and calibration.</dd></div>
+        <div><dt>Repeated benchmark use</dt><dd>Earlier test results informed some design decisions. The parser was developed with target-dataset training sentences in view. The paired result applies to this benchmark.</dd></div>
+        <div><dt>Dataset overlap</dt><dd>54 of 60 CVC-300 images are pixel-identical to CVC-ColonDB test images. Excluding CVC-300 gives a paired difference of −0.08 Dice points across the nine remaining targets (90% CI −1.26 to +1.22).</dd></div>
+        <div><dt>Encoder access and compute</dt><dd>REFORM requires intermediate activations. On source validation, ensemble policies selected an average of 92–295 patch votes per image, depending on modality. The released code can encode additional candidates before excluding near-duplicates from fusion. Wall-clock latency was unmeasured.</dd></div>
+      </dl>
+    </section>
+
+    <section class="resources-section" id="reproduce" aria-labelledby="reproduce-title">
+      <div class="frame section">
+        <div class="section-head">
+          <h2 id="reproduce-title">Reproduce the results</h2>
+          <p>The committed per-image scores support an audit without downloading image data or weights. Rebuilding masks, running inference and training have separate inputs and compute requirements.</p>
+        </div>
+        <div class="resource-grid">
+          <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md"><strong>Reproduction guide</strong><span>Check reported numbers, rebuild masks or run training.</span></a>
+          <a href="https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg"><strong>Benchmark data</strong><span>MedCLIPSeg dataset distribution and terms of use.</span></a>
+          <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/artifacts.md"><strong>Checkpoints and maps</strong><span>Configured hosts, checksums and local-archive options.</span></a>
+        </div>
+        <p class="note licence"><a href="https://github.com/REFORM-segment/REFORM/blob/main/LICENSE">Code is Apache 2.0.</a> <a href="https://github.com/REFORM-segment/REFORM/blob/main/LICENSE-ARTIFACTS.md">Trained plug-ins, maps and per-image result files are CC BY-NC 4.0.</a></p>
+      </div>
+    </section>
+
+    <section class="frame section citation" id="citation" aria-labelledby="citation-title">
+      <div class="section-head">
+        <h2 id="citation-title">Citation</h2>
+        <p>Cite the REFORM project using the software record. See the repository’s <a href="https://github.com/REFORM-segment/REFORM/blob/main/CITATION.cff">citation metadata</a> for the associated unpublished manuscript.</p>
+      </div>
+      <div class="code-panel">
+        <pre><code id="bibtex">@misc{miri2026reform,
+  author = {Miri, Tahir and Abdullazade, Arhun and Machiraju, Gautam and
+            Koyejo, Sanmi and Lippert, Christoph},
+  title  = {{REFORM}: Read-Only Error-Weighted Fusion of Regional Maps
+            for Medical Vision-Language Segmentation},
+  year   = {2026},
+  url    = {https://github.com/REFORM-segment/REFORM}
+}</code></pre>
+        <div class="copy-actions"><button class="button" type="button" id="copy-citation" hidden>Copy BibTeX</button><p role="status" id="copy-status"></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-inner"><a class="brand" href="#top"><img src="assets/reform-mark.svg" alt="" width="27" height="27">REFORM</a><a href="https://github.com/REFORM-segment/REFORM/issues">Questions and reproduction reports</a></div>
+  </footer>
+</body>
+</html>

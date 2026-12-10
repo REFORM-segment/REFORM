@@ -10,21 +10,31 @@ source dataset for training and its test split plus unseen target datasets for t
 | brain MRI | BTMRI | BRISC |
 | dermoscopy | ISIC | UWaterloo skin cancer |
 
-The 14 test sets have 3,648 images (`configs/data.yaml` lists the count per set). Training uses only the source
-training split; every choice of the method is made on the source validation split; target datasets are only
-scored.
+The 14 test sets have 3,648 images ([dataset configuration](../configs/data.yaml)). Each plug-in trains on its
+source dataset's training split. Source validation data are used for checkpoint selection, patch policies, and
+decision-rule fitting. The same test sets were used throughout development. The manuscript discloses that earlier
+test results informed choices about the threshold, retained components, per-image prompts, and the reported
+ensemble. The parser also drew on target training sentences. See the [evaluation guide](evaluation-and-statistics.md)
+for how the reported intervals and duplicate checks should be interpreted.
 
 ## Download
 
+The downloader and the CLI use `data/medclipseg` by default when run from the repository root.
+To use a different location, set `REFORM_DATA_ROOT` before downloading and keep the same value
+when running the method.
+
 ```bash
-export REFORM_DATA_ROOT=$PWD/data/medclipseg
+export REFORM_DATA_ROOT="$PWD/data/medclipseg"
 python scripts/download_data.py
 ```
 
-The data come from the Hugging Face dataset `TahaKoleilat/MedCLIPSeg` at revision
-`b52c8f576b60f3687b8acc7a08fa45080163ee79`; each zip is checked against the sha256 in `configs/data.yaml`. These are
-byte-identical to the files used for all results. Licence: CC-BY-NC-4.0 (the identities and licences of the
-original datasets are those stated by the distribution). This repository does not redistribute the data.
+In PowerShell, set the path with `$env:REFORM_DATA_ROOT = "$PWD/data/medclipseg"`. Use
+`--datasets Kvasir CVC300` for the [README example](../README.md#run-a-trained-plug-in).
+
+The [MedCLIPSeg dataset distribution](https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg)
+provides the benchmark images, masks, and prompts under CC BY-NC 4.0. The script fetches
+the revision in [`configs/data.yaml`](../configs/data.yaml), verifies each ZIP by SHA-256,
+and checks the number of test images after extraction.
 
 ## Layout
 

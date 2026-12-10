@@ -1,17 +1,71 @@
 # Reproducibility
 
+Run the commands from the repository root after [installing the Python 3.12 environment](installation.md).
+Choose the least expensive starting point that exercises the part of the pipeline you want to check.
+
 ## Levels
 
-| level | command | recomputed | expected agreement |
-|---|---|---|---|
-| 0 | `python scripts/paper_tables.py --check` | every table, statistic and number of the paper's text, captions and appendices that comes from results, from the files in `reference/` | exact (474 values) |
-| 1 | `python scripts/reproduce.py eval` | ensemble from the released member maps, decision layer on validation maps, Dice of all 3,648 test images, then level 0 | exact |
-| 2 | `python scripts/reproduce.py infer` | patch cache, prediction of the 16 released plug-ins with the released patch policies, then level 1 | within the GPU tolerances below |
-| 3 | `python scripts/reproduce.py full` | size priors, training of the 16 plug-ins, patch-policy learning, then level 2 | within the training variation below |
+| Level | Command | Recomputes | Additional inputs |
+| --- | --- | --- | --- |
+| 0 | `python scripts/paper_tables.py --check` | 474 checked results and statistics from committed per-image scores and archived results | None |
+| 1 | `python scripts/reproduce.py eval` | Ensemble from the member maps, validation decisions, and Dice on all 3,648 test images | Benchmark data and released fused maps |
+| 2 | `python scripts/reproduce.py infer` | Patch cache, inference with 16 released plug-ins and their policies, and level 1 evaluation | Benchmark data, pinned VLMs, released checkpoints, and a GPU |
+| 3 | `python scripts/reproduce.py full` | Size priors, training of 16 plug-ins, patch-policy learning, inference, and evaluation | Benchmark data, pinned VLMs, and a GPU |
 
-Each level ends with the automatic check against the paper. Level 1 needs the data and the released maps
-(`scripts/download_data.py`, `scripts/download_artifacts.py --what predictions`); levels 2 and 3 also the VLMs
-(`scripts/download_vlms.py`) and a GPU.
+### Check results and redraw figures
+
+~~~bash
+python scripts/paper_tables.py --check
+python -m pip install -r requirements/figures.txt
+python scripts/paper_figures.py
+~~~
+
+The table check compares against [the manuscript values](../reference/expected_numbers.json) at
+the recorded precision. It writes `paper_numbers.json` and `paper_tables.md` to `results/paper/`.
+The figure script writes to `results/paper/figures/`. The committed inputs and the scope of each
+script are documented in the [reference-file guide](../reference/README.md) and
+[coverage table](#coverage-of-the-paper).
+
+### Evaluate from fused maps
+
+~~~bash
+export REFORM_DATA_ROOT="$PWD/data/medclipseg"
+python scripts/download_data.py
+python scripts/download_artifacts.py --what predictions
+python scripts/reproduce.py eval
+~~~
+
+The evaluator uses source validation masks to derive decision rules and uses test masks to
+score predictions. It writes per-model outputs under `runs/evaluation_eval/` and checks
+the resulting tables under `runs/paper_eval/` against the printed values. The CLI and downloader
+both use `data/medclipseg` when `REFORM_DATA_ROOT` is unset. See
+[benchmark layout](data.md) for the data path and PowerShell syntax, and
+[artifact downloads](artifacts.md) for checksums and local archives.
+
+### Recompute maps or train from scratch
+
+In the [GPU environment](installation.md), prepare the [benchmark data](data.md) and
+fetch the pinned encoders. To use the existing plug-ins, fetch the checkpoint archive and
+run inference.
+
+~~~bash
+python scripts/download_vlms.py
+python scripts/download_artifacts.py --what checkpoints
+python scripts/reproduce.py infer --runs runs/inference
+~~~
+
+To train new plug-ins and search for their patch policies, run `full` after preparing the
+benchmark and encoders. Each command uses its own output directory so the runs can be compared.
+
+~~~bash
+python scripts/reproduce.py full --runs runs/retraining
+~~~
+
+Add `--dry-run` to any `reproduce.py` invocation to print the command sequence. Every
+sequence ends with the same strict table check. The `infer` and `full` runs can produce small
+differences and return a mismatch after writing summaries to their `paper_infer/` or
+`paper_full/` subdirectories. Review the individual differences using the
+[known sources of variation](#known-sources-of-variation).
 
 ## What was verified for this release
 
@@ -24,7 +78,7 @@ checked against that code and against the stored results, on CPU, with the envir
 | Ensemble maps rebuilt from the four members' maps | 5,237 of 5,237 maps byte-identical |
 | Decision layer and Dice of the final ensemble | 10,944 of 10,944 per-image values identical; all decisions identical (calibration coefficients equal to 1e-15) |
 | Decision layer and Dice of the four plug-ins and the reliability ablation | 5 x 14,592 per-image values identical |
-| Every number of the paper from the result files | 474 of 474 identical (one further value came from an external analysis, see below) |
+| Checked manuscript results from committed result files | 474 of 474 matched at the recorded precision |
 | Data figures of the paper (`scripts/paper_figures.py`) | all six pixel-identical to the paper's figures (rendered at 150 dpi) |
 | Qualitative figure (`scripts/qualitative_panel.py`) | pixel-identical; every shown mask reproduces its stored per-image Dice |
 | Data appendix (`scripts/data_tables.py`) | 99 of 99 checked values identical; deviations listed below |
@@ -47,11 +101,11 @@ prediction was established component by component on CPU, as listed above.
 
 | part of the paper | regenerated by | inputs |
 |---|---|---|
-| Table 1 (including the published methods' means), the main-results text, the decision-layer table, the patch-policy tables, the single plug-in table, the ablation table, the paired comparison with MedCLIPSeg, Holm correction, sensitivity analyses, and every result number of the captions and appendices (training runs and times, parameter counts, validation choices, native input size, primary ensemble, development path) | `python scripts/paper_tables.py --check` | `reference/` (no data, no GPU) |
+| Table 1, main-results statistics, decision-layer and patch-policy tables, single-model results, ablations, paired comparison, Holm correction, sensitivity analyses, and archived results from the development appendices | `python scripts/paper_tables.py --check` | `reference/` (no benchmark download or GPU) |
 | Figures: the three facts (a-c), the development path, the input-size, plug-in-size and ablation training curves, the training times | `python scripts/paper_figures.py` | `reference/` |
 | Qualitative figure | `python scripts/qualitative_panel.py` | benchmark data, released maps, MedCLIPSeg's masks from its re-run (`scripts/medclipseg_rerun`, GPU) |
 | Data appendix: datasets table (test, empty, train and validation counts, image sizes) and clue table | `python scripts/data_tables.py --check` | benchmark data |
-| Expected-Dice cut against exact RankDice (Appendix A) | `python scripts/rankdice_check.py` | released ensemble maps |
+| Expected-Dice cut against exact RankDice (Appendix A) | `python scripts/rankdice_check.py --check` | released ensemble maps |
 | Settings stated in the text (architecture, training, segmentator, decision layer) | `configs/reform.yaml`, `configs/members.yaml` | see `configuration.md` |
 | Method figures (overview, plug-in) | drawings, not generated from data | - |
 
@@ -86,9 +140,9 @@ with a fresh stream (+0.53 to +1.10).
 1. **Half precision and kernel choice on GPUs.** Training uses float16 autocast and `cudnn.benchmark`; prediction
    uses float16 autocast. Repeating a prediction on another GPU changed stored map values by at most 2/255 in the
    original runs. Expect level 2 to agree with the paper to within a few hundredths of a Dice point on the means.
-2. **One training seed.** Every plug-in was trained once (seed 0); GPU training is not bit-reproducible, so a level 3
-   run gives different plug-ins. The paper's intervals cover the sampling of test images only, not training
-   variation; individual datasets can move by more than the means.
+2. **One training seed.** Every plug-in was trained once (seed 0), and repeating GPU training can produce different
+   plug-ins. The image-bootstrap intervals reflect test-image sampling for these checkpoints. Repeated training
+   can move individual dataset results more than the means.
 3. **SLIC on different CPUs.** On one host CPU type, SLIC produced different superpixels for a few images
    (brain-MRI validation and BRISC test sets). This changes patch boxes and the superpixel term for those images.
    Compare `reform cache --check` with `reference/cache_sha256.json`; the released patch policies were learned with
