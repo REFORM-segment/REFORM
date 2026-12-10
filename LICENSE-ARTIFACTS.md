@@ -19,3 +19,14 @@ CC-BY-NC-4.0. The plug-ins are only usable together with the frozen VLMs, each u
 | UniMed-CLIP | CC-BY-NC-4.0 |
 
 The benchmark data are not redistributed here; `scripts/download_data.py` fetches them from their source.
+
+## What the licences allow
+
+| material | licence | research and other non-commercial use | commercial use |
+|---|---|---|---|
+| source code, configurations, scripts, documentation | Apache-2.0 | yes | yes, under the Apache-2.0 terms (keep the licence and `NOTICE`) |
+| trained plug-ins, fused maps, per-image result files | CC-BY-NC-4.0 | yes, including copying, redistribution and modification, with attribution (cite the paper, `CITATION.cff`) | no |
+| frozen VLMs and benchmark data (not part of this release) | their own licences (`THIRD_PARTY_NOTICES.md`) | as their licences allow | not for UniMed-CLIP or the benchmark data |
+
+A model built for commercial use would need its own training on data and VLMs whose licences permit it; the code
+allows this, the released plug-ins and maps do not.

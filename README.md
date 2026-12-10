@@ -83,7 +83,8 @@ reform predict --member open_pmc_clip --source Kvasir --checkpoints artifacts/ch
 
 Code: Apache-2.0 (`LICENSE`). Released plug-ins, maps and per-image result files: CC-BY-NC-4.0, because the
 benchmark data and the UniMed-CLIP weights are non-commercial (`LICENSE-ARTIFACTS.md`). The benchmark data
-are not redistributed. Third-party components: `THIRD_PARTY_NOTICES.md`.
+are not redistributed. Third-party components: `THIRD_PARTY_NOTICES.md`. What each licence allows for research and
+commercial use: `LICENSE-ARTIFACTS.md`.
 
 ## Citation
 
