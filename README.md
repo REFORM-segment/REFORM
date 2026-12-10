@@ -50,7 +50,7 @@ shows paired differences against the MedCLIPSeg re-run on the same test images. 
 90% intervals clear the post hoc −2 Dice-point non-inferiority margin and include zero.
 
 <p align="center">
-  <a href="docs/assets/evidence/paired-dice.svg"><img src="docs/assets/evidence/paired-dice.svg" width="680" alt="REFORM minus the MedCLIPSeg re-run, with 90% confidence intervals: 10 targets +0.73 [−0.38, +1.97], all test sets +0.44 [−0.39, +1.33], excluding CVC-300 −0.08 [−1.26, +1.22], and excluding source overlaps +0.74 [−0.40, +1.90]."></a>
+  <a href="docs/assets/evidence/paired-dice.svg"><img src="docs/assets/evidence/paired-dice-compact.svg" width="560" alt="REFORM minus the MedCLIPSeg re-run, with 90% confidence intervals: 10 targets +0.73 [−0.38, +1.97], all test sets +0.44 [−0.39, +1.33], excluding CVC-300 −0.08 [−1.26, +1.22], and excluding source overlaps +0.74 [−0.40, +1.90]."></a>
 </p>
 
 The target-only sensitivity analyses exclude CVC-300 in one comparison and exact or near copies of
@@ -69,15 +69,19 @@ per method.
 </p>
 
 **Left** MedCLIPSeg re-run, Dice 0.51. **Right** REFORM ensemble, Dice 0.71. Red outlines
-mark the reference and green marks the prediction. Figure 3 selected this source-test case
-for its large REFORM Dice gain. The display obscures acquisition text. [Kvasir-SEG, Jha et al.](https://doi.org/10.1007/978-3-030-37734-2_37) · [Image provenance and reuse](docs/assets/figures/README.md)
+mark the reference and green marks the prediction. Figure 3 shows the Kvasir-SEG test image
+with the largest Dice gain for REFORM. Across all 100 Kvasir-SEG test images, mean Dice
+was 90.14% for the MedCLIPSeg re-run and 89.75% for REFORM. The display obscures
+acquisition text. [Kvasir-SEG, Jha et al.](https://doi.org/10.1007/978-3-030-37734-2_37) · [Image provenance and reuse](docs/assets/figures/README.md)
 
 ## Reproduce the results
 
-Start from the repository root with Python 3.12. This CPU setup checks the committed
-results without downloading the benchmark or VLM weights.
+This CPU setup checks the committed results without downloading the benchmark or VLM
+weights. Use Python 3.12 and run the remaining commands from the repository root.
 
 ~~~bash
+git clone https://github.com/REFORM-segment/REFORM.git
+cd REFORM
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements/lock-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
@@ -103,14 +107,14 @@ python -m pytest -q
 | `python scripts/reproduce.py full` | Plug-in training, patch-policy search, prediction and evaluation | Benchmark data, pinned VLMs and a GPU |
 
 The [reproducibility guide](docs/reproducibility.md) gives download commands, verification
-coverage, and expected variation. See [installation](docs/installation.md) for the CUDA
-12.8 and Docker environments.
+coverage, and expected variation. See [installation](docs/installation.md) for PowerShell,
+CUDA 12.8, and Docker.
 
 ## Run a trained plug-in
 
 In the installed environment, the following example writes CVC-300 probability maps with the
 Open-PMC-CLIP plug-in trained on Kvasir-SEG. It fetches both datasets because prompt selection
-compares each test prompt with the source training captions.
+compares each test prompt with the source training captions. CUDA is used if available.
 
 ~~~bash
 export REFORM_DATA_ROOT="$PWD/data/medclipseg"
@@ -122,7 +126,9 @@ reform predict --member open_pmc_clip --source Kvasir --datasets CVC300 --splits
   --checkpoints artifacts/checkpoints --cache runs/patch_cache --out runs/predictions
 ~~~
 
-See the [command reference](docs/usage.md) for the output layout and the
+The maps and prediction CSV are written under
+`runs/predictions/open_pmc_clip/Kvasir/learned/CVC300_test/`. See the
+[artifact guide](docs/artifacts.md) for a local checkpoint archive and the
 [decision guide](docs/decision-and-ensemble.md) for mask generation.
 
 ## Repository guide
@@ -151,8 +157,7 @@ manuscript.
 ~~~
 
 Code is [Apache-2.0](LICENSE). Trained plug-ins, fused maps, and per-image benchmark results
-are [CC BY-NC 4.0](LICENSE-ARTIFACTS.md). The artifact destinations are
-[Hugging Face](https://huggingface.co/REFORM-segment/REFORM) and
-[Zenodo](https://doi.org/10.5281/zenodo.25025615). The [benchmark data](docs/data.md) come
-from the upstream distribution. See [third-party notices](THIRD_PARTY_NOTICES.md) and
+are [CC BY-NC 4.0](LICENSE-ARTIFACTS.md). The [artifact guide](docs/artifacts.md) lists
+archive locations and checksum instructions. The [benchmark data](docs/data.md) come from
+the upstream distribution. See [third-party notices](THIRD_PARTY_NOTICES.md) and
 [maintainers](MAINTAINERS.md) for component licences and project contacts.

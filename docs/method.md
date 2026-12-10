@@ -1,8 +1,8 @@
 # Method
 
-REFORM reads a frozen medical VLM and adds three parts: a trained **plug-in** that turns the VLM's features of
-one image patch into dense evidence, a **segmentator** that encodes many patches and fuses their evidence, and a
-label-free **decision layer**. The final model averages four such models built on four VLMs.
+REFORM reads a frozen medical VLM. An external **plug-in** turns the features of one image patch into
+segmentation evidence. A **segmentator** combines the evidence from multiple patches, and a **decision layer**
+converts the fused map into a mask. The final ensemble averages maps and presence scores from four VLMs.
 
 ## Access model
 
@@ -15,10 +15,10 @@ checks a SHA-256 fingerprint before and after each run and records the result as
 
 ## Pipeline for one image and its sentence T0
 
-1. **Text.** The sentence is parsed into wording-independent clues (location zones, count, size, colour,
-   shape, margin, finding, normal) and re-rendered in the source dataset's style (T1). Per test image, T1 is used
-   only if the VLM's own text encoder finds it closer to the source training sentences than T0
-   (`reform/text.py`, `reform/predict.py`).
+1. **Text.** The parser extracts clues such as location, count and size, then rewrites the sentence in the
+   source dataset's style (T1). Source validation uses the original sentence (T0). On test images, each member
+   chooses T1 if its encoder finds a greater maximum cosine similarity to the source training sentences than it
+   finds for T0. See [`text.py`](../src/reform/text.py) and [`predict.py`](../src/reform/predict.py).
 2. **Patches.** A deterministic superset of patches covers the image: grids 1x1 to 4x4, random multi-scale
    squares, boxes around SLIC superpixels and around two levels of merged superpixel regions; a per-modality
    *patch policy* selects a subset (`reform/patches.py`, `reform/policy.py`).
@@ -26,22 +26,28 @@ checks a SHA-256 fingerprint before and after each run and records the result as
    frozen VLM and decoded by the plug-in into a probability map P_j and a predicted squared-error map E_j
    (`reform/plugin.py`).
 4. **Fusion.** The patch maps are fused into one relevance map by weighted, edge-aware inverse reconstruction.
-   The selected policy either uses learned pixel-wise reliability or assigns uniform reliability to the votes
-   ([fusion implementation](../src/reform/fusion.py)).
-5. **Ensemble.** The relevance maps and presence probabilities of the four VLMs' models are averaged
-   (`reform/ensemble.py`).
-6. **Decision.** Presence gate, calibration, location prior, per-image expected-Dice threshold and count rule
-   give the mask (`reform/decision.py`).
+   The [selected policies](../reference/policies/) use learned pixel-wise reliability in 14 of the 16 final
+   member/source combinations. Open-PMC-CLIP and PubMedCLIP use uniform reliability for the colonoscopy source.
+   Patch priors and border tapers still apply in those cases. See [`fusion.py`](../src/reform/fusion.py).
+5. **Ensemble.** The four models contribute equally to the relevance map and presence score. The ensemble
+   keeps the original sentence for the final text rules, even when a member used a rewrite for its map.
+   See [`ensemble.py`](../src/reform/ensemble.py).
+6. **Decision.** A low text-derived presence score gives an empty mask. Otherwise, the decision applies any
+   retained Platt calibration and location prior, selects an expected-Dice threshold, then applies the count
+   rule if retained and applicable. Threshold search uses a copy with a long side at most 256 pixels and
+   applies the selected threshold to the original-resolution map. Calibration and rule selection use source
+   validation masks.
+   See [`decision.py`](../src/reform/decision.py).
 
 ## Equations and their code
 
 | paper | quantity | code |
 |---|---|---|
-| Eq. 1 (weights) | w_j(p) = pi_j · t_j(p) · r_j(p) / mean_w with pi_j = f_j^gamma (× whole-image weight × size-word factor × exp(table cell)), r_j = 1/(1 + E_j/tau) or 1 | `fusion.prior_weights`, `fusion._obs` (taper t_j), `fusion.dense_terms` (r_j, tau, mean_w) |
+| Eq. 1 (weights) | w_j(p) = ϖ_j · t_j(p) · r_j(p) / mean_w with ϖ_j = f_j^gamma (× whole-image weight × size-word factor × exp(table cell)), r_j = 1/(1 + E_j/tau) or 1. The implemented tau uses the median positive predicted error over selected patch cells. | `fusion.prior_weights`, `fusion._obs` (taper t_j), `fusion.dense_terms` (r_j, tau, mean_w) |
 | Eq. 2 (inverse problem) | h* = argmin Σ_j Σ_p w_j(p)(h_p − P_j(p))² + λ_g hᵀL h + λ_sp Σ_s Σ_{p∈s}(h_p − mean_s h)² + η‖h‖² | normal equations and Jacobi-preconditioned CG in `fusion._solve_batch` / `fusion.solve_settings`; L from `Segmentator.image_edge_weights` |
 | App. A (plug-in) | lateral 1×1 projections of blocks 4/8/12, fusion blocks (self-attention, image→text and text→image cross-attention, MLP), FiLM, decoder, pixel stem, text spatial prior, presence and reliability heads | `plugin.PlugIn`, `plugin.FusionBlock` |
 | App. A (loss) | BCE + soft Dice on main and auxiliary outputs, presence BCE, reliability BCE against the detached squared error | `train.seg_loss`, `train.train_plugin` |
-| App. B (metric) | per-image Dice with MedCLIPSeg's rules for empty masks | `decision.medclipseg_dsc` |
+| App. C (metric) | per-image Dice with MedCLIPSeg's rules for empty masks | `decision.medclipseg_dsc` |
 | Sec. 3.4 (decision) | calibration sigmoid(a·logit(H)+b); location prior H(1 − α + αZ); expected-Dice cut maximising 2Σ_{i≤k}q_i/(k + Σ_i q_i); count rule | `decision.calibrate`, `decision.zone_map`, `decision.ed_cut`, `decision.keep_components`, `decision.make_mask` |
 
 ### Plug-in equations
@@ -52,7 +58,7 @@ working width using $1\times1$ convolutions for the visual tokens and linear map
 
 $$
 F_j = \operatorname{GN}\!\left(\sum_{\ell\in\{4,8,12\}} W_\ell * F_j^{(\ell)}\right),
-\qquad T = W_t t,
+\qquad T = t W_t,
 \qquad \hat e = \operatorname{GELU}\bigl(W_e \operatorname{LN}(e)\bigr).
 $$
 
@@ -114,9 +120,22 @@ checkpoint, the patch policy, the source-style rewriting, calibration and locati
 architecture (fusion depth per VLM), the optimisation recipe, the fusion constants above and the decision rules.
 At test time a dataset is routed to the plug-ins of its modality, as the benchmark prescribes.
 
+## Patch counts and inference
+
+The selected patch policies average about 92, 156, 295 and 203 votes per image across the four ensemble
+members for breast ultrasound, colonoscopy, brain MRI and dermoscopy respectively. These counts come
+from the source-validation policy records after removing overlapping candidates at IoU ≥ 0.8. The
+released predictor encodes the budget-eligible candidates in batches, and the final selection gives
+discarded near-duplicate patches zero weight during fusion. The encoder can therefore process more
+crops than the reported number of fusion votes. The study reports 30 stochastic whole-image passes
+for MedCLIPSeg and leaves the wall-clock comparison open.
+See [`policy.py`](../src/reform/policy.py), [`predict.py`](../src/reform/predict.py) and the
+[patch-policy records](../reference/policies/).
+
 ## What the method uses from the sentences
 
-The benchmark gives one sentence per test image; for colonoscopy and breast ultrasound these sentences state
-count, size and location words that the benchmark authors computed from the reference masks. The presence gate,
-the location prior and the count rule read these words. [Results](results.md) reports the ensemble with and without
-these rules (79.74 / 82.33 with, 78.93 / 81.66 without).
+The benchmark gives one sentence per test image. For colonoscopy and breast ultrasound, its authors computed
+count, size and location clues from the reference masks. The sentence embedding feeds the presence head. The
+count and location rules read the parsed clues. Inference uses the image and supplied sentence, so even with
+these two rules disabled, the encoder and presence head still receive caption information. See the
+[ablation results](results.md#effect-of-fusion-reliability-and-text-rules).

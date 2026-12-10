@@ -1,11 +1,13 @@
 # Results
 
-Every number on this page is produced by `python scripts/paper_tables.py --check` from the files in `reference/`
-(output `paper_numbers.json`, `paper_tables.md`) and checked against the paper (`reference/expected_numbers.json`).
+Run `python scripts/paper_tables.py --check` to regenerate the aggregate results from the committed
+[reference files](../reference/) and check the recorded manuscript values. It writes `paper_numbers.json`
+and `paper_tables.md`. See the [evaluation guide](evaluation-and-statistics.md) for the statistical methods.
 
 ## Dice (%) of the final models on the 14 test sets
 
-Sources: BUSI, Kvasir, BTMRI, ISIC; the others are unseen targets.
+BUSI, Kvasir, BTMRI and ISIC are source-dataset test splits. The other ten datasets are targets. Each
+test set contributes equally to the 10-target and 14-set means.
 
 | model | BUSI | BUSBRA | BUSUC | BUID | UDIAT | Kvasir | ColonDB | ClinicDB | CVC300 | BKAI | BTMRI | BRISC | ISIC | UWaterloo | mean 10 | mean 14 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -18,30 +20,51 @@ Sources: BUSI, Kvasir, BTMRI, ISIC; the others are unseen targets.
 95 % intervals: REFORM mean 10 [78.09, 81.3], mean 14 [81.0, 83.58]; single plug-ins (mean 14):
 BiomedCLIP [77.51, 80.23]; Open-PMC-CLIP [79.91, 82.48]; UniMed-CLIP [77.03, 79.94]; PubMedCLIP [74.93, 77.64].
 
-Without the count and location rules (calibration kept) the ensemble scores 78.93 / 81.66.
 Taking, for each test set, the best of the four plug-ins (an oracle reference, chosen with test results) gives
 79.48 / 81.88.
 
 ## Against the published methods (MedCLIPSeg, Table 2)
 
-REFORM ranks first of the twelve methods on both means and is best on 7 test sets
-(BUSBRA, UDIAT, ClinicDB, CVC300, BKAI, BTMRI, BRISC). MedCLIPSeg (published: 79.02 / 81.90)
-is best on the others; REFORM minus MedCLIPSeg there: BUSI -2.42, BUSUC -2.85, BUID -3.92, Kvasir -0.40, ColonDB -0.69, ISIC -0.17, UWaterlooSkinCancer -5.48.
+REFORM has the highest point estimates on both means and on seven test sets (BUSBRA, UDIAT, CVC-ClinicDB,
+CVC-300, BKAI, BTMRI and BRISC). MedCLIPSeg's published means are 79.02 and 81.90. On the seven sets where
+it leads, REFORM trails by 0.17 Dice points on ISIC to 5.48 points on UWaterloo.
+
+In [MedCLIPSeg’s published backbone ablation](../reference/published_medclipseg_table5.json), its model
+scores higher than the single REFORM plug-in on all three shared backbones. The target mean differs by
+3.98 Dice points for UniMed-CLIP, 1.51 for BiomedCLIP and 0.72 for PubMedCLIP. These are comparisons
+of published means. The paired image-level analysis below compares the four-member REFORM ensemble
+with MedCLIPSeg on UniMed-CLIP.
 
 ## Paired comparison with the MedCLIPSeg re-run (same 3,648 images)
 
-| | difference | 90 % CI | 95 % CI | non-inferior at −2 |
+| Test sets | REFORM minus MedCLIPSeg (Dice points) | 90% CI | 95% CI | 90% lower bound above −2 |
 |---|---|---|---|---|
-| mean 10 | +0.73 | [-0.38, 1.97] | [-0.61, 2.24] | True |
-| mean 14 | +0.44 | [-0.39, 1.33] | [-0.52, 1.51] | True |
-| mean 9 (without CVC-300) | -0.08 | [-1.26, 1.22] | [-1.53, 1.48] | True |
-| mean 10 without copies of source training/validation images | +0.74 | [-0.4, 1.9] | [-0.64, 2.14] | True |
+| 10 targets | +0.73 | [−0.38, +1.97] | [−0.61, +2.24] | Yes |
+| All 14 sets | +0.44 | [−0.39, +1.33] | [−0.52, +1.51] | Yes |
+| 9 targets, excluding CVC-300 | −0.08 | [−1.26, +1.22] | [−1.53, +1.48] | Yes |
+| 10 targets, excluding exact and near copies of source training or validation images | +0.74 | [−0.40, +1.90] | [−0.64, +2.14] | Yes |
 
-After Holm correction over the 14 test sets (bootstrap and sign-flip p-values agree), REFORM is better on
-BUSBRA, CVC300, BTMRI, BRISC and MedCLIPSeg on BUSUC.
-REFORM is better on 1,852 and worse on 1,197 of the 3,648 test images.
-The MedCLIPSeg re-run is within 0.07 points of its published value on every test set.
+The means clear the post hoc −2-point margin, and every interval includes zero. The re-run is within
+0.07 Dice points of the published value on every test set. After Holm correction across the 14 sets,
+both paired tests find higher Dice for REFORM on BUSBRA, CVC-300, BTMRI and BRISC, and higher Dice for
+MedCLIPSeg on BUSUC. REFORM has higher Dice on 1,852 images, lower Dice on 1,197, and equal Dice on 599.
 
-## Ablations
+The [featured Kvasir-SEG image](index.html#example) is the largest-gain case from that source-test split
+(0.7134 vs 0.5063 Dice). Across the entire 100-image Kvasir-SEG test split, the corresponding averages
+are 89.75% for REFORM and 90.14% for the MedCLIPSeg re-run. See the [figure provenance](assets/figures/README.md)
+and the committed [REFORM](../reference/results/ensemble/per_image_dsc.csv.gz) and
+[MedCLIPSeg scores](../reference/medclipseg_rerun/per_image_dsc.csv).
 
-See `ablations.md`.
+## Effect of fusion, reliability and text rules
+
+| Matched comparison | Change in mean Dice across 10 targets |
+|---|---:|
+| Multi-patch reconstruction versus a whole-image view | +2.65 to +5.73 points across four two-block development plug-ins |
+| Learned versus uniform reliability with Open-PMC-CLIP, using the same patches | +0.46 points (95% CI [+0.10, +0.82]) |
+| Final ensemble versus its strongest single member (Open-PMC-CLIP) | +1.17 points (95% CI [+0.34, +2.04]) |
+
+With the count and location rules disabled and calibration retained, the ensemble scores 78.93 across
+the 10 targets and 81.66 across all 14 sets. The rules add +0.81 and +0.67 Dice points respectively
+(95% paired intervals [+0.53, +1.08] and [+0.46, +0.89]). In both variants the models still use the
+supplied captions, which include mask-derived information for breast ultrasound and colonoscopy.
+See the [full ablation table](ablations.md) and [Figure 8](figures.html#benchmark).

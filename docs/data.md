@@ -19,15 +19,22 @@ for how the reported intervals and duplicate checks should be interpreted.
 
 ## Download
 
+The downloader and the CLI use `data/medclipseg` by default when run from the repository root.
+To use a different location, set `REFORM_DATA_ROOT` before downloading and keep the same value
+when running the method.
+
 ```bash
-export REFORM_DATA_ROOT=$PWD/data/medclipseg
+export REFORM_DATA_ROOT="$PWD/data/medclipseg"
 python scripts/download_data.py
 ```
 
-The data come from the Hugging Face dataset `TahaKoleilat/MedCLIPSeg` at revision
-`b52c8f576b60f3687b8acc7a08fa45080163ee79`; each zip is checked against the sha256 in `configs/data.yaml`. These are
-byte-identical to the files used for all results. Licence: CC-BY-NC-4.0 (the identities and licences of the
-original datasets are those stated by the distribution). This repository does not redistribute the data.
+In PowerShell, set the path with `$env:REFORM_DATA_ROOT = "$PWD/data/medclipseg"`. Use
+`--datasets Kvasir CVC300` for the [README example](../README.md#run-a-trained-plug-in).
+
+The [MedCLIPSeg dataset distribution](https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg)
+provides the benchmark images, masks, and prompts under CC BY-NC 4.0. The script fetches
+the revision in [`configs/data.yaml`](../configs/data.yaml), verifies each ZIP by SHA-256,
+and checks the number of test images after extraction.
 
 ## Layout
 
