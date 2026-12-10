@@ -1,5 +1,7 @@
 # REFORM
 
+[Paper (PDF)](REFORM-paper.pdf)
+
 **Read-only error-weighted fusion of regional maps for medical vision–language segmentation.**
 
 REFORM segments medical images with frozen medical vision–language models (VLMs) that it only reads, never
