@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Figures, equations and data | REFORM</title>
   <meta name="description" content="Architecture, equations, benchmark scores, qualitative examples and supplementary experiments for REFORM.">
-  <meta name="theme-color" content="#f8faf7">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/reform-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -15,8 +15,8 @@
     <div class="frame masthead">
       <a class="brand" href="./"><img src="assets/reform-mark.svg" alt="" width="32" height="32">REFORM</a>
       <nav aria-label="Project">
-        <a href="./#method">Method</a>
         <a href="./#results">Results</a>
+        <a href="./#method">Method</a>
         <a href="figures.html" aria-current="page">Figures and data</a>
         <a href="./#reproduce">Reproduce</a>
       </nav>
@@ -26,11 +26,73 @@
   <main id="main" tabindex="-1">
     <header class="frame appendix-intro">
       <h1>Figures, equations and data</h1>
-      <p class="lead">Architecture plates, dataset-level evidence and training analyses from the REFORM study.</p>
+      <p class="lead">Explore the segmentation examples, dataset-level results, architecture, equations and training analyses from the REFORM study.</p>
       <nav class="appendix-nav" aria-label="Figures and data sections">
-        <a href="#architecture">Architecture</a><a href="#benchmark">Benchmark</a><a href="#qualitative">Qualitative comparisons</a><a href="#training">Training analyses</a><a href="#sources">Source data</a>
+        <a href="#qualitative">Qualitative comparisons</a><a href="#benchmark">Benchmark</a><a href="#architecture">Architecture and equations</a><a href="#training">Training analyses</a><a href="#sources">Source data</a>
       </nav>
     </header>
+
+    <section class="frame section" id="qualitative" aria-labelledby="qualitative-title">
+      <div class="section-head">
+        <h2 id="qualitative-title">Qualitative comparisons</h2>
+        <p>Examples in Figure 3 were selected for large REFORM Dice gains over the MedCLIPSeg re-run. Across the 3,648 test images, REFORM had higher Dice on 1,852 and lower Dice on 1,197.</p>
+      </div>
+      <div class="figure-grid">
+        <figure class="figure-wide">
+          <a href="assets/figures/figure-03-overlay-comparison.webp" aria-label="Open Figure 3 at full size"><img src="assets/figures/figure-03-overlay-comparison.webp" width="1728" height="1090" alt="A grid of paired MedCLIPSeg and REFORM prediction outlines, reference outlines and Dice scores for curated cases." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
+          <figcaption><strong>Figure 3. Selected mask comparisons.</strong> The plot preserves the prediction and reference outlines and displayed Dice scores from the paper. The source-image backgrounds are omitted. UDIAT, BUSUC and UWaterloo were replaced by further cases from BUSBRA and ISIC in the manuscript because image reuse terms were unclear. The source code provides <a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/qualitative_panel.py">the selection and rendering procedure</a>.</figcaption>
+        </figure>
+      </div>
+
+      <p class="dataset-sources note"><a href="./#example">See the featured Kvasir-SEG prediction pair.</a> The example is from the source test split and was chosen for its large Dice gain. The crops mask acquisition text. Image and reference mask from <a href="https://doi.org/10.1007/978-3-030-37734-2_37">Jha et al., Kvasir-SEG: A Segmented Polyp Dataset (MMM 2020)</a>. See the <a href="https://datasets.simula.no/kvasir-seg/">Kvasir-SEG terms of use</a>.</p>
+    </section>
+
+    <section class="frame section" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="section-head">
+        <h2 id="benchmark-title">Dataset-level results</h2>
+        <p>Dice is measured per image and averaged within each dataset. The 10-target and 14-set means weight each dataset equally. A source row reports the test split of the dataset used for training and validation.</p>
+      </div>
+      <p class="note" id="table-hint">Scroll the score table horizontally on narrow screens. <a href="assets/benchmark.csv" download>Download the full score table (CSV)</a>.</p>
+      <div class="table-region" role="region" aria-label="Dataset-level Dice table" aria-describedby="table-hint" tabindex="0">
+        <table class="data-table full-scores">
+          <caption>Mean Dice (%) by test set</caption>
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Role</th><th scope="col">Images</th><th scope="col">REFORM<br>ensemble</th><th scope="col">BiomedCLIP</th><th scope="col">Open-PMC-<br>CLIP</th><th scope="col">UniMed-CLIP</th><th scope="col">PubMedCLIP</th><th scope="col">MedCLIPSeg<br>(published)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">BUSI</th><td>Source</td><td>78</td><td>83.30</td><td>81.03</td><td>81.75</td><td>80.70</td><td>80.97</td><td>85.72</td></tr>
+            <tr><th scope="row">BUSBRA</th><td>Target</td><td>282</td><td>78.25</td><td>69.26</td><td>76.78</td><td>71.80</td><td>57.39</td><td>75.06</td></tr>
+            <tr><th scope="row">BUSUC</th><td>Target</td><td>122</td><td>81.52</td><td>76.27</td><td>83.70</td><td>78.39</td><td>69.38</td><td>84.37</td></tr>
+            <tr><th scope="row">BUID</th><td>Target</td><td>35</td><td>75.07</td><td>71.42</td><td>78.33</td><td>71.06</td><td>66.88</td><td>78.99</td></tr>
+            <tr><th scope="row">UDIAT</th><td>Target</td><td>25</td><td>77.32</td><td>72.57</td><td>74.68</td><td>73.65</td><td>67.38</td><td>74.64</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Kvasir-SEG</th><td>Source</td><td>100</td><td>89.75</td><td>87.47</td><td>88.27</td><td>87.66</td><td>85.45</td><td>90.15</td></tr>
+            <tr><th scope="row">CVC-ColonDB</th><td>Target</td><td>360</td><td>71.21</td><td>64.85</td><td>68.92</td><td>64.96</td><td>64.22</td><td>71.90</td></tr>
+            <tr><th scope="row">CVC-ClinicDB</th><td>Target</td><td>61</td><td>82.21</td><td>74.80</td><td>80.78</td><td>77.89</td><td>77.81</td><td>80.80</td></tr>
+            <tr><th scope="row">CVC-300</th><td>Target</td><td>60</td><td>88.85</td><td>84.39</td><td>84.97</td><td>80.91</td><td>85.66</td><td>80.82</td></tr>
+            <tr><th scope="row">BKAI</th><td>Target</td><td>100</td><td>80.54</td><td>78.79</td><td>73.48</td><td>75.57</td><td>81.19</td><td>79.15</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">BTMRI</th><td>Source</td><td>1,005</td><td>89.83</td><td>88.03</td><td>89.32</td><td>88.89</td><td>86.33</td><td>88.03</td></tr>
+            <tr><th scope="row">BRISC</th><td>Target</td><td>1,000</td><td>84.35</td><td>82.41</td><td>83.82</td><td>83.73</td><td>78.55</td><td>80.92</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">ISIC</th><td>Source</td><td>379</td><td>92.37</td><td>92.28</td><td>91.90</td><td>91.80</td><td>92.21</td><td>92.54</td></tr>
+            <tr><th scope="row">UWaterloo</th><td>Target</td><td>41</td><td>78.05</td><td>80.93</td><td>80.25</td><td>72.49</td><td>74.80</td><td>83.53</td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="featured"><th scope="row">10 targets</th><td></td><td>2,086</td><td>79.74</td><td>75.57</td><td>78.57</td><td>75.04</td><td>72.33</td><td>79.02</td></tr>
+            <tr class="featured"><th scope="row">All 14 sets</th><td></td><td>3,648</td><td>82.33</td><td>78.89</td><td>81.21</td><td>78.54</td><td>76.30</td><td>81.90</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="dataset-sources note">Rows are grouped by breast ultrasound, colonoscopy, brain MRI and dermoscopy. Plug-in columns give REFORM with one encoder at a time. The published baseline is from <a href="https://arxiv.org/abs/2602.20423">Koleilat et al.</a> Paired tests use the separate MedCLIPSeg re-run.</p>
+      <div class="figure-grid results-figures">
+        <figure class="figure-wide">
+          <a href="assets/figures/figure-08-benchmark-analysis.webp" aria-label="Open Figure 8 at full size"><img src="assets/figures/figure-08-benchmark-analysis.webp" width="1776" height="648" alt="Three plots show paired Dice differences by dataset, gains from patch fusion compared with a whole-image view by modality, and ensemble Dice with and without count and location rules." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
+          <figcaption><strong>Figure 8. Paired results and ablations.</strong> The left panel uses the official MedCLIPSeg re-run and shows 90% and 95% intervals for the means. The centre panel compares two-block development plug-ins with and without multi-patch fusion. The right panel compares the final ensemble with and without count and location rules, retaining calibration.</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="frame section" id="architecture" aria-labelledby="architecture-title">
       <div class="section-head">
@@ -39,11 +101,11 @@
       </div>
       <div class="figure-grid">
         <figure class="figure-wide">
-          <a href="assets/figures/figure-01-method.webp"><img src="assets/figures/figure-01-method.webp" width="1793" height="594" alt="Full REFORM pipeline from image and prompt through modality-specific patches, frozen VLM and external plug-in, fusion, four-model ensemble and mask selection." loading="lazy"></a>
+          <a href="assets/figures/figure-01-method.webp" aria-label="Open Figure 1 at full size"><img src="assets/figures/figure-01-method.webp" width="1793" height="594" alt="Full REFORM pipeline from image and prompt through modality-specific patches, frozen VLM and external plug-in, fusion, four-model ensemble and mask selection." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
           <figcaption><strong>Figure 1. REFORM pipeline.</strong> Per-image prompt selection and modality-specific patches feed the frozen model. Per-patch predictions are reconstructed and ensembled before the mask decision. The image inputs are shown schematically.</figcaption>
         </figure>
         <figure class="figure-wide">
-          <a href="assets/figures/figure-02-plugin.webp"><img src="assets/figures/figure-02-plugin.webp" width="1741" height="845" alt="Plug-in showing token projections, bidirectional attention, feature modulation, pixel features and heads for probability, error and presence." loading="lazy"></a>
+          <a href="assets/figures/figure-02-plugin.webp" aria-label="Open Figure 2 at full size"><img src="assets/figures/figure-02-plugin.webp" width="1741" height="845" alt="Plug-in showing token projections, bidirectional attention, feature modulation, pixel features and heads for probability, error and presence." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
           <figcaption><strong>Figure 2. External plug-in.</strong> The reliability head reads detached features. The presence head reads the sentence embedding. All trainable components are outside the encoder. The input patch is shown schematically.</figcaption>
         </figure>
       </div>
@@ -89,73 +151,6 @@
       </div>
     </section>
 
-    <section class="frame section" id="benchmark" aria-labelledby="benchmark-title">
-      <div class="section-head">
-        <h2 id="benchmark-title">Dataset-level results</h2>
-        <p>Dice is measured per image and averaged within each dataset. The 10-target and 14-set means weight each dataset equally. A source row reports the test split of the dataset used for training and validation.</p>
-      </div>
-      <p class="note" id="table-hint">Scroll the score table horizontally on narrow screens. <a href="assets/benchmark.csv" download>Download the full score table (CSV)</a>.</p>
-      <div class="table-region" role="region" aria-label="Dataset-level Dice table" aria-describedby="table-hint" tabindex="0">
-        <table class="data-table full-scores">
-          <caption>Mean Dice (%) by test set</caption>
-          <thead><tr><th scope="col">Dataset</th><th scope="col">Role</th><th scope="col">Images</th><th scope="col">REFORM<br>ensemble</th><th scope="col">BiomedCLIP</th><th scope="col">Open-PMC-<br>CLIP</th><th scope="col">UniMed-CLIP</th><th scope="col">PubMedCLIP</th><th scope="col">MedCLIPSeg<br>(published)</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">BUSI</th><td>Source</td><td>78</td><td>83.30</td><td>81.03</td><td>81.75</td><td>80.70</td><td>80.97</td><td>85.72</td></tr>
-            <tr><th scope="row">BUSBRA</th><td>Target</td><td>282</td><td>78.25</td><td>69.26</td><td>76.78</td><td>71.80</td><td>57.39</td><td>75.06</td></tr>
-            <tr><th scope="row">BUSUC</th><td>Target</td><td>122</td><td>81.52</td><td>76.27</td><td>83.70</td><td>78.39</td><td>69.38</td><td>84.37</td></tr>
-            <tr><th scope="row">BUID</th><td>Target</td><td>35</td><td>75.07</td><td>71.42</td><td>78.33</td><td>71.06</td><td>66.88</td><td>78.99</td></tr>
-            <tr><th scope="row">UDIAT</th><td>Target</td><td>25</td><td>77.32</td><td>72.57</td><td>74.68</td><td>73.65</td><td>67.38</td><td>74.64</td></tr>
-          </tbody>
-          <tbody>
-            <tr><th scope="row">Kvasir-SEG</th><td>Source</td><td>100</td><td>89.75</td><td>87.47</td><td>88.27</td><td>87.66</td><td>85.45</td><td>90.15</td></tr>
-            <tr><th scope="row">CVC-ColonDB</th><td>Target</td><td>360</td><td>71.21</td><td>64.85</td><td>68.92</td><td>64.96</td><td>64.22</td><td>71.90</td></tr>
-            <tr><th scope="row">CVC-ClinicDB</th><td>Target</td><td>61</td><td>82.21</td><td>74.80</td><td>80.78</td><td>77.89</td><td>77.81</td><td>80.80</td></tr>
-            <tr><th scope="row">CVC-300</th><td>Target</td><td>60</td><td>88.85</td><td>84.39</td><td>84.97</td><td>80.91</td><td>85.66</td><td>80.82</td></tr>
-            <tr><th scope="row">BKAI</th><td>Target</td><td>100</td><td>80.54</td><td>78.79</td><td>73.48</td><td>75.57</td><td>81.19</td><td>79.15</td></tr>
-          </tbody>
-          <tbody>
-            <tr><th scope="row">BTMRI</th><td>Source</td><td>1,005</td><td>89.83</td><td>88.03</td><td>89.32</td><td>88.89</td><td>86.33</td><td>88.03</td></tr>
-            <tr><th scope="row">BRISC</th><td>Target</td><td>1,000</td><td>84.35</td><td>82.41</td><td>83.82</td><td>83.73</td><td>78.55</td><td>80.92</td></tr>
-          </tbody>
-          <tbody>
-            <tr><th scope="row">ISIC</th><td>Source</td><td>379</td><td>92.37</td><td>92.28</td><td>91.90</td><td>91.80</td><td>92.21</td><td>92.54</td></tr>
-            <tr><th scope="row">UWaterloo</th><td>Target</td><td>41</td><td>78.05</td><td>80.93</td><td>80.25</td><td>72.49</td><td>74.80</td><td>83.53</td></tr>
-          </tbody>
-          <tfoot>
-            <tr class="featured"><th scope="row">10 targets</th><td></td><td>2,086</td><td>79.74</td><td>75.57</td><td>78.57</td><td>75.04</td><td>72.33</td><td>79.02</td></tr>
-            <tr class="featured"><th scope="row">All 14 sets</th><td></td><td>3,648</td><td>82.33</td><td>78.89</td><td>81.21</td><td>78.54</td><td>76.30</td><td>81.90</td></tr>
-          </tfoot>
-        </table>
-      </div>
-      <p class="dataset-sources note">Rows are grouped by breast ultrasound, colonoscopy, brain MRI and dermoscopy. Plug-in columns give REFORM with one encoder at a time. The published baseline is from <a href="https://arxiv.org/abs/2602.20423">Koleilat et al.</a> Paired tests use the separate MedCLIPSeg re-run.</p>
-      <div class="figure-grid results-figures">
-        <figure class="figure-wide">
-          <a href="assets/figures/figure-08-benchmark-analysis.webp"><img src="assets/figures/figure-08-benchmark-analysis.webp" width="1776" height="648" alt="Three plots show paired Dice differences by dataset, gains from patch fusion compared with a whole-image view by modality, and ensemble Dice with and without count and location rules." loading="lazy"></a>
-          <figcaption><strong>Figure 8. Paired results and ablations.</strong> The left panel uses the official MedCLIPSeg re-run and shows 90% and 95% intervals for the means. The centre panel compares two-block development plug-ins with and without multi-patch fusion. The right panel compares the final ensemble with and without count and location rules, retaining calibration.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="frame section" id="qualitative" aria-labelledby="qualitative-title">
-      <div class="section-head">
-        <h2 id="qualitative-title">Qualitative comparisons</h2>
-        <p>Examples in Figure 3 were selected for large REFORM Dice gains over the MedCLIPSeg re-run. Across the 3,648 test images, REFORM had higher Dice on 1,852 and lower Dice on 1,197.</p>
-      </div>
-      <div class="figure-grid">
-        <figure class="figure-wide example">
-          <div class="comparison-pair" role="group" aria-label="Kvasir-SEG prediction pair">
-            <div><img src="assets/figures/figure-03-kvasir-medclipseg.webp" width="375" height="376" alt="In a colonoscopy image, the MedCLIPSeg prediction overlaps part of the reference region, with Dice 0.51." loading="lazy"><p>MedCLIPSeg re-run</p></div>
-            <div><img src="assets/figures/figure-03-kvasir-reform.webp" width="375" height="375" alt="The same colonoscopy image with the REFORM prediction closer to the reference region, with Dice 0.71." loading="lazy"><p>REFORM ensemble</p></div>
-          </div>
-          <figcaption><strong>Kvasir-SEG source-test example.</strong> Red outlines mark the reference. Green shows the predicted mask. The same case appears in Figure 3. The crops obscure acquisition text. Image and reference mask from <a href="https://doi.org/10.1007/978-3-030-37734-2_37">Jha et al., Kvasir-SEG: A Segmented Polyp Dataset (MMM 2020)</a>. See the <a href="https://datasets.simula.no/kvasir-seg/">Kvasir-SEG terms of use</a>.</figcaption>
-        </figure>
-        <figure class="figure-wide">
-          <a href="assets/figures/figure-03-overlay-comparison.webp"><img src="assets/figures/figure-03-overlay-comparison.webp" width="1728" height="1090" alt="A grid of paired MedCLIPSeg and REFORM prediction outlines, reference outlines and Dice scores for curated cases." loading="lazy"></a>
-          <figcaption><strong>Figure 3. Selected mask comparisons.</strong> The plot preserves the prediction and reference outlines and displayed Dice scores from the paper. The source-image backgrounds are omitted. UDIAT, BUSUC and UWaterloo were replaced by further cases from BUSBRA and ISIC in the manuscript because image reuse terms were unclear. The source code provides <a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/qualitative_panel.py">the selection and rendering procedure</a>.</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section class="frame section" id="training" aria-labelledby="training-title">
       <div class="section-head">
         <h2 id="training-title">Training and development</h2>
@@ -163,23 +158,23 @@
       </div>
       <div class="figure-grid">
         <figure>
-          <a href="assets/figures/figure-04-training-curves.webp"><img src="assets/figures/figure-04-training-curves.webp" width="1777" height="1743" alt="Sixteen source-validation proxy-Dice curves by encoder and source, comparing final runs with an alternative encoder-input setting." loading="lazy"></a>
+          <a href="assets/figures/figure-04-training-curves.webp" aria-label="Open Figure 4 at full size"><img src="assets/figures/figure-04-training-curves.webp" width="1777" height="1743" alt="Sixteen source-validation proxy-Dice curves by encoder and source, comparing final runs with an alternative encoder-input setting." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
           <figcaption><strong>Figure 4. Source-validation curves.</strong> Validation proxy Dice across epochs for each VLM and source dataset, including the encoder input-size comparison.</figcaption>
         </figure>
         <figure>
-          <a href="assets/figures/figure-06-plugin-capacity.webp"><img src="assets/figures/figure-06-plugin-capacity.webp" width="1777" height="1767" alt="Sixteen panels compare validation proxy Dice over training for standard and larger plug-ins on four encoders and four source sets." loading="lazy"></a>
+          <a href="assets/figures/figure-06-plugin-capacity.webp" aria-label="Open Figure 6 at full size"><img src="assets/figures/figure-06-plugin-capacity.webp" width="1777" height="1767" alt="Sixteen panels compare validation proxy Dice over training for standard and larger plug-ins on four encoders and four source sets." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
           <figcaption><strong>Figure 6. Plug-in capacity.</strong> Source-validation proxy Dice for standard and larger plug-ins. The larger configuration changes the fusion width, attention heads and decoder width.</figcaption>
         </figure>
         <figure>
-          <a href="assets/figures/figure-05-training-ablations.webp"><img src="assets/figures/figure-05-training-ablations.webp" width="1779" height="970" alt="Validation proxy Dice and training loss for the full Open-PMC-CLIP plug-in and three variants on four sources." loading="lazy"></a>
+          <a href="assets/figures/figure-05-training-ablations.webp" aria-label="Open Figure 5 at full size"><img src="assets/figures/figure-05-training-ablations.webp" width="1779" height="970" alt="Validation proxy Dice and training loss for the full Open-PMC-CLIP plug-in and three variants on four sources." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
           <figcaption><strong>Figure 5. Open-PMC-CLIP training ablations.</strong> Full model, no modality-specific augmentation, no clue dropout and native encoder input size.</figcaption>
         </figure>
         <figure>
-          <a href="assets/figures/figure-07-training-time.webp"><img src="assets/figures/figure-07-training-time.webp" width="1771" height="837" alt="Training time in minutes for plug-ins by encoder and source, with points for 88 training runs." loading="lazy"></a>
+          <a href="assets/figures/figure-07-training-time.webp" aria-label="Open Figure 7 at full size"><img src="assets/figures/figure-07-training-time.webp" width="1771" height="837" alt="Training time in minutes for plug-ins by encoder and source, with points for 88 training runs." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
           <figcaption><strong>Figure 7. Plug-in training time.</strong> Measurements for 88 training runs on RTX 4090 or RTX PRO 4500 GPUs.</figcaption>
         </figure>
         <figure class="figure-wide">
-          <a href="assets/figures/figure-09-development.webp"><img src="assets/figures/figure-09-development.webp" width="1774" height="735" alt="Benchmark Dice for successive Open-PMC-CLIP development configurations and the final four-VLM ensemble." loading="lazy"></a>
+          <a href="assets/figures/figure-09-development.webp" aria-label="Open Figure 9 at full size"><img src="assets/figures/figure-09-development.webp" width="1774" height="735" alt="Benchmark Dice for successive Open-PMC-CLIP development configurations and the final four-VLM ensemble." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
           <figcaption><strong>Figure 9. Development path.</strong> A sequence of Open-PMC-CLIP configurations, ending with the four-model ensemble. The increments depend on the order of changes. Earlier test results informed some subsequent choices.</figcaption>
         </figure>
       </div>
@@ -193,7 +188,7 @@
       <ul class="artifact-list">
         <li><a href="assets/benchmark.csv" download>Dataset-level score table (CSV)</a> with both the REFORM and published MedCLIPSeg results.</li>
         <li><a href="https://github.com/REFORM-segment/REFORM/tree/main/reference">Reference records</a> with per-image Dice, paired re-run outputs, model decisions, ablation records and training curves.</li>
-        <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/paper_figures.py">Figure generation script</a> and <a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/paper_tables.py">paper-table checks</a> for the archived results.</li>
+        <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/paper_figures.py">Paper figure generation</a>, <a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/paired_dice_plot.py">paired Dice plot generation</a> and <a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/paper_tables.py">paper-table checks</a> for the archived results.</li>
         <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/assets/figures/README.md">Figure sources and image reuse details</a> for the web plates.</li>
         <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/ablations.md">Ablation definitions and results</a> with links to configuration overrides.</li>
         <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/data.md">Benchmark data guide</a> with dataset terms, pinned revisions and overlap checks.</li>
