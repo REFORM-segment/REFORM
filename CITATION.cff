@@ -25,7 +25,9 @@ authors:
     affiliation: "Stanford University, Stanford, CA, USA"
   - given-names: Christoph
     family-names: Lippert
-    affiliation: "Hasso Plattner Institute, Potsdam, Germany"
+    affiliation: >-
+      Hasso Plattner Institute, Potsdam, Germany, and Hasso Plattner Institute for Digital Health at Mount Sinai,
+      Icahn School of Medicine at Mount Sinai, New York, NY, United States of America
 preferred-citation:
   type: unpublished
   title: "REFORM: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision-Language Segmentation"
@@ -44,6 +46,8 @@ preferred-citation:
       affiliation: "Stanford University, Stanford, CA, USA"
     - given-names: Christoph
       family-names: Lippert
-      affiliation: "Hasso Plattner Institute, Potsdam, Germany"
+      affiliation: >-
+        Hasso Plattner Institute, Potsdam, Germany, and Hasso Plattner Institute for Digital Health at Mount Sinai,
+        Icahn School of Medicine at Mount Sinai, New York, NY, United States of America
   year: 2026
   notes: "Submitted to Medical Imaging with Deep Learning (MIDL) 2027."
