@@ -4,7 +4,8 @@ The website lives in [`docs/index.html`](index.html) and its supporting files in
 
 ## Preview locally
 
-From the REFORM repository root, run:
+Open `docs/index.html` directly for a quick preview. To exercise HTTP asset loading and
+download behaviour, run this command from the REFORM repository root:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory docs

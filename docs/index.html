@@ -37,22 +37,15 @@
     <section class="frame introduction" aria-labelledby="project-title">
       <div class="intro-text">
         <h1 id="project-title">Read-only medical segmentation</h1>
-        <p class="lead">REFORM uses a medical image and a sentence to predict a mask. A plug-in reads frozen <span class="term">vision–language</span> features and estimates error on overlapping patches, so reconstruction can give more weight to reliable predictions.</p>
+        <p class="lead">REFORM segments the finding described in a sentence. It trains an external plug-in on features from pretrained medical <span class="term">vision–language</span> encoders and keeps the encoder weights frozen during training.</p>
         <div class="actions">
-          <a class="button primary" href="#results">Explore results</a>
+          <a class="button primary" href="#results">View benchmark</a>
           <a class="button" href="https://github.com/REFORM-segment/REFORM">View source code</a>
         </div>
       </div>
-      <figure class="case-study" id="example" aria-labelledby="example-title">
-        <div class="case-panel">
-          <div class="case-header"><strong id="example-title">One image, two predicted masks</strong><span>Kvasir-SEG</span></div>
-          <div class="comparison-pair" role="group" aria-label="Kvasir-SEG source-test comparison">
-            <div><img src="assets/figures/figure-03-kvasir-medclipseg.webp" width="375" height="376" alt="Colonoscopy image and MedCLIPSeg prediction, Dice 0.51." fetchpriority="high"><p>MedCLIPSeg re-run</p></div>
-            <div><img src="assets/figures/figure-03-kvasir-reform.webp" width="375" height="375" alt="The same colonoscopy image and REFORM prediction, Dice 0.71."><p>REFORM ensemble</p></div>
-          </div>
-          <div class="case-legend"><span><i aria-hidden="true"></i> Reference outline</span><span><i aria-hidden="true"></i> Predicted mask</span></div>
-        </div>
-        <figcaption>Dice scores for a source-test case selected for a large gain. <a href="figures.html#qualitative">See the full comparison and image credits.</a></figcaption>
+      <figure class="overview hero-schematic">
+        <img src="assets/reform-overview.svg" width="560" height="411" alt="Overlapping image patches contribute to one image-wide relevance map. When learned reliability is enabled, higher predicted error reduces a patch pixel’s weight.">
+        <figcaption>Fusion schematic. <a href="#method">See how REFORM builds the mask.</a></figcaption>
       </figure>
       <div class="study-credit">
         <p class="authors"><span>Tahir Miri<sup>1</sup></span>, <span>Arhun Abdullazade<sup>2</sup></span>, <span>Gautam Machiraju<sup>3</sup></span>, <span>Sanmi Koyejo<sup>3,*</sup></span>, <span>Christoph Lippert<sup>1,4,*</sup></span></p>
@@ -69,13 +62,13 @@
     <section class="results-section" id="results" aria-labelledby="results-title">
       <div class="frame section">
         <div class="section-head">
-          <h2 id="results-title">Performance on unseen datasets</h2>
-          <p>One source dataset per modality supplies the training and validation images. The MedCLIPSeg single-source evaluation covers 3,648 test images in 14 test sets, including 10 unseen target datasets.</p>
+          <h2 id="results-title">Segmentation benchmark</h2>
+          <p>One source dataset per modality supplies the training and validation images. The MedCLIPSeg protocol evaluates 3,648 images across four source test sets and 10 unseen target datasets.</p>
         </div>
         <div class="results-grid">
-          <div>
+          <div class="results-summary">
             <table class="data-table summary-table" aria-describedby="dice-note">
-              <caption>Average Dice by test-set group</caption>
+              <caption>Mean Dice (%) by test-set group</caption>
               <thead><tr><th scope="col">Model</th><th scope="col">10 targets</th><th scope="col">All 14 sets</th></tr></thead>
               <tbody>
                 <tr class="featured"><th scope="row">REFORM ensemble</th><td>79.74</td><td>82.33</td></tr>
@@ -83,38 +76,61 @@
                 <tr><th scope="row">MedCLIPSeg (published)</th><td>79.02</td><td>81.90</td></tr>
               </tbody>
             </table>
-            <p id="dice-note" class="note">Dice (%) measures mask overlap. Each test set contributes equally to a group mean. REFORM’s 95% intervals are 78.09–81.30 across targets and 81.00–83.58 across all sets.</p>
-            <div class="results-interpretation">
-              <h3>What the paired results support</h3>
-              <p>On the same images, the REFORM ensemble scored +0.73 Dice points across targets and +0.44 across all sets versus the MedCLIPSeg re-run. Both 90% intervals clear the post hoc −2-point non-inferiority margin and cross zero, leaving superiority unresolved.</p>
-              <p class="section-link"><a href="figures.html#benchmark">Dataset scores and full benchmark analysis</a></p>
-            </div>
+            <p id="dice-note" class="note">Dice measures mask overlap. Each dataset contributes equally to its group mean. REFORM’s 95% intervals are 78.09–81.30 across targets and 81.00–83.58 across all sets.</p>
           </div>
           <figure class="paired-plot">
-            <a href="assets/evidence/paired-dice.svg" aria-label="Open the paired Dice chart at full size"><img src="assets/evidence/paired-dice.svg" width="560" height="401" alt="Paired differences in Dice points, with 90% confidence intervals. Ten targets +0.73 [−0.38, +1.97]. All test sets +0.44 [−0.39, +1.33]. Excluding CVC-300 −0.08 [−1.26, +1.22]. Excluding source overlaps +0.74 [−0.40, +1.90]." loading="lazy"></a>
-            <figcaption>The target-only sensitivity analyses exclude CVC-300 or exact and near duplicates of source training and validation images.</figcaption>
+            <picture>
+              <source media="(max-width: 36rem)" srcset="assets/evidence/paired-dice-compact.svg" width="360" height="404">
+              <img src="assets/evidence/paired-dice.svg" width="560" height="401" alt="Paired differences in Dice points, with 90% confidence intervals. Ten targets +0.73 [−0.38, +1.97]. All test sets +0.44 [−0.39, +1.33]. Excluding CVC-300 −0.08 [−1.26, +1.22]. Excluding source overlaps +0.74 [−0.40, +1.90]." loading="lazy">
+            </picture>
+            <figcaption>The sensitivity rows omit CVC-300 or target images that duplicate or nearly duplicate source training or validation images. <a href="assets/evidence/paired-dice.svg">Full-size chart</a>.</figcaption>
           </figure>
+          <div class="results-interpretation">
+            <h3>Paired comparison against the re-run</h3>
+            <p>On the same images, REFORM scored +0.73 Dice points across targets and +0.44 across all sets versus the MedCLIPSeg re-run. Both 90% intervals clear the post hoc −2-point non-inferiority margin and include zero. The intervals reflect test-image sampling with one training seed per method.</p>
+            <p>Dataset-level differences go both ways. After Holm correction across 14 tests, the re-run scored higher on BUSUC, and REFORM scored higher on four sets.</p>
+            <p class="section-link"><a href="figures.html#benchmark">Dataset scores and full benchmark analysis</a></p>
+          </div>
         </div>
       </div>
+    </section>
+
+    <section class="frame section example-layout" id="example" aria-labelledby="example-title">
+      <div class="example-copy">
+        <h2 id="example-title">A Kvasir-SEG case in context</h2>
+        <p>This colonoscopy image had the largest Dice gain for REFORM among the 100 Kvasir-SEG source-test images. Across the full set, mean Dice was 89.75% for REFORM and 90.14% for the MedCLIPSeg re-run.</p>
+        <p class="section-link"><a href="figures.html#qualitative">Qualitative comparisons and image credits</a></p>
+      </div>
+      <figure class="case-study">
+        <div class="case-panel">
+          <div class="case-header"><strong>Kvasir-SEG source test</strong><span>Dice scores</span></div>
+          <div class="comparison-pair" role="group" aria-label="Kvasir-SEG source-test comparison">
+            <div><img src="assets/figures/figure-03-kvasir-medclipseg.webp" width="375" height="376" alt="MedCLIPSeg predicts only a small part of the rightmost region outlined in red. Dice 0.51." loading="lazy"><p>MedCLIPSeg re-run</p></div>
+            <div><img src="assets/figures/figure-03-kvasir-reform.webp" width="375" height="375" alt="REFORM fills more of the rightmost outlined region on the same image. Dice 0.71." loading="lazy"><p>REFORM ensemble</p></div>
+          </div>
+          <div class="case-legend"><span><i aria-hidden="true"></i> Reference outline</span><span><i aria-hidden="true"></i> Predicted mask</span></div>
+        </div>
+        <figcaption>One test image with acquisition text masked. Scores in the panels are on the 0–1 Dice scale.</figcaption>
+      </figure>
     </section>
 
     <section class="frame section" id="method" aria-labelledby="method-title">
       <div class="section-head">
         <h2 id="method-title">How REFORM works</h2>
-        <p>A shared encoder can support segmentation through an external plug-in trained on intermediate image and text features. The encoder stays frozen during training and inference.</p>
+        <p>The plug-in reads intermediate image and text features. A policy selected on validation data chooses the patches and their reconstruction weights for each encoder and source dataset.</p>
       </div>
       <div class="method-layout">
-        <figure class="overview">
-          <img src="assets/reform-overview.svg" width="560" height="411" alt="Overlapping image patches are decoded from frozen features. The plug-in provides a probability and error estimate for each patch pixel. Error-weighted fusion reconstructs a whole-image relevance map." loading="lazy">
-          <figcaption>Schematic of regional predictions fused into a whole-image relevance map.</figcaption>
-        </figure>
-        <div>
-          <ol class="method-steps">
-            <li><h3>Predict on patches</h3><p>A source-validation policy selects regions. The plug-in estimates pixel-level probability and squared error for each region, and a separate head estimates presence from the sentence.</p></li>
-            <li><h3>Reconstruct the image</h3><p>A regularised inverse problem merges overlapping predictions. The weights account for predicted error, patch context and borders, while edge-aware smoothing respects strong image boundaries.</p></li>
-            <li><h3>Produce the mask</h3><p>The ensemble averages maps and presence scores from BiomedCLIP, Open-PMC-CLIP, UniMed-CLIP and PubMedCLIP. An adaptive threshold and selected text-guided rules determine the mask.</p></li>
-          </ol>
+        <ol class="method-steps">
+          <li><h3>Predict on patches</h3><p>The plug-in estimates the probability and squared error at each pixel. A separate head estimates presence from the sentence.</p></li>
+          <li><h3>Reconstruct the image</h3><p>An edge-aware reconstruction combines overlapping predictions. When a policy uses learned reliability, predictions with larger estimated errors receive less weight.</p></li>
+          <li><h3>Produce the mask</h3><p>The ensemble averages maps and presence scores from BiomedCLIP, Open-PMC-CLIP, UniMed-CLIP and PubMedCLIP. An adaptive threshold and selected text-guided rules determine the mask.</p></li>
+        </ol>
+        <div class="method-evidence">
+          <h3>What the ablations measured</h3>
+          <p>Multi-patch reconstruction gained <strong>2.65 to 5.73 Dice points</strong> over one whole-image view across four two-block development plug-ins, with text and threshold held fixed.</p>
+          <p>An Open-PMC-CLIP comparison isolated learned reliability at <strong>+0.46 Dice points</strong> over uniform reliability (95% paired CI 0.10 to 0.82). Both comparisons report mean Dice across the 10 target datasets.</p>
           <p class="section-link"><a href="figures.html#architecture">Full architecture and equations</a></p>
+          <p class="section-link"><a href="figures.html#benchmark-analysis">Ablation plots</a></p>
         </div>
       </div>
     </section>
@@ -122,13 +138,13 @@
     <section class="frame section" id="limitations" aria-labelledby="limitations-title">
       <div class="section-head">
         <h2 id="limitations-title">Evaluation boundaries</h2>
-          <p>The benchmark captures transfer across datasets in four imaging modalities. Inference and evaluation also depend on how the prompts and splits were constructed.</p>
+        <p>The benchmark measures transfer across datasets in four imaging modalities. The protocol’s prompts, overlapping data and prior use of the test sets limit the conclusions.</p>
       </div>
       <dl class="boundary-list">
-        <div><dt>Text derived from masks</dt><dd>Breast ultrasound and colonoscopy captions include count, size and location words derived from reference masks. With the count and location rules removed and calibration retained, the ensemble scores 78.93 across targets and 81.66 across all sets.</dd></div>
-        <div><dt>Repeated benchmark use</dt><dd>Earlier test results informed some design decisions. The parser was developed with target-dataset training sentences in view. Bootstrap intervals reflect test-image sampling with one training seed per method.</dd></div>
+        <div><dt>Text derived from masks</dt><dd>Breast ultrasound and colonoscopy captions include count, size and location words derived from reference masks. Without the count and location rules, the ensemble scores 78.93 across targets and 81.66 across all sets. This ablation retains the captions, presence gate and calibration.</dd></div>
+        <div><dt>Repeated benchmark use</dt><dd>Earlier test results informed some design decisions. The parser was developed with target-dataset training sentences in view. The paired result applies to this benchmark.</dd></div>
         <div><dt>Dataset overlap</dt><dd>54 of 60 CVC-300 images are pixel-identical to CVC-ColonDB test images. Excluding CVC-300 gives a paired difference of −0.08 Dice points across the nine remaining targets (90% CI −1.26 to +1.22).</dd></div>
-        <div><dt>Encoder access and compute</dt><dd>REFORM requires access to intermediate activations. The ensemble uses 92–295 frozen encoder passes per image, versus 30 stochastic passes for MedCLIPSeg. The study did not measure wall-clock latency.</dd></div>
+        <div><dt>Encoder access and compute</dt><dd>REFORM requires intermediate activations. On source validation, ensemble policies selected an average of 92–295 patch votes per image, depending on modality. The released code can encode additional candidates before excluding near-duplicates from fusion. Wall-clock latency was unmeasured.</dd></div>
       </dl>
     </section>
 
@@ -136,12 +152,12 @@
       <div class="frame section">
         <div class="section-head">
           <h2 id="reproduce-title">Reproduce the results</h2>
-          <p>Start with the versioned per-image scores and result tables. To rebuild masks or rerun the models, follow the guide for data, released maps, model weights and compute requirements.</p>
+          <p>The committed per-image scores support an audit without downloading image data or weights. Rebuilding masks, running inference and training have separate inputs and compute requirements.</p>
         </div>
         <div class="resource-grid">
           <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md"><strong>Reproduction guide</strong><span>Check reported numbers, rebuild masks or run training.</span></a>
           <a href="https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg"><strong>Benchmark data</strong><span>MedCLIPSeg dataset distribution and terms of use.</span></a>
-          <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/artifacts.md"><strong>Trained plug-ins and maps</strong><span>Artifact locations, checksums and access instructions.</span></a>
+          <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/artifacts.md"><strong>Checkpoints and maps</strong><span>Configured hosts, checksums and local-archive options.</span></a>
         </div>
         <p class="note licence"><a href="https://github.com/REFORM-segment/REFORM/blob/main/LICENSE">Code is Apache 2.0.</a> <a href="https://github.com/REFORM-segment/REFORM/blob/main/LICENSE-ARTIFACTS.md">Trained plug-ins, maps and per-image result files are CC BY-NC 4.0.</a></p>
       </div>

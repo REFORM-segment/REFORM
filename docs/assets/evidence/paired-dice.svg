@@ -49,6 +49,6 @@
 <path d="M377.13 298L377.13 308" fill="none" stroke="#ac193d" stroke-width="1.5"/>
 <path d="M479.87 298L479.87 308" fill="none" stroke="#ac193d" stroke-width="1.5"/>
 <circle cx="428.05" cy="303" r="4.8" fill="#ac193d" stroke="#fff" stroke-width="1.2"/>
-<text x="395.00" y="378" fill="#655154" font-size="15" font-weight="400" text-anchor="middle">Difference (Dice points)</text>
+<text x="395.00" y="385" fill="#655154" font-size="15" font-weight="400" text-anchor="middle">Difference (Dice points)</text>
 </g>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="411" viewBox="0 0 560 411" role="img" aria-labelledby="title description">
   <title id="title">How REFORM fuses regional predictions</title>
-  <desc id="description">A schematic showing overlapping image patches read through a frozen vision-language model. A trained external plug-in predicts probability and squared error for each patch. Error-weighted reconstruction combines the patch maps into a single relevance map.</desc>
+  <desc id="description">A schematic showing overlapping image patches read through a frozen vision-language model. A trained external plug-in predicts probability and squared error for each patch. An edge-aware reconstruction combines the patch maps into a single relevance map.</desc>
   <defs>
     <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
       <path d="M 19 0 H 0 V 19" fill="none" stroke="#e8cfc1" stroke-width="1"/>
@@ -15,10 +15,10 @@
     <text x="29" y="37" font-size="19" font-weight="650">From regional evidence to a global map</text>
     <text x="34" y="301" font-size="16" font-weight="650">Overlapping patches</text>
     <text x="373" y="301" font-size="16" font-weight="650">Fused relevance map</text>
-    <text x="280" y="175" text-anchor="middle" font-size="16" font-weight="650">Error-weighted</text>
+    <text x="280" y="175" text-anchor="middle" font-size="16" font-weight="650">Edge-aware</text>
     <text x="280" y="198" text-anchor="middle" font-size="16" font-weight="650">fusion</text>
     <text x="30" y="363" font-size="15">Frozen vision–language model features feed a plug-in.</text>
-    <text x="30" y="387" font-size="15">Higher predicted error reduces a patch pixel’s weight.</text>
+    <text x="30" y="387" font-size="15">With learned reliability, higher error reduces a vote’s weight.</text>
   </g>
   <g fill="#fffbfa" stroke="#cba5a2">
     <rect x="34" y="100" width="152" height="171"/>
