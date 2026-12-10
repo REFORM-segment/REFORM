@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
-title: "REFORM: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision-Language Segmentation"
+title: "REFORM: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision–Language Segmentation"
 type: software
 version: 1.0.0
 date-released: "2026-12-11"
@@ -30,7 +30,7 @@ authors:
       Icahn School of Medicine at Mount Sinai, New York, NY, United States of America
 preferred-citation:
   type: unpublished
-  title: "REFORM: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision-Language Segmentation"
+  title: "REFORM: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision–Language Segmentation"
   authors:
     - given-names: Tahir
       family-names: Miri
@@ -50,4 +50,5 @@ preferred-citation:
         Hasso Plattner Institute, Potsdam, Germany, and Hasso Plattner Institute for Digital Health at Mount Sinai,
         Icahn School of Medicine at Mount Sinai, New York, NY, United States of America
   year: 2026
-  notes: "Submitted to Medical Imaging with Deep Learning (MIDL) 2027."
+  notes: "Preprint"
+  url: "https://github.com/REFORM-segment/REFORM/blob/main/REFORM-paper.pdf"

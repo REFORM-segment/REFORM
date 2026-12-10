@@ -144,15 +144,18 @@ The maps and prediction CSV are written under
 
 ## Citation and licences
 
-The [citation metadata](CITATION.cff) records the software and its associated unpublished
-manuscript.
+Use this entry to cite the [REFORM preprint](REFORM-paper.pdf). The repository also provides
+[software citation metadata](CITATION.cff).
 
 ~~~bibtex
-@misc{miri2026reform,
-  title  = {{REFORM}: Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision-Language Segmentation},
-  author = {Miri, Tahir and Abdullazade, Arhun and Machiraju, Gautam and Koyejo, Sanmi and Lippert, Christoph},
+@unpublished{miri2026reform,
+  author = {Miri, Tahir and Abdullazade, Arhun and Machiraju, Gautam and
+            Koyejo, Sanmi and Lippert, Christoph},
+  title  = {{REFORM}: Read-Only Error-Weighted Fusion of Regional Maps
+            for Medical Vision--Language Segmentation},
   year   = {2026},
-  url    = {https://github.com/REFORM-segment/REFORM}
+  note   = {Preprint},
+  url    = {https://github.com/REFORM-segment/REFORM/blob/main/REFORM-paper.pdf}
 }
 ~~~
 
