@@ -11,7 +11,7 @@ external segmentation plug-in on features from a frozen vision–language model 
 plug-in estimates both foreground probability and prediction error, so overlapping regions
 can contribute to the final mask according to their estimated reliability.
 
-[Project website source](docs/index.html) · [Figures and data](docs/figures.html) · [Reproducibility](docs/reproducibility.md) · [Checkpoints and fused maps](docs/artifacts.md)
+[Paper (PDF)](REFORM-paper.pdf) · [Project website source](docs/index.html) · [Figures and data](docs/figures.html) · [Reproducibility](docs/reproducibility.md) · [Checkpoints and fused maps](docs/artifacts.md)
 
 ## How REFORM builds a mask
 
