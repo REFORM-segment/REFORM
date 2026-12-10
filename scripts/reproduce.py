@@ -3,7 +3,7 @@
 
     python scripts/reproduce.py eval   [--artifacts artifacts]   # CPU, ~15 min: from the released maps
     python scripts/reproduce.py infer  [--artifacts artifacts]   # GPU: from the released plug-ins
-    python scripts/reproduce.py full                             # GPU, ~40 GPU-hours: train everything
+    python scripts/reproduce.py full                             # GPU, ~15 GPU-hours: train everything
 
 Every level ends with ``scripts/paper_tables.py --check``, which compares all numbers of the paper with
 ``reference/expected_numbers.json``. Level ``eval`` must match exactly. Levels ``infer`` and ``full`` re-run

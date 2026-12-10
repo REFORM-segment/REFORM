@@ -14,7 +14,7 @@ per-image result files: CC-BY-NC-4.0 (`LICENSE-ARTIFACTS.md`).
 | `published_medclipseg_table5.json` | MedCLIPSeg's backbone ablation (its Table 5), for the same-VLM comparison |
 | `medclipseg_rerun/per_image_dsc.csv` | MedCLIPSeg's per-image Dice from the re-run (`scripts/medclipseg_rerun/`) |
 | `duplicate_pairs.csv` | duplicate images found by `scripts/find_duplicates.py` |
-| `expected_numbers.json` | the numbers printed in the paper: `values` for `paper_tables.py --check`, `data_values` for `data_tables.py --check`, and the values that are not regenerated with the reason (`not_reproduced`, `data_not_reproduced`) |
+| `expected_numbers.json` | the numbers printed in the paper: `values` for `paper_tables.py --check`, `data_values` for `data_tables.py --check`, and the data values that are not regenerated, with the reason (`data_not_reproduced`) |
 | `cache_sha256.json` | content digests of the patch cache built on the hosts of the original runs |
 | `artifacts_sha256.txt` | checksums of the released files |
 | `archive/development_results.csv` | means of every configuration evaluated during development (ablation table, development figure) |

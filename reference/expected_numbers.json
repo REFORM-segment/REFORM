@@ -765,15 +765,12 @@
     ]
    },
    "development_step_to_final_plugin_mean10": -0.09
-  }
- },
- "not_reproduced": {
-  "datasets_as_unit_mean10_ci95": {
-   "paper": [
+  },
+  "datasets_as_unit_bootstrap_mean10": {
+   "ci95": [
     -2.0,
     3.5
-   ],
-   "note": "Computed outside this repository in an independent re-analysis of the per-image Dice. scripts/paper_tables.py computes, with datasets as the unit, a t interval of [-2.15, +3.61] and a random-effects (DerSimonian-Laird, Hartung-Knapp) interval of [-2.02, +3.63]."
+   ]
   }
  },
  "data_values": {

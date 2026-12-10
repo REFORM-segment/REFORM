@@ -43,7 +43,7 @@ Reproduce the paper (details and tolerances in `docs/reproducibility.md`):
 
 | level | what is recomputed | needs | time |
 |---|---|---|---|
-| `python scripts/paper_tables.py --check` | every table, statistic and result number of the paper (474 values) from `reference/` | nothing | 1 min |
+| `python scripts/paper_tables.py --check` | every table, statistic and result number of the paper (476 values) from `reference/` | nothing | 1 min |
 | `python scripts/paper_figures.py` | the paper's data figures, from `reference/` | nothing | 1 min |
 | `python scripts/data_tables.py --check` | the data appendix (dataset sizes, empty masks, clue shares) | data | 5 min |
 | `make reproduce-eval` | ensemble, decision layer, evaluation, tables, from the released maps | data, released maps | ~15 min CPU |
@@ -83,7 +83,8 @@ reform predict --member open_pmc_clip --source Kvasir --checkpoints artifacts/ch
 
 Code: Apache-2.0 (`LICENSE`). Released plug-ins, maps and per-image result files: CC-BY-NC-4.0, because the
 benchmark data and the UniMed-CLIP weights are non-commercial (`LICENSE-ARTIFACTS.md`). The benchmark data
-are not redistributed. Third-party components: `THIRD_PARTY_NOTICES.md`.
+are not redistributed. Third-party components: `THIRD_PARTY_NOTICES.md`. What each licence allows for research and
+commercial use: `LICENSE-ARTIFACTS.md`.
 
 ## Citation
 

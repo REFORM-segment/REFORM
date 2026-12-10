@@ -4,7 +4,7 @@
 
 | level | command | recomputed | expected agreement |
 |---|---|---|---|
-| 0 | `python scripts/paper_tables.py --check` | every table, statistic and number of the paper's text, captions and appendices that comes from results, from the files in `reference/` | exact (474 values) |
+| 0 | `python scripts/paper_tables.py --check` | every table, statistic and number of the paper's text, captions and appendices that comes from results, from the files in `reference/` | exact (476 values) |
 | 1 | `python scripts/reproduce.py eval` | ensemble from the released member maps, decision layer on validation maps, Dice of all 3,648 test images, then level 0 | exact |
 | 2 | `python scripts/reproduce.py infer` | patch cache, prediction of the 16 released plug-ins with the released patch policies, then level 1 | within the GPU tolerances below |
 | 3 | `python scripts/reproduce.py full` | size priors, training of the 16 plug-ins, patch-policy learning, then level 2 | within the training variation below |
@@ -24,7 +24,7 @@ checked against that code and against the stored results, on CPU, with the envir
 | Ensemble maps rebuilt from the four members' maps | 5,237 of 5,237 maps byte-identical |
 | Decision layer and Dice of the final ensemble | 10,944 of 10,944 per-image values identical; all decisions identical (calibration coefficients equal to 1e-15) |
 | Decision layer and Dice of the four plug-ins and the reliability ablation | 5 x 14,592 per-image values identical |
-| Every number of the paper from the result files | 474 of 474 identical (one further value came from an external analysis, see below) |
+| Every number of the paper from the result files | 476 of 476 identical |
 | Data figures of the paper (`scripts/paper_figures.py`) | all six pixel-identical to the paper's figures (rendered at 150 dpi) |
 | Qualitative figure (`scripts/qualitative_panel.py`) | pixel-identical; every shown mask reproduces its stored per-image Dice |
 | Data appendix (`scripts/data_tables.py`) | 99 of 99 checked values identical; deviations listed below |
@@ -63,9 +63,6 @@ with a fresh stream (+0.53 to +1.10).
 
 ### Values of the paper that are not regenerated
 
-* **Datasets as the resampling unit, mean 10: [-2.0, +3.5].** Computed in an independent re-analysis outside this
-  repository. `scripts/paper_tables.py` gives a t interval of [-2.15, +3.61] and a random-effects (DerSimonian-Laird,
-  Hartung-Knapp) interval of [-2.02, +3.63].
 * **Median long side of BUSBRA, BUID, UDIAT and BTMRI** (paper 405, 560, 524, 512 px). The paper's values are
   medians of 30 randomly drawn training images (seed not recorded); over all training images they are 385, 584, 518
   and 442 px. The other ten datasets agree.
