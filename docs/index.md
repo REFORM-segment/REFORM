@@ -1,5 +1,15 @@
 # REFORM documentation
 
+Start with the [repository overview](../README.md) for the method and benchmark results.
+For a local research walkthrough, follow the [project-site preview instructions](project-site.md).
+
+| Goal | Start here |
+| --- | --- |
+| Check the headline numbers without downloading models or images | [Reproducibility](reproducibility.md) |
+| Rebuild masks and scores from the released maps | [Artifacts](artifacts.md) and [reproducibility](reproducibility.md#evaluate-from-fused-maps) |
+| Run a released plug-in or train one | [Installation](installation.md), [command reference](usage.md), and [training](training.md) |
+| Evaluate what the results support | [Benchmark data](data.md), [results](results.md), and [statistics](evaluation-and-statistics.md) |
+
 | page | content |
 |---|---|
 | [installation.md](installation.md) | environment, GPU/CPU installation, Docker |

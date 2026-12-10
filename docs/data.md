@@ -10,9 +10,12 @@ source dataset for training and its test split plus unseen target datasets for t
 | brain MRI | BTMRI | BRISC |
 | dermoscopy | ISIC | UWaterloo skin cancer |
 
-The 14 test sets have 3,648 images (`configs/data.yaml` lists the count per set). Training uses only the source
-training split; every choice of the method is made on the source validation split; target datasets are only
-scored.
+The 14 test sets have 3,648 images ([dataset configuration](../configs/data.yaml)). Each plug-in trains on its
+source dataset's training split. Source validation data are used for checkpoint selection, patch policies, and
+decision-rule fitting. The same test sets were used throughout development. The manuscript discloses that earlier
+test results informed choices about the threshold, retained components, per-image prompts, and the reported
+ensemble. The parser also drew on target training sentences. See the [evaluation guide](evaluation-and-statistics.md)
+for how the reported intervals and duplicate checks should be interpreted.
 
 ## Download
 

@@ -7,10 +7,11 @@ label-free **decision layer**. The final model averages four such models built o
 ## Access model
 
 From the frozen VLM, REFORM reads the patch tokens after blocks 4, 8 and 12 of the image tower and, from the
-text tower, the token states and the projected sentence embedding (`reform/encoders.py`). No weight is changed
-and no gradient enters the VLM: the encoder's parameters have `requires_grad=False`, the module is locked in eval
-mode, and `reform/train.py` checks a sha256 fingerprint of all its parameters before and after every training
-run (recorded as `encoder_frozen_verified` in each `train_meta.json`).
+text tower, the token states and the projected sentence embedding ([encoder implementation](../src/reform/encoders.py)).
+To support 352-pixel inputs, the loader resamples absolute position embeddings without learning. It then keeps
+the loaded encoder in evaluation mode with `requires_grad=False`. The [training code](../src/reform/train.py)
+checks a SHA-256 fingerprint before and after each run and records the result as `encoder_frozen_verified` in
+`train_meta.json`. See the [encoder guide](models.md) for feature taps and provenance.
 
 ## Pipeline for one image and its sentence T0
 
@@ -24,8 +25,9 @@ run (recorded as `encoder_frozen_verified` in each `train_meta.json`).
 3. **Plug-in.** Each patch is cut from the original pixels, resized to the encoder input (352 px), encoded by the
    frozen VLM and decoded by the plug-in into a probability map P_j and a predicted squared-error map E_j
    (`reform/plugin.py`).
-4. **Fusion.** The patch maps are fused into one relevance map by weighted, edge-aware inverse reconstruction
-   (`reform/fusion.py`).
+4. **Fusion.** The patch maps are fused into one relevance map by weighted, edge-aware inverse reconstruction.
+   The selected policy either uses learned pixel-wise reliability or assigns uniform reliability to the votes
+   ([fusion implementation](../src/reform/fusion.py)).
 5. **Ensemble.** The relevance maps and presence probabilities of the four VLMs' models are averaged
    (`reform/ensemble.py`).
 6. **Decision.** Presence gate, calibration, location prior, per-image expected-Dice threshold and count rule
@@ -41,6 +43,62 @@ run (recorded as `encoder_frozen_verified` in each `train_meta.json`).
 | App. A (loss) | BCE + soft Dice on main and auxiliary outputs, presence BCE, reliability BCE against the detached squared error | `train.seg_loss`, `train.train_plugin` |
 | App. B (metric) | per-image Dice with MedCLIPSeg's rules for empty masks | `decision.medclipseg_dsc` |
 | Sec. 3.4 (decision) | calibration sigmoid(a·logit(H)+b); location prior H(1 − α + αZ); expected-Dice cut maximising 2Σ_{i≤k}q_i/(k + Σ_i q_i); count rule | `decision.calibrate`, `decision.zone_map`, `decision.ed_cut`, `decision.keep_components`, `decision.make_mask` |
+
+### Plug-in equations
+
+For patch $j$, let $F_j^{(\ell)}$ be the frozen image tokens after encoder block $\ell$, $t$ the frozen text
+token states, and $e$ the frozen sentence embedding. The plug-in projects these representations into its
+working width using $1\times1$ convolutions for the visual tokens and linear maps for the language features.
+
+$$
+F_j = \operatorname{GN}\!\left(\sum_{\ell\in\{4,8,12\}} W_\ell * F_j^{(\ell)}\right),
+\qquad T = W_t t,
+\qquad \hat e = \operatorname{GELU}\bigl(W_e \operatorname{LN}(e)\bigr).
+$$
+
+With $\kappa=0$ when text is dropped during training and $\kappa=1$ otherwise, the residual updates in
+[`FusionBlock`](../src/reform/plugin.py) are applied in this order. Cross-attention queries come from its first
+argument. Keys and values come from the second. Image-to-text attention masks padded text tokens.
+
+$$
+\begin{aligned}
+F_j &\leftarrow F_j + \operatorname{SA}(\operatorname{LN}(F_j)), \\
+F_j &\leftarrow F_j + \kappa\operatorname{CA}(\operatorname{LN}(F_j);T), \\
+F_j &\leftarrow F_j + \operatorname{MLP}(\operatorname{LN}(F_j)), \\
+T &\leftarrow T + \operatorname{CA}(\operatorname{LN}(T);F_j).
+\end{aligned}
+$$
+
+The FiLM projection gives channel-wise scale and offset $(\gamma_F,\beta_F)=W_f\hat e$. The text spatial
+prior samples a learned map at each decoder pixel’s original-image coordinates $c_j(u)$.
+
+$$
+F_j \leftarrow F_j\odot (1+\kappa\gamma_F)+\kappa\beta_F,
+\qquad \Pi = \operatorname{reshape}(W_p\hat e),
+\qquad \rho_j(u) = \kappa\Pi\bigl(c_j(u)\bigr).
+$$
+
+Let $z_j=[D_j,X_j,\rho_j,c_j]$ concatenate the decoder features, pixel-stem features, spatial prior and
+coordinates. The patch and error heads produce logits that the implementation upsamples to the patch size
+before applying sigmoid $\sigma$. The stop-gradient operator $\operatorname{sg}$ isolates the reliability
+head from the segmentation path. The presence head reads the sentence embedding independently.
+
+$$
+\begin{aligned}
+P_j &= \sigma(\operatorname{upsample}(\operatorname{Head}(z_j))), \\
+\hat E_j &= \sigma(\operatorname{upsample}(\operatorname{Head}_{\mathrm{rel}}(\operatorname{sg}(z_j)))), \\
+\pi &= \sigma(\operatorname{MLP}(\operatorname{LN}(e))).
+\end{aligned}
+$$
+
+The training objective combines the main and auxiliary segmentation terms, presence and reliability. The
+segmentation term averages binary cross-entropy and soft Dice loss. The reliability head uses a binary
+cross-entropy loss with continuous target $\bigl(\operatorname{sg}(P_j)-y_j\bigr)^2$ for reference mask $y_j$.
+
+$$
+\mathcal L = \mathcal L_{\mathrm{main}} + 0.4\mathcal L_{\mathrm{aux}}
+            + 0.2\mathcal L_{\mathrm{presence}} + \mathcal L_{\mathrm{rel}}.
+$$
 
 ## Constants (all in `configs/reform.yaml`)
 
@@ -60,5 +118,5 @@ At test time a dataset is routed to the plug-ins of its modality, as the benchma
 
 The benchmark gives one sentence per test image; for colonoscopy and breast ultrasound these sentences state
 count, size and location words that the benchmark authors computed from the reference masks. The presence gate,
-the location prior and the count rule read these words. `docs/results.md` reports the ensemble with and without
+the location prior and the count rule read these words. [Results](results.md) reports the ensemble with and without
 these rules (79.74 / 82.33 with, 78.93 / 81.66 without).
