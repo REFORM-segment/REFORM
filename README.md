@@ -2,64 +2,75 @@
 
 **Read-Only Error-Weighted Fusion of Regional Maps for Medical Vision–Language Segmentation**
 
-Tahir Miri · Arhun Abdullazade · Gautam Machiraju · Sanmi Koyejo · Christoph Lippert
+Tahir Miri<sup>1</sup> · Arhun Abdullazade<sup>2</sup> · Gautam Machiraju<sup>3</sup> · Sanmi Koyejo<sup>3,†</sup> · Christoph Lippert<sup>1,4,†</sup>
 
-[Project website source](docs/index.html) · [Documentation](docs/index.md) · [Reproducibility](docs/reproducibility.md) · [Checkpoints and fused maps](docs/artifacts.md)
+<sub>1 Hasso Plattner Institute · 2 Middle East Technical University · 3 Stanford University · 4 Hasso Plattner Institute for Digital Health at Mount Sinai, Icahn School of Medicine at Mount Sinai · † Joint senior authorship</sub>
 
-REFORM segments the finding described by a sentence in a medical image. It reads intermediate
-features from a frozen vision–language model (VLM) and trains a separate segmentation plug-in.
-The plug-in estimates where the finding is and where its own patch-level predictions are likely to
-err. Those error estimates can inform how REFORM reconciles overlapping predictions before
-producing a mask. This lets a shared encoder support segmentation without learned changes to
-the encoder.
+Given a medical image and a sentence, REFORM outlines the described finding. It trains an
+external segmentation plug-in on features from a frozen vision–language model (VLM). The
+plug-in estimates both foreground probability and prediction error, so overlapping regions
+can contribute to the final mask according to their estimated reliability.
 
-![Schematic of overlapping patch predictions combined into one relevance map. Higher predicted error reduces a patch pixel's contribution when learned reliability is used.](docs/assets/reform-overview.svg)
+[Project website source](docs/index.html) · [Figures and data](docs/figures.html) · [Reproducibility](docs/reproducibility.md) · [Checkpoints and fused maps](docs/artifacts.md)
 
-## How it works
+## How REFORM builds a mask
 
-1. **Read frozen features.** For each image patch and its sentence, REFORM reads intermediate
-   visual tokens and text representations. An external plug-in predicts a foreground
-   probability map, a pixel-wise squared-error estimate, and a text-derived presence score.
-2. **Reconstruct one map per encoder.** A source-validation policy selects the patches and their
-   weighting. Edge-aware reconstruction brings overlapping patch maps into a common image
-   grid. When the policy uses learned reliability, votes with higher predicted error get less weight.
-3. **Turn the ensemble map into a mask.** The final system averages maps and presence scores
-   from BiomedCLIP, Open-PMC-CLIP, UniMed-CLIP, and PubMedCLIP. A decision layer uses a
-   per-image expected-Dice threshold, a presence gate, and the retained calibration and text
-   rules. The prompt can be rewritten in source-dataset style when the encoder finds the
-   rewrite closer to the source training captions.
+<p align="center">
+  <img src="docs/assets/reform-overview.svg" width="560" alt="Schematic showing overlapping patch predictions feeding error-weighted fusion to produce one relevance map.">
+</p>
 
-The [method guide](docs/method.md) maps the paper's equations to the implementation. The
-[encoder guide](docs/models.md) explains the feature taps, pinned weights, and deterministic
-position-embedding resampling used for the 352-pixel input.
+1. **Read frozen features.** An external plug-in reads intermediate visual tokens and text
+   representations to predict a foreground probability and squared-error estimate at each
+   patch pixel, plus a text-derived presence score.
+2. **Fuse overlapping patches.** A policy selected on source validation data sets the patch
+   budget and weighting. Edge-aware reconstruction fits a common relevance map for each
+   encoder. When learned reliability is enabled, higher predicted error reduces a vote's weight.
+3. **Decide which pixels to keep.** REFORM averages maps and presence scores from BiomedCLIP,
+   Open-PMC-CLIP, UniMed-CLIP, and PubMedCLIP. A decision layer applies a presence gate,
+   an expected-Dice threshold, and the retained calibration and text rules. The encoder can
+   choose a source-style prompt rewrite when it is closer to the source training captions.
+
+[Architecture and equations](docs/figures.html#architecture) · [Method implementation](docs/method.md) · [Encoder setup and feature taps](docs/models.md)
 
 ## Benchmark results
 
-The MedCLIPSeg protocol trains on one source dataset per modality and tests on its source test
-split and other datasets of the same modality. The REFORM evaluation covers breast ultrasound,
-colonoscopy, brain MRI, and dermoscopy, with 3,648 images across 14 test sets. Each result below
-averages dataset-level Dice scores with equal weight.
+REFORM trains on one source dataset per modality and is evaluated on 3,648 images from 14 test
+sets in breast ultrasound, colonoscopy, brain MRI, and dermoscopy. The means weight each
+dataset equally and are reported as Dice percentages.
 
-| Model | 10 target datasets, Dice (%) | All 14 test sets, Dice (%) |
+| Model | 10 targets | All 14 sets |
 | --- | ---: | ---: |
-| **REFORM, four-VLM ensemble** | **79.74** [78.09, 81.30] | **82.33** [81.00, 83.58] |
-| REFORM, Open-PMC-CLIP member | 78.57 | 81.21 |
-| REFORM ensemble without count and location rules | 78.93 | 81.66 |
-| MedCLIPSeg, published | 79.02 | 81.90 |
+| **REFORM ensemble** | **79.74** [78.09, 81.30] | **82.33** [81.00, 83.58] |
+| Open-PMC-CLIP plug-in | 78.57 | 81.21 |
+| Ensemble without count or location rules | 78.93 | 81.66 |
+| MedCLIPSeg (published) | 79.02 | 81.90 |
 
-Brackets give the ensemble's 95% confidence intervals, with test images resampled within
-each dataset. The separate comparison against a re-run of MedCLIPSeg on the same images gives
-+0.73 Dice points (90% CI [−0.38, +1.97]) on the 10 targets and +0.44
-([−0.39, +1.33]) on all 14 sets. Both intervals clear the post hoc −2-point
-non-inferiority margin and cross zero.
+Brackets give 95% confidence intervals for the ensemble's absolute scores. The plot below
+shows paired differences against the MedCLIPSeg re-run on the same test images. Both primary
+90% intervals clear the post hoc −2 Dice-point non-inferiority margin and include zero.
 
-Breast ultrasound and colonoscopy prompts contain count, size, and location clues derived from
-reference masks. The study used one training seed per method and reused the test sets during
-development. The benchmark also contains duplicate images. These conditions limit how far the
-aggregate result can generalise. [Figures and data](docs/figures.html) ·
-[Benchmark scores CSV](docs/assets/benchmark.csv) · [Per-dataset results](docs/results.md) ·
-[Evaluation and sensitivity analyses](docs/evaluation-and-statistics.md) ·
-[Ablations](docs/ablations.md)
+<p align="center">
+  <a href="docs/assets/evidence/paired-dice.svg"><img src="docs/assets/evidence/paired-dice.svg" width="680" alt="REFORM minus the MedCLIPSeg re-run, with 90% confidence intervals: 10 targets +0.73 [−0.38, +1.97], all test sets +0.44 [−0.39, +1.33], excluding CVC-300 −0.08 [−1.26, +1.22], and excluding source overlaps +0.74 [−0.40, +1.90]."></a>
+</p>
+
+The target-only sensitivity analyses exclude CVC-300 in one comparison and exact or near copies of
+source training or validation images in the other. Breast ultrasound and colonoscopy prompts
+contain count, size, and location clues derived from reference masks. Earlier test results
+informed some design choices. The intervals reflect test-image sampling with one training seed
+per method.
+
+[Dataset-level scores](docs/figures.html#benchmark) · [Benchmark CSV](docs/assets/benchmark.csv) · [Evaluation and sensitivity analyses](docs/evaluation-and-statistics.md) · [Ablations](docs/ablations.md)
+
+### A Kvasir-SEG test example
+
+<p align="center">
+  <img src="docs/assets/figures/figure-03-kvasir-medclipseg.webp" width="45%" alt="MedCLIPSeg re-run on the Kvasir-SEG image. The green mask covers part of the red reference outline. Dice 0.51.">
+  <img src="docs/assets/figures/figure-03-kvasir-reform.webp" width="45%" alt="REFORM ensemble on the same image. The green mask covers more of the reference area on the right. Dice 0.71.">
+</p>
+
+**Left** MedCLIPSeg re-run, Dice 0.51. **Right** REFORM ensemble, Dice 0.71. Red outlines
+mark the reference and green marks the prediction. Figure 3 selected this source-test case
+for its large REFORM Dice gain. The display obscures acquisition text. [Kvasir-SEG, Jha et al.](https://doi.org/10.1007/978-3-030-37734-2_37) · [Image provenance and reuse](docs/assets/figures/README.md)
 
 ## Reproduce the results
 
