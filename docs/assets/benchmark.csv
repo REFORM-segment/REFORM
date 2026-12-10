@@ -1,0 +1,15 @@
+modality,dataset,split,test_images,reform_ensemble_dice,biomedclip_dice,open_pmc_clip_dice,unimed_clip_dice,pubmedclip_dice,medclipseg_published_dice
+Breast ultrasound,BUSI,source,78,83.30,81.03,81.75,80.70,80.97,85.72
+Breast ultrasound,BUSBRA,target,282,78.25,69.26,76.78,71.80,57.39,75.06
+Breast ultrasound,BUSUC,target,122,81.52,76.27,83.70,78.39,69.38,84.37
+Breast ultrasound,BUID,target,35,75.07,71.42,78.33,71.06,66.88,78.99
+Breast ultrasound,UDIAT,target,25,77.32,72.57,74.68,73.65,67.38,74.64
+Colonoscopy,Kvasir,source,100,89.75,87.47,88.27,87.66,85.45,90.15
+Colonoscopy,ColonDB,target,360,71.21,64.85,68.92,64.96,64.22,71.90
+Colonoscopy,ClinicDB,target,61,82.21,74.80,80.78,77.89,77.81,80.80
+Colonoscopy,CVC300,target,60,88.85,84.39,84.97,80.91,85.66,80.82
+Colonoscopy,BKAI,target,100,80.54,78.79,73.48,75.57,81.19,79.15
+Brain MRI,BTMRI,source,1005,89.83,88.03,89.32,88.89,86.33,88.03
+Brain MRI,BRISC,target,1000,84.35,82.41,83.82,83.73,78.55,80.92
+Dermoscopy,ISIC,source,379,92.37,92.28,91.90,91.80,92.21,92.54
+Dermoscopy,UWaterlooSkinCancer,target,41,78.05,80.93,80.25,72.49,74.80,83.53
