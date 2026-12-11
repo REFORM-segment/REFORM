@@ -94,7 +94,8 @@ git clone https://github.com/REFORM-segment/REFORM.git
 cd REFORM
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements/lock-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements/lock-cpu.txt \
+  --extra-index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e . --no-deps
 python scripts/paper_tables.py --check
 ~~~
@@ -109,12 +110,14 @@ python scripts/paper_figures.py
 python -m pytest -q
 ~~~
 
-| Command | Recomputes | Additional inputs |
-| --- | --- | --- |
-| `python scripts/data_tables.py --check` | Dataset counts and prompt statistics from the released parser | Benchmark data |
-| `python scripts/reproduce.py eval` | Ensemble maps, decision rules, per-image Dice and tables | Benchmark data and released fused maps |
-| `python scripts/reproduce.py infer` | Patch cache, prediction, fusion and evaluation | Benchmark data, pinned VLMs, released plug-ins and a GPU |
-| `python scripts/reproduce.py full` | Plug-in training, patch-policy search, prediction and evaluation | Benchmark data, pinned VLMs and a GPU |
+- **Check the data appendix** with `python scripts/data_tables.py --check`. It uses the benchmark
+  data to recompute dataset counts and the released parser’s prompt statistics.
+- **Evaluate the released maps** with `python scripts/reproduce.py eval`. It uses the benchmark
+  data and fused maps to rebuild the ensemble, fit decision rules, and recompute Dice and tables.
+- **Run inference** with `python scripts/reproduce.py infer`. It uses the benchmark data, pinned
+  VLMs, released plug-ins, and a GPU to cache patches, predict, fuse, and evaluate.
+- **Retrain and evaluate** with `python scripts/reproduce.py full`. It uses the benchmark data,
+  pinned VLMs, and a GPU to train the plug-ins, learn patch policies, and evaluate the predictions.
 
 Each pipeline level has its own download requirements. The [reproducibility guide](docs/reproducibility.md)
 lists the release checks, which manuscript values require different inputs, and what
@@ -134,8 +137,10 @@ python scripts/download_data.py --datasets Kvasir CVC300
 python scripts/download_vlms.py
 python scripts/download_artifacts.py --what checkpoints
 reform cache --datasets CVC300 --splits test --out runs/patch_cache
-reform predict --member open_pmc_clip --source Kvasir --datasets CVC300 --splits test \
-  --checkpoints artifacts/checkpoints --cache runs/patch_cache --out runs/predictions
+reform predict --member open_pmc_clip --source Kvasir \
+  --datasets CVC300 --splits test \
+  --checkpoints artifacts/checkpoints --cache runs/patch_cache \
+  --out runs/predictions
 ~~~
 
 Add `--limit 3` to `reform predict` for a three-image smoke test. Outputs under
