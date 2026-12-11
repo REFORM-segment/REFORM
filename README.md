@@ -14,7 +14,7 @@ and prediction error on overlapping crops. REFORM fuses those predictions into r
 and uses them to select a mask.
 
 [Paper (PDF)](REFORM-paper.pdf) · [Project website](https://reform-segment.github.io/REFORM/) · [Research appendix](https://reform-segment.github.io/REFORM/figures.html)<br>
-[Check results on CPU](#reproduce-the-results) · [Checkpoints and fused maps](docs/artifacts.md)
+[Check results on CPU](#reproduce-the-results) · [Evaluate released maps](docs/reproducibility.md#evaluate-from-fused-maps) · [Run the CVC-300 example](#run-a-trained-plug-in) · [Checkpoints and fused maps](docs/artifacts.md)
 
 ## How REFORM builds a mask
 
