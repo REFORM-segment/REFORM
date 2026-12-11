@@ -1,0 +1,205 @@
+{
+  "source": {
+    "repository_path": "REFORM-paper.pdf",
+    "page": 10,
+    "figure": 3,
+    "sha256": "b77cb1456a20ea9f805965f37d3cd36013e8822e529c399bc409080e84668e4e"
+  },
+  "full_plate": {
+    "file": "figure-03-full.webp",
+    "width": 2891,
+    "height": 1823
+  },
+  "pair_layout": {
+    "width": 768,
+    "height": 377,
+    "panel_width": 377,
+    "divider_width": 14,
+    "left": "MedCLIPSeg re-run",
+    "right": "REFORM"
+  },
+  "slides": [
+    {
+      "file": "01-busi.webp",
+      "figure_label": "BUSI*",
+      "source_dataset": true,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.48",
+      "reform_dice_display": "0.68",
+      "embedded_image_objects": [
+        "/I1",
+        "/I8"
+      ]
+    },
+    {
+      "file": "02-busbra.webp",
+      "figure_label": "BUSBRA",
+      "source_dataset": false,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.00",
+      "reform_dice_display": "0.73",
+      "embedded_image_objects": [
+        "/I2",
+        "/I9"
+      ]
+    },
+    {
+      "file": "03-busbra.webp",
+      "figure_label": "BUSBRA",
+      "source_dataset": false,
+      "selection_rank": 2,
+      "substituted_case": true,
+      "medclipseg_dice_display": "0.04",
+      "reform_dice_display": "0.62",
+      "embedded_image_objects": [
+        "/I3",
+        "/I10"
+      ]
+    },
+    {
+      "file": "04-busbra.webp",
+      "figure_label": "BUSBRA",
+      "source_dataset": false,
+      "selection_rank": 3,
+      "substituted_case": true,
+      "medclipseg_dice_display": "0.40",
+      "reform_dice_display": "0.92",
+      "embedded_image_objects": [
+        "/I4",
+        "/I11"
+      ]
+    },
+    {
+      "file": "05-buid.webp",
+      "figure_label": "BUID",
+      "source_dataset": false,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.70",
+      "reform_dice_display": "0.86",
+      "embedded_image_objects": [
+        "/I5",
+        "/I12"
+      ]
+    },
+    {
+      "file": "06-kvasir-seg.webp",
+      "figure_label": "Kvasir-SEG*",
+      "source_dataset": true,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.51",
+      "reform_dice_display": "0.71",
+      "embedded_image_objects": [
+        "/I6",
+        "/I13"
+      ]
+    },
+    {
+      "file": "07-cvc-colondb.webp",
+      "figure_label": "CVC-ColonDB",
+      "source_dataset": false,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.00",
+      "reform_dice_display": "0.78",
+      "embedded_image_objects": [
+        "/I7",
+        "/I14"
+      ]
+    },
+    {
+      "file": "08-cvc-clinicdb.webp",
+      "figure_label": "CVC-ClinicDB",
+      "source_dataset": false,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.14",
+      "reform_dice_display": "0.93",
+      "embedded_image_objects": [
+        "/I15",
+        "/I22"
+      ]
+    },
+    {
+      "file": "09-cvc-300.webp",
+      "figure_label": "CVC-300",
+      "source_dataset": false,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.00",
+      "reform_dice_display": "0.70",
+      "embedded_image_objects": [
+        "/I16",
+        "/I23"
+      ]
+    },
+    {
+      "file": "10-bkai.webp",
+      "figure_label": "BKAI",
+      "source_dataset": false,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.13",
+      "reform_dice_display": "0.91",
+      "embedded_image_objects": [
+        "/I17",
+        "/I24"
+      ]
+    },
+    {
+      "file": "11-btmri.webp",
+      "figure_label": "BTMRI*",
+      "source_dataset": true,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.00",
+      "reform_dice_display": "0.82",
+      "embedded_image_objects": [
+        "/I18",
+        "/I25"
+      ]
+    },
+    {
+      "file": "12-brisc.webp",
+      "figure_label": "BRISC",
+      "source_dataset": false,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.01",
+      "reform_dice_display": "0.89",
+      "embedded_image_objects": [
+        "/I19",
+        "/I26"
+      ]
+    },
+    {
+      "file": "13-isic.webp",
+      "figure_label": "ISIC*",
+      "source_dataset": true,
+      "selection_rank": 1,
+      "substituted_case": false,
+      "medclipseg_dice_display": "0.72",
+      "reform_dice_display": "0.93",
+      "embedded_image_objects": [
+        "/I20",
+        "/I27"
+      ]
+    },
+    {
+      "file": "14-isic.webp",
+      "figure_label": "ISIC*",
+      "source_dataset": true,
+      "selection_rank": 3,
+      "substituted_case": true,
+      "medclipseg_dice_display": "0.44",
+      "reform_dice_display": "0.61",
+      "embedded_image_objects": [
+        "/I21",
+        "/I28"
+      ]
+    }
+  ]
+}
