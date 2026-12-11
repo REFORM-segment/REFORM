@@ -13,13 +13,13 @@ segmentation plug-ins outside the encoders. The plug-ins estimate foreground pro
 and prediction error on overlapping crops. REFORM fuses those predictions into relevance maps
 and uses them to select a mask.
 
-[Paper (PDF)](REFORM-paper.pdf) · [Project website](https://reform-segment.github.io/REFORM/) · [Research appendix](https://reform-segment.github.io/REFORM/figures.html)<br>
+[Paper (PDF)](REFORM-paper.pdf) · [Project website](https://reform-segment.github.io/REFORM/) · [Research tables](https://reform-segment.github.io/REFORM/#paper-tables)<br>
 [Check results on CPU](#reproduce-the-results) · [Evaluate released maps](docs/reproducibility.md#evaluate-from-fused-maps) · [Run the CVC-300 example](#run-a-trained-plug-in) · [Checkpoints and fused maps](docs/artifacts.md)
 
 ## How REFORM builds a mask
 
 <p align="center">
-  <a href="https://reform-segment.github.io/REFORM/figures.html#architecture"><img src="docs/assets/reform-overview.svg" width="490" alt="Overlapping patch predictions are combined by edge-aware fusion into one relevance map. Click for the architecture and equations."></a>
+  <a href="https://reform-segment.github.io/REFORM/#architecture"><img src="docs/assets/reform-overview.svg" width="490" alt="Overlapping patch predictions are combined by edge-aware fusion into one relevance map. Click for the architecture and equations."></a>
 </p>
 
 1. **Read frozen features.** Each plug-in takes intermediate image tokens and text features
@@ -34,7 +34,7 @@ and uses them to select a mask.
    threshold, and the selected calibration and text rules. The ensemble’s final rules use
    the original sentence.
 
-[Architecture and equations](https://reform-segment.github.io/REFORM/figures.html#architecture) · [Method implementation](docs/method.md) · [Encoder setup and feature taps](docs/models.md)
+[Architecture and equations](https://reform-segment.github.io/REFORM/#architecture) · [Method implementation](docs/method.md) · [Encoder setup and feature taps](docs/models.md)
 
 ## Benchmark results
 
@@ -69,7 +69,7 @@ ultrasound and colonoscopy prompts contain clues derived from reference masks, a
 drew on target-dataset training sentences. The ablation with count and location rules off still
 uses the supplied prompts, presence gate, and calibration.
 
-[All benchmark scores](https://reform-segment.github.io/REFORM/figures.html#benchmark) · [Same-encoder comparison](https://reform-segment.github.io/REFORM/figures.html#same-encoder) · [Benchmark CSV](docs/assets/benchmark.csv) · [Evaluation and sensitivity analyses](docs/evaluation-and-statistics.md) · [Ablations](docs/ablations.md)
+[All benchmark scores](https://reform-segment.github.io/REFORM/#benchmark) · [Same-encoder comparison](https://reform-segment.github.io/REFORM/#same-encoder) · [Benchmark CSV](docs/assets/benchmark.csv) · [Evaluation and sensitivity analyses](docs/evaluation-and-statistics.md) · [Ablations](docs/ablations.md)
 
 ### A Kvasir-SEG test example
 
@@ -82,7 +82,7 @@ The MedCLIPSeg re-run (left) scored 0.51 Dice and the REFORM ensemble (right) sc
 Red marks the reference outline and green marks the prediction. Figure 3 selects the Kvasir-SEG source-test
 image with the largest Dice gain for REFORM. Across all 100 images in that split, mean Dice was
 90.14% for the re-run and 89.75% for REFORM. The images mask acquisition text.
-[All qualitative comparisons](https://reform-segment.github.io/REFORM/figures.html#qualitative) · [Kvasir-SEG, Jha et al.](https://doi.org/10.1007/978-3-030-37734-2_37) · [Image provenance and reuse](docs/assets/figures/README.md)
+[All qualitative comparisons](https://reform-segment.github.io/REFORM/#qualitative) · [Kvasir-SEG, Jha et al.](https://doi.org/10.1007/978-3-030-37734-2_37) · [Image provenance and reuse](docs/assets/figures/README.md)
 
 ## Reproduce the results
 

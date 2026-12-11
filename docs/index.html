@@ -17,7 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/reform-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/research-20261211.css">
+  <link rel="stylesheet" href="assets/project-page.css">
   <script src="assets/site.js" defer></script>
+  <script src="assets/project-page.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,13 +42,12 @@
           <li><a class="button" href="https://huggingface.co/REFORM-segment/REFORM" aria-label="Models and fused maps from REFORM">Models</a></li>
         </ul>
       </nav>
-      <p class="appendix-link"><a href="figures.html">Figures, equations and full tables</a></p>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="teaser" aria-label="Research overview">
-      <figure class="frame">
+      <figure class="frame" id="pipeline-figure">
         <a class="teaser-figure-link" href="assets/figures/figure-01-method.webp" aria-labelledby="pipeline-link">
           <picture>
             <source media="(max-width: 40rem)" srcset="assets/reform-overview.svg" width="560" height="411">
@@ -60,6 +61,7 @@
         <a href="#benchmark-setup">Datasets</a>
         <a href="#example">Examples</a>
         <a href="#results">Results</a>
+        <a href="#training">Training</a>
         <a href="#reproduce">Reproduce</a>
       </nav>
     </section>
@@ -80,49 +82,539 @@
           <li><strong>Combine maps and choose a mask.</strong> The final model averages the relevance maps and presence scores from BiomedCLIP, Open-PMC-CLIP, UniMed-CLIP, and PubMedCLIP with equal weights. The decision layer is re-derived on the ensemble’s validation maps.</li>
         </ol>
       </div>
-      <figure class="research-figure method-figure">
+      <figure class="research-figure method-figure" id="plug-in-figure">
         <a class="plate-link" href="assets/figures/figure-02-plugin.webp" aria-label="Open Figure 2 at full size"><img src="assets/figures/figure-02-plugin.webp" width="1741" height="845" alt="The external plug-in projects and combines intermediate image and text tokens with attention and feature modulation. Its heads estimate patch probabilities, squared errors, and finding presence." loading="lazy"></a>
-        <figcaption>Figure 2. REFORM segmentation plug-in. The reliability head operates on detached features, while the presence head operates exclusively on the sentence embedding. The input inset is schematic. <a href="figures.html#architecture">Architecture and equations</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/method.md">Implementation notes</a></figcaption>
+        <figcaption>Figure 2. REFORM segmentation plug-in. The reliability head operates on detached features, while the presence head operates exclusively on the sentence embedding. The input inset is schematic. <a href="#architecture">Architecture and equations</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/method.md">Implementation notes</a></figcaption>
       </figure>
-    </section>
-
-    <section class="paper-section reading-width" id="benchmark-setup" aria-labelledby="benchmark-setup-title">
-      <h2 id="benchmark-setup-title">Dataset overview</h2>
-      <p>REFORM uses 14 datasets from the distribution released by Koleilat et al. with <a href="https://arxiv.org/abs/2602.20423">MedCLIPSeg</a>. Each modality has one source dataset for training and validation. Evaluation covers all four source test splits and ten target datasets, with one prompt and reference mask per test image.</p>
-      <table class="data-table protocol-table">
-        <caption>Test sets by modality</caption>
-        <thead>
-          <tr><th scope="col">Modality</th><th scope="col">Source</th><th scope="col">Source test images</th><th scope="col">Target images</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Breast ultrasound</th><td>BUSI</td><td>78</td><td>464 <span class="table-detail">4 datasets</span></td></tr>
-          <tr><th scope="row">Colonoscopy</th><td>Kvasir-SEG</td><td>100</td><td>581 <span class="table-detail">4 datasets</span></td></tr>
-          <tr><th scope="row">Brain MRI</th><td>BTMRI</td><td>1,005</td><td>1,000 <span class="table-detail">1 dataset</span></td></tr>
-          <tr><th scope="row">Dermoscopy</th><td>ISIC</td><td>379</td><td>41 <span class="table-detail">1 dataset</span></td></tr>
-        </tbody>
-        <tfoot>
-          <tr><th scope="row" colspan="2">3,648 test images</th><td>1,562</td><td>2,086 <span class="table-detail">10 datasets</span></td></tr>
-        </tfoot>
-      </table>
-      <ul class="section-links link-list">
-        <li><a href="figures.html#datasets">Full dataset splits and prompt statistics</a></li>
-        <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/data.md#download">Dataset setup</a></li>
-        <li><a href="https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg#download-the-datasets">MedCLIPSeg archives</a></li>
-      </ul>
-    </section>
-
-    <section class="paper-section paper-band" id="example" aria-labelledby="example-title">
-      <div class="reading-width">
-        <h2 id="example-title">Qualitative examples</h2>
-        <p>Figure 3 selects the image with the largest Dice gain over the MedCLIPSeg re-run for each represented test set. The pair below is the Kvasir-SEG source-test example. For all 100 images in that split, Table 1 reports mean Dice of 89.75% for REFORM and 90.15% for the published MedCLIPSeg result.</p>
-      </div>
-      <figure class="case-study">
-        <div class="comparison-pair" role="group" aria-label="Kvasir-SEG source-test comparison">
-          <div><a class="plate-link" href="assets/figures/figure-03-kvasir-medclipseg.webp" aria-label="Enlarge the MedCLIPSeg Kvasir-SEG prediction"><img src="assets/figures/figure-03-kvasir-medclipseg.webp" width="375" height="376" alt="MedCLIPSeg prediction with a Dice score of 0.51. The green mask covers only a small part of the rightmost region outlined in red." loading="lazy"></a><p>MedCLIPSeg re-run <span>Dice 0.51</span></p></div>
-          <div><a class="plate-link" href="assets/figures/figure-03-kvasir-reform.webp" aria-label="Enlarge the REFORM Kvasir-SEG prediction"><img src="assets/figures/figure-03-kvasir-reform.webp" width="375" height="375" alt="REFORM prediction on the same image with a Dice score of 0.71. Its green mask fills more of the rightmost outlined region." loading="lazy"></a><p>REFORM ensemble <span>Dice 0.71</span></p></div>
+      <details class="notation project-detail" id="architecture">
+        <summary id="architecture-title">Architecture and equations</summary>
+        <div class="project-detail-body">
+          <p class="note">Figures 1 and 2 retain the manuscript’s diagrams with schematic input insets. <a href="#pipeline-figure">Figure 1</a> · <a href="#plug-in-figure">Figure 2</a></p>
+          <div class="equations">
+            <div>
+              <h3>Patch weight (Eq. 1)</h3>
+              <div class="equation">
+                <div class="equation-line"><math display="block"><mrow><msub><mi>ω</mi><mi>j</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo><mo>∝</mo><msub><mi>ϖ</mi><mi>j</mi></msub><msub><mi>θ</mi><mi>j</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo><mfrac><mi>τ</mi><mrow><mi>τ</mi><mo>+</mo><msub><mover accent="true"><mi>E</mi><mo>^</mo></mover><mi>j</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo></mrow></mfrac></mrow></math></div>
+              </div>
+              <p>At cell <var>p</var> in patch <var>j</var>, <var>ϖ<sub>j</sub></var> is the patch prior and <var>θ<sub>j</sub></var> tapers interior patch borders. The manuscript defines <var>τ</var> as the image’s median predicted error. The released code takes the median of predicted squared errors above 10<sup>−8</sup> across the selected patch votes, with a fallback of 1. Uniform-reliability policies set the reliability factor to 1. The weights are normalised to mean one over all patch votes.</p>
+            </div>
+            <div>
+              <h3>Inverse reconstruction (Eq. 2)</h3>
+              <div class="equation" role="group" aria-label="Reconstruction objective">
+                <div class="equation-line"><math display="block"><mrow><msub><mi>H</mi><mi>v</mi></msub><mo>=</mo><munder><mrow><mi mathvariant="normal">arg min</mi></mrow><mi>h</mi></munder><mi>J</mi><mo>(</mo><mi>h</mi><mo>)</mo></mrow></math></div>
+                <div class="equation-line"><math display="block"><mrow><mi>J</mi><mo>(</mo><mi>h</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><munder><mo>∑</mo><mrow><mi>p</mi><mo>∈</mo><msub><mi>R</mi><mi>j</mi></msub></mrow></munder><msub><mi>ω</mi><mi>j</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo><msup><mrow><mo>(</mo><msub><mi>h</mi><mi>p</mi></msub><mo>−</mo><msub><mi>P</mi><mi>j</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div>
+                <div class="equation-line"><math display="block"><mrow><mo>+</mo><msub><mi>λ</mi><mi>g</mi></msub><munder><mo>∑</mo><mrow><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>)</mo><mo>∈</mo><msub><mi>𝒩</mi><mn>4</mn></msub></mrow></munder><msup><mi>e</mi><mrow><mo>−</mo><msup><mrow><mo>‖</mo><msub><mi>f</mi><mi>p</mi></msub><mo>−</mo><msub><mi>f</mi><mi>q</mi></msub><mo>‖</mo></mrow><mn>2</mn></msup><mo>/</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow></msup><msup><mrow><mo>(</mo><msub><mi>h</mi><mi>p</mi></msub><mo>−</mo><msub><mi>h</mi><mi>q</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div>
+                <div class="equation-line"><math display="block"><mrow><mo>+</mo><msub><mi>λ</mi><mi mathvariant="normal">sp</mi></msub><munder><mo>∑</mo><mi>s</mi></munder><munder><mo>∑</mo><mrow><mi>p</mi><mo>∈</mo><mi>s</mi></mrow></munder><msup><mrow><mo>(</mo><msub><mi>h</mi><mi>p</mi></msub><mo>−</mo><msub><mover accent="true"><mi>h</mi><mo>¯</mo></mover><mi>s</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>η</mi><msup><mrow><mo>‖</mo><mi>h</mi><mo>‖</mo></mrow><mn>2</mn></msup></mrow></math></div>
+              </div>
+              <p>The terms fit weighted patch probabilities <var>P<sub>j</sub></var>, smooth four-connected neighbours with similar colours <var>f</var>, suppress within-superpixel variation, and add ridge regularisation. REFORM solves the resulting system by preconditioned conjugate gradients.</p>
+            </div>
+            <div>
+              <h3>Expected-Dice threshold</h3>
+              <div class="equation">
+                <div class="equation-line"><math display="block"><mrow><msup><mi>k</mi><mo>∗</mo></msup><mo>=</mo><munder><mrow><mi mathvariant="normal">arg max</mi></mrow><mi>k</mi></munder><mfrac><mrow><mn>2</mn><munder><mo>∑</mo><mrow><mi>i</mi><mo>≤</mo><mi>k</mi></mrow></munder><msub><mi>q</mi><mi>i</mi></msub></mrow><mrow><mi>k</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+              </div>
+              <p>A text-derived presence score below 0.5 returns an empty mask. The manuscript’s expected-Dice criterion ranks probabilities <var>q<sub>i</sub></var> and chooses the rank <var>k</var> that maximises the ratio-of-expectations approximation above. The released code searches on a copy with a long side of at most 256 pixels, then keeps original-resolution pixels whose probabilities are at least the selected cutoff. If the size rule is enabled and the named size has a source-derived area range, the search uses that range or the nearest candidate. The count rule keeps up to the number of findings named in the prompt, taking the connected components with the greatest summed probability.</p>
+            </div>
+            <details class="notation" id="plugin-equations">
+              <summary>Plug-in equations and training loss</summary>
+              <h3>Feature projection and fusion</h3>
+              <div class="equation" role="group" aria-label="Feature projections">
+                <div class="equation-line">
+                  <math display="block"><mrow><msub><mi>F</mi><mi>j</mi></msub><mo>=</mo><mi>GN</mi><mo>(</mo>
+                    <munder><mo>∑</mo><mrow><mi>ℓ</mi><mo>∈</mo><mo>{</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>12</mn><mo>}</mo></mrow></munder>
+                    <msub><mi>W</mi><mi>ℓ</mi></msub><mo>∗</mo><msubsup><mi>F</mi><mi>j</mi><mrow><mo>(</mo><mi>ℓ</mi><mo>)</mo></mrow></msubsup><mo>)</mo></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><mi>T</mi><mo>=</mo><mi>t</mi><msub><mi>W</mi><mi>t</mi></msub><mo>,</mo><mspace width="0.7em"/>
+                    <mover accent="true"><mi>e</mi><mo>^</mo></mover><mo>=</mo><mi>GELU</mi><mo>(</mo><msub><mi>W</mi><mi>e</mi></msub><mi>LN</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>)</mo></mrow></math>
+                </div>
+              </div>
+              <p>The plug-in projects frozen patch tokens <var>F<sub>j</sub><sup>(ℓ)</sup></var> from image encoder blocks 4, 8 and 12 with 1 × 1 convolutions, then sums the projections and applies group normalisation (GN). It projects the text token states <var>t</var> linearly and applies layer normalisation (LN), a linear projection and GELU to the frozen sentence embedding <var>e</var>.</p>
+              <div class="equation" role="group" aria-label="Fusion block updates in execution order">
+                <div class="equation-line">
+                  <math display="block"><mrow><msub><mi>F</mi><mi>j</mi></msub><mo>←</mo><msub><mi>F</mi><mi>j</mi></msub><mo>+</mo><mi>SA</mi>
+                    <mo>(</mo><mi>LN</mi><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo><mo>)</mo></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><msub><mi>F</mi><mi>j</mi></msub><mo>←</mo><msub><mi>F</mi><mi>j</mi></msub><mo>+</mo><mi>κ</mi><mi>CA</mi>
+                    <mo>(</mo><mi>LN</mi><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo><mo>;</mo><mi>T</mi><mo>)</mo></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><msub><mi>F</mi><mi>j</mi></msub><mo>←</mo><msub><mi>F</mi><mi>j</mi></msub><mo>+</mo><mi>MLP</mi>
+                    <mo>(</mo><mi>LN</mi><mo>(</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo><mo>)</mo></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><mi>T</mi><mo>←</mo><mi>T</mi><mo>+</mo><mi>CA</mi>
+                    <mo>(</mo><mi>LN</mi><mo>(</mo><mi>T</mi><mo>)</mo><mo>;</mo><msub><mi>F</mi><mi>j</mi></msub><mo>)</mo></mrow></math>
+                </div>
+              </div>
+              <p>Each fusion block applies these updates in order. SA is self-attention. CA is cross-attention, with queries from its first argument and keys and values from its second. The text-keep flag <var>κ</var> is zero for dropped text during training and one otherwise.</p>
+              <div class="equation" role="group" aria-label="Feature-wise modulation and text spatial prior">
+                <div class="equation-line">
+                  <math display="block"><mrow><mo>(</mo><msub><mi>γ</mi><mi>F</mi></msub><mo>,</mo><msub><mi>β</mi><mi>F</mi></msub><mo>)</mo><mo>=</mo>
+                    <msub><mi>W</mi><mi>f</mi></msub><mover accent="true"><mi>e</mi><mo>^</mo></mover></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><msub><mi>F</mi><mi>j</mi></msub><mo>←</mo><msub><mi>F</mi><mi>j</mi></msub><mo>⊙</mo>
+                    <mo>(</mo><mn>1</mn><mo>+</mo><mi>κ</mi><msub><mi>γ</mi><mi>F</mi></msub><mo>)</mo><mo>+</mo><mi>κ</mi><msub><mi>β</mi><mi>F</mi></msub></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><mi>Π</mi><mo>=</mo><mi>reshape</mi><mo>(</mo><msub><mi>W</mi><mi>p</mi></msub><mover accent="true"><mi>e</mi><mo>^</mo></mover><mo>)</mo><mo>,</mo><mspace width="0.7em"/>
+                    <msub><mi>ρ</mi><mi>j</mi></msub><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>κ</mi><mi>Π</mi><mo>(</mo><msub><mi>c</mi><mi>j</mi></msub><mo>(</mo><mi>u</mi><mo>)</mo><mo>)</mo></mrow></math>
+                </div>
+              </div>
+              <p>Feature-wise linear modulation (FiLM) applies a channel scale and offset from the sentence. The spatial prior bilinearly samples the learned 16 × 16 map <var>Π</var> at the original-image coordinates <var>c<sub>j</sub>(u)</var> of decoder pixel <var>u</var>.</p>
+              <h3>Segmentation, error and presence heads</h3>
+              <div class="equation" role="group" aria-label="Segmentation, squared error and text-only presence outputs">
+                <div class="equation-line">
+                  <math display="block"><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mi>U</mi><mo>(</mo><mi>Head</mi>
+                    <mo>(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>)</mo><mo>)</mo><mo>)</mo></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><msub><mover accent="true"><mi>E</mi><mo>^</mo></mover><mi>j</mi></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mi>U</mi>
+                    <mo>(</mo><msub><mi>Head</mi><mi>rel</mi></msub><mo>(</mo><mi>sg</mi><mo>(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>)</mo><mo>)</mo><mo>)</mo><mo>)</mo></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><mi>π</mi><mo>=</mo><mi>σ</mi><mo>(</mo><mi>MLP</mi><mo>(</mo><mi>LN</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>)</mo><mo>)</mo></mrow></math>
+                </div>
+              </div>
+              <p>The patch features <var>z<sub>j</sub></var>, labelled <var>U<sub>j</sub></var> in Figure 2, concatenate decoder output, local pixel features, the spatial prior and original-image coordinates. The equations show the released implementation, where <var>U</var> bilinearly upsamples logits to patch size before the sigmoid <var>σ</var>. The stop-gradient operator <var>sg</var> detaches the error head’s input. The presence head estimates whether the finding is present in the image from the frozen sentence embedding alone.</p>
+              <h3>Training objective</h3>
+              <div class="equation" role="group" aria-label="Training loss with auxiliary segmentation, presence and reliability">
+                <div class="equation-line">
+                  <math display="block"><mrow><mi>ℒ</mi><mo>=</mo><msub><mi>ℒ</mi><mi>main</mi></msub><mo>+</mo><mn>0.4</mn><msub><mi>ℒ</mi><mi>aux</mi></msub>
+                    <mo>+</mo><mn>0.2</mn><msub><mi>ℒ</mi><mi>presence</mi></msub><mo>+</mo><msub><mi>ℒ</mi><mi>rel</mi></msub></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><msub><mi>ℒ</mi><mi>seg</mi></msub><mo>=</mo><mn>0.5</mn><msub><mi>ℒ</mi><mi>BCE</mi></msub>
+                    <mo>+</mo><mn>0.5</mn><msub><mi>ℒ</mi><mtext>soft Dice</mtext></msub></mrow></math>
+                </div>
+                <div class="equation-line">
+                  <math display="block"><mrow><msub><mi>y</mi><mi>err</mi></msub><mo>=</mo><msup><mrow><mo>(</mo><mi>sg</mi><mo>(</mo>
+                    <msub><mi>P</mi><mi>j</mi></msub><mo>)</mo><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+                </div>
+              </div>
+              <p>The main and auxiliary heads both use the segmentation loss. The presence loss uses binary cross-entropy on examples with text retained, with the label derived from the full-image reference mask. The reliability head uses binary cross-entropy with continuous target <var>y<sub>err</sub></var>, the squared difference between the detached prediction and patch reference mask <var>y<sub>j</sub></var>.</p>
+              <p class="section-link"><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/method.md#plug-in-equations">Equation notes and implementation references</a></p>
+            </details>
+            <details class="notation" id="decision-equations">
+              <summary>Ensemble, calibration and evaluation equations</summary>
+              <h3>Equal-weight ensemble</h3>
+              <div class="equation" role="group" aria-label="Average relevance map and average presence score across four encoders">
+                <div class="equation-line">
+                  <math display="block"><mrow><mi>H</mi><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac>
+                    <munderover><mo>∑</mo><mrow><mi>v</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover><msub><mi>H</mi><mi>v</mi></msub><mo>,</mo><mspace width="0.7em"/>
+                    <mover accent="true"><mi>π</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac>
+                    <munderover><mo>∑</mo><mrow><mi>v</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover><msub><mi>π</mi><mi>v</mi></msub></mrow></math>
+                </div>
+              </div>
+              <p>Each of the four ensemble members contributes one reconstructed map <var>H<sub>v</sub></var> and one text-only presence score <var>π<sub>v</sub></var>. The ensemble applies its decision layer after averaging.</p>
+              <h3>Calibration and location prior</h3>
+              <div class="equation">
+                <div class="equation-line"><math display="block"><mrow><msub><mi>H</mi><mi mathvariant="normal">cal</mi></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mi>a</mi><mi mathvariant="normal">logit</mi><mo>(</mo><mi>H</mi><mo>)</mo><mo>+</mo><mi>b</mi><mo>)</mo></mrow></math></div>
+                <div class="equation-line"><math display="block"><mrow><msub><mi>H</mi><mi mathvariant="normal">loc</mi></msub><mo>=</mo><msub><mi>H</mi><mi mathvariant="normal">cal</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>+</mo><mi>α</mi><mi>Z</mi><mo>)</mo></mrow></math></div>
+              </div>
+              <p>The decision layer can calibrate the ensemble relevance map <var>H</var> with parameters <var>a</var> and <var>b</var> fitted per source dataset. The zone map <var>Z</var> uses Gaussian weights around regions named in the original benchmark sentence, with strength <var>α</var> selected per source. It acts on the calibrated map or on <var>H</var> directly when calibration is skipped. Both operations precede thresholding when enabled. Here <var>σ</var> is the sigmoid.</p>
+              <h3>Dice similarity coefficient</h3>
+              <div class="equation">
+                <div class="equation-line">
+                  <math display="block"><mrow><mi mathvariant="normal">Dice</mi><mo>(</mo><mi>G</mi><mo>,</mo><mi>M</mi><mo>)</mo><mo>=</mo><mo stretchy="true">{</mo>
+                    <mtable columnalign="left" columnspacing="0.3em">
+                      <mtr><mtd><mn>1</mn></mtd><mtd><mrow><mi>G</mi><mo>=</mo><mi>M</mi><mo>=</mo><mi>∅</mi></mrow></mtd></mtr>
+                      <mtr><mtd><mn>0</mn></mtd><mtd><mrow><mi>G</mi><mo>=</mo><mi>∅</mi><mo>,</mo><mi>M</mi><mo>≠</mo><mi>∅</mi></mrow></mtd></mtr>
+                      <mtr><mtd><mfrac><mrow><mn>2</mn><mo>|</mo><mi>G</mi><mo>∩</mo><mi>M</mi><mo>|</mo></mrow><mrow><mo>|</mo><mi>G</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>M</mi><mo>|</mo></mrow></mfrac></mtd><mtd><mtext>otherwise</mtext></mtd></mtr>
+                    </mtable></mrow></math>
+                </div>
+              </div>
+              <p><var>G</var> is the reference mask and <var>M</var> is the prediction. The evaluator resizes the prediction to the reference size by nearest neighbour and rounds each image’s Dice to four decimals. Two empty masks score 1. If exactly one mask is empty, the score is 0.</p>
+              <p class="section-link"><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/evaluation-and-statistics.md">Evaluation rules and statistical comparisons</a></p>
+            </details>
+            <details class="notation" id="decision-settings">
+              <summary>Decision settings by model</summary>
+              <p>Calibration and location strength are listed in the order BUSI, Kvasir, BTMRI and ISIC. Every model uses the presence gate and expected-Dice threshold. The last column gives the full pipeline’s source-validation Dice, weighting the four sources equally.</p>
+              <div class="table-region" role="region" aria-label="Decision settings by model" tabindex="0">
+                <table class="data-table compact-table">
+                  <caption>Table 3. Final decision settings selected on source validation data</caption>
+                  <thead><tr><th scope="col">Model</th><th scope="col">Clue rules retained</th><th scope="col">Calibration</th><th scope="col">Location strength <var>α</var></th><th scope="col">Validation Dice (%)</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">BiomedCLIP</th><td>count, location</td><td>No / Yes / Yes / No</td><td>0.5 / 0.5 / 0.75 / 0</td><td>84.88</td></tr>
+                    <tr><th scope="row">Open-PMC-CLIP</th><td>count, location</td><td>No / Yes / Yes / Yes</td><td>0.75 / 0.5 / 0.75 / 0</td><td>85.26</td></tr>
+                    <tr><th scope="row">UniMed-CLIP</th><td>count, size, location</td><td>No / No / Yes / No</td><td>0.5 / 0.5 / 0.75 / 0</td><td>84.27</td></tr>
+                    <tr><th scope="row">PubMedCLIP</th><td>count, location</td><td>No / Yes / Yes / Yes</td><td>0.75 / 0.5 / 0.75 / 0.25</td><td>84.09</td></tr>
+                    <tr><th scope="row">Ensemble (final)</th><td>count, location</td><td>No / No / Yes / Yes</td><td>0.5 / 0.5 / 0.75 / 0</td><td>86.17</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="notation" id="symbol-key">
+              <summary>Mathematical symbol key</summary>
+              <div class="table-region" role="region" aria-label="Mathematical symbol key" tabindex="0">
+                <table class="data-table text-table">
+                  <caption>Table 6. Symbols used in the manuscript</caption>
+                  <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row"><var>I</var>, <var>T<sub>0</sub></var></th><td>Image and original benchmark sentence</td></tr>
+                    <tr><th scope="row"><var>T<sub>1</sub></var>, <var>T<sup>*</sup></var></th><td>Source-template rewrite and prompt chosen for the image</td></tr>
+                    <tr><th scope="row"><var>e</var>, <var>t</var></th><td>Sentence embedding and token states from the frozen VLM text encoder</td></tr>
+                    <tr><th scope="row"><var>ê</var>, <var>T</var></th><td>Projected sentence embedding and token states at plug-in width <var>d</var></td></tr>
+                    <tr><th scope="row"><var>F<sub>j</sub><sup>(ℓ)</sup></var>, <var>g</var></th><td>Patch <var>j</var> tokens after block <var>ℓ</var>, and the token grid side length</td></tr>
+                    <tr><th scope="row"><var>F<sub>j</sub></var></th><td>Merged and fused token map for patch <var>j</var></td></tr>
+                    <tr><th scope="row"><var>κ</var></th><td>Text-keep flag, zero when text is dropped during training</td></tr>
+                    <tr><th scope="row"><var>γ<sub>F</sub></var>, <var>β<sub>F</sub></var></th><td>FiLM scale and offset</td></tr>
+                    <tr><th scope="row"><var>D<sub>j</sub></var>, <var>X<sub>j</sub></var></th><td>Decoder output and pixel-stem features for patch <var>j</var></td></tr>
+                    <tr><th scope="row"><var>Π</var>, <var>c<sub>j</sub>(u)</var>, <var>ρ<sub>j</sub></var></th><td>16 × 16 text spatial prior, original-image coordinates of decoder pixel <var>u</var>, and prior sampled at those coordinates</td></tr>
+                    <tr><th scope="row"><var>v</var></th><td>Frozen vision–language model index, from 1 to 4</td></tr>
+                    <tr><th scope="row"><var>R<sub>j</sub></var></th><td>Patch <var>j</var>, a box in image coordinates</td></tr>
+                    <tr><th scope="row"><var>P<sub>j</sub></var>, <var>Ê<sub>j</sub></var></th><td>Patch probability map and predicted squared-error map</td></tr>
+                    <tr><th scope="row"><var>π</var></th><td>Presence score, averaged over VLMs in the ensemble</td></tr>
+                    <tr><th scope="row"><var>p</var>, <var>q</var>, <var>𝒩<sub>4</sub></var></th><td>Fusion-grid cells and the set of four-neighbour cell pairs</td></tr>
+                    <tr><th scope="row"><var>ω<sub>j</sub>(p)</var></th><td>Fusion weight for patch <var>j</var> at cell <var>p</var>, normalised to mean one</td></tr>
+                    <tr><th scope="row"><var>ϖ<sub>j</sub></var>, <var>f<sub>j</sub></var>, <var>γ</var></th><td>Patch prior, patch side fraction and size exponent. The prior is proportional to <var>f<sub>j</sub><sup>γ</sup></var>, with optional factors.</td></tr>
+                    <tr><th scope="row"><var>θ<sub>j</sub></var></th><td>Weight taper near interior patch borders</td></tr>
+                    <tr><th scope="row"><var>τ</var></th><td>Median predicted error for the image</td></tr>
+                    <tr><th scope="row"><var>h</var>, <var>H<sub>v</sub></var>, <var>H</var></th><td>Unknown map in Eq. 2, fused relevance map for VLM <var>v</var>, and ensemble map</td></tr>
+                    <tr><th scope="row"><var>f<sub>p</sub></var>, <var>σ</var></th><td>Colour at fusion-grid cell <var>p</var> and edge scale in Eq. 2</td></tr>
+                    <tr><th scope="row"><var>λ<sub>g</sub></var>, <var>λ<sub>sp</sub></var>, <var>η</var></th><td>Weights of the edge, superpixel and ridge terms</td></tr>
+                    <tr><th scope="row"><var>s</var>, <var>h̄<sub>s</sub></var></th><td>Superpixel and the mean of <var>h</var> in that superpixel</td></tr>
+                    <tr><th scope="row"><var>a</var>, <var>b</var></th><td>Platt calibration parameters</td></tr>
+                    <tr><th scope="row"><var>α</var>, <var>Z</var></th><td>Location-prior strength and zone map</td></tr>
+                    <tr><th scope="row"><var>q<sub>1</sub> ≥ q<sub>2</sub> ≥ …</var>, <var>k</var></th><td>Map probabilities in decreasing order and candidate mask size, expressed as a cutoff rank in the released search</td></tr>
+                    <tr><th scope="row"><var>N</var></th><td>Number of findings named in the sentence</td></tr>
+                    <tr><th scope="row"><var>G</var>, <var>M</var></th><td>Reference and predicted masks</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details class="notation" id="patch-policies">
+              <summary>Released patch policies by encoder and source</summary>
+              <p>Each grid setting <var>n</var> includes grids from 1 × 1 to <var>n</var> × <var>n</var>. Random boxes use multiple sizes. Hierarchy levels L1 and L2 contain 24 and 6 regions respectively. SLIC counts boxes around SLIC superpixels. The final column gives the mean number of selected patches per image on source validation data.</p>
+              <div class="table-region" role="region" aria-label="Patch composition by encoder and source" tabindex="0">
+                <table class="data-table compact-table">
+                  <caption>Table 7. Patch composition</caption>
+                  <thead><tr><th scope="col">Source</th><th scope="col">Grid</th><th scope="col">Random boxes</th><th scope="col">Hierarchy</th><th scope="col">SLIC boxes</th><th scope="col">Mean patches</th></tr></thead>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="6"><span>BiomedCLIP</span></th></tr>
+                    <tr><th scope="row">BUSI</th><td>2</td><td>8</td><td>L2</td><td>0</td><td>14.45</td></tr>
+                    <tr><th scope="row">Kvasir</th><td>2</td><td>4</td><td>L1, L2</td><td>0</td><td>29.04</td></tr>
+                    <tr><th scope="row">BTMRI</th><td>3</td><td>16</td><td>L1, L2</td><td>0</td><td>48.49</td></tr>
+                    <tr><th scope="row">ISIC</th><td>2</td><td>4</td><td>L2</td><td>64</td><td>75.90</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="6"><span>Open-PMC-CLIP</span></th></tr>
+                    <tr><th scope="row">BUSI</th><td>2</td><td>8</td><td>None</td><td>0</td><td>12.71</td></tr>
+                    <tr><th scope="row">Kvasir</th><td>2</td><td>4</td><td>L2</td><td>0</td><td>12.37</td></tr>
+                    <tr><th scope="row">BTMRI</th><td>2</td><td>64</td><td>L1, L2</td><td>32</td><td>102.32</td></tr>
+                    <tr><th scope="row">ISIC</th><td>2</td><td>4</td><td>L1, L2</td><td>0</td><td>29.54</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="6"><span>UniMed-CLIP</span></th></tr>
+                    <tr><th scope="row">BUSI</th><td>2</td><td>16</td><td>L2</td><td>0</td><td>21.68</td></tr>
+                    <tr><th scope="row">Kvasir</th><td>3</td><td>4</td><td>None</td><td>0</td><td>17.89</td></tr>
+                    <tr><th scope="row">BTMRI</th><td>2</td><td>16</td><td>L2</td><td>32</td><td>53.66</td></tr>
+                    <tr><th scope="row">ISIC</th><td>2</td><td>4</td><td>None</td><td>16</td><td>24.90</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="6"><span>PubMedCLIP</span></th></tr>
+                    <tr><th scope="row">BUSI</th><td>3</td><td>32</td><td>L2</td><td>0</td><td>43.58</td></tr>
+                    <tr><th scope="row">Kvasir</th><td>3</td><td>64</td><td>L1, L2</td><td>16</td><td>96.43</td></tr>
+                    <tr><th scope="row">BTMRI</th><td>4</td><td>32</td><td>L2</td><td>32</td><td>90.40</td></tr>
+                    <tr><th scope="row">ISIC</th><td>2</td><td>4</td><td>None</td><td>64</td><td>72.88</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>The patch prior uses a size exponent <var>γ</var> with optional size-word, whole-image and learned-table factors. The reliability column identifies whether Eq. 1 uses learned or uniform reliability. <var>λ<sub>g</sub></var> weights the edge term in Eq. 2.</p>
+              <div class="table-region" role="region" aria-label="Patch weighting by encoder and source" tabindex="0">
+                <table class="data-table compact-table">
+                  <caption>Table 8. Patch weighting</caption>
+                  <thead><tr><th scope="col">Source</th><th scope="col"><var>γ</var></th><th scope="col">Size word</th><th scope="col">Reliability</th><th scope="col"><var>λ<sub>g</sub></var></th><th scope="col">Whole-image weight</th><th scope="col">Learned table</th></tr></thead>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="7"><span>BiomedCLIP</span></th></tr>
+                    <tr><th scope="row">BUSI</th><td>2</td><td>No</td><td>learned</td><td>4</td><td>2</td><td>No</td></tr>
+                    <tr><th scope="row">Kvasir</th><td>2</td><td>No</td><td>learned</td><td>1</td><td>1</td><td>No</td></tr>
+                    <tr><th scope="row">BTMRI</th><td>2</td><td>No</td><td>learned</td><td>4</td><td>1</td><td>No</td></tr>
+                    <tr><th scope="row">ISIC</th><td>2</td><td>No</td><td>learned</td><td>1</td><td>1</td><td>No</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="7"><span>Open-PMC-CLIP</span></th></tr>
+                    <tr><th scope="row">BUSI</th><td>2</td><td>No</td><td>learned</td><td>4</td><td>2</td><td>Yes</td></tr>
+                    <tr><th scope="row">Kvasir</th><td>2</td><td>No</td><td>uniform</td><td>0.5</td><td>1</td><td>No</td></tr>
+                    <tr><th scope="row">BTMRI</th><td>2</td><td>No</td><td>learned</td><td>4</td><td>1</td><td>No</td></tr>
+                    <tr><th scope="row">ISIC</th><td>2</td><td>No</td><td>learned</td><td>0.5</td><td>2</td><td>No</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="7"><span>UniMed-CLIP</span></th></tr>
+                    <tr><th scope="row">BUSI</th><td>2</td><td>No</td><td>learned</td><td>4</td><td>2</td><td>No</td></tr>
+                    <tr><th scope="row">Kvasir</th><td>2</td><td>Yes</td><td>learned</td><td>4</td><td>2</td><td>No</td></tr>
+                    <tr><th scope="row">BTMRI</th><td>2</td><td>No</td><td>learned</td><td>1</td><td>1</td><td>No</td></tr>
+                    <tr><th scope="row">ISIC</th><td>2</td><td>No</td><td>learned</td><td>1</td><td>1</td><td>No</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="7"><span>PubMedCLIP</span></th></tr>
+                    <tr><th scope="row">BUSI</th><td>2</td><td>Yes</td><td>learned</td><td>4</td><td>2</td><td>No</td></tr>
+                    <tr><th scope="row">Kvasir</th><td>0</td><td>Yes</td><td>uniform</td><td>1</td><td>2</td><td>No</td></tr>
+                    <tr><th scope="row">BTMRI</th><td>2</td><td>No</td><td>learned</td><td>1</td><td>1</td><td>No</td></tr>
+                    <tr><th scope="row">ISIC</th><td>2</td><td>No</td><td>learned</td><td>1</td><td>1</td><td>No</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="section-links"><a href="https://github.com/REFORM-segment/REFORM/tree/main/reference/policies">Released policy records</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/segmentator.md">Patch selection and prediction</a></p>
+            </details>
+          </div>
         </div>
-        <figcaption>Red outlines mark the reference masks. Green shading marks the predictions. Acquisition text is masked. <a href="figures.html#qualitative">More examples and image credits</a>.</figcaption>
-      </figure>
+      </details>
+    </section>
+
+    <section class="paper-section frame" id="benchmark-setup" aria-labelledby="benchmark-setup-title">
+      <div class="reading-width">
+        <h2 id="benchmark-setup-title">Dataset overview</h2>
+        <p>REFORM uses 14 datasets from the distribution released by Koleilat et al. with <a href="https://arxiv.org/abs/2602.20423">MedCLIPSeg</a>. Each modality has one source dataset for training and validation. Evaluation covers all four source test splits and ten target datasets, with one prompt and reference mask per test image.</p>
+        <table class="data-table protocol-table">
+          <caption>Test sets by modality</caption>
+          <thead>
+            <tr><th scope="col">Modality</th><th scope="col">Source</th><th scope="col">Source test images</th><th scope="col">Target images</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Breast ultrasound</th><td>BUSI</td><td>78</td><td>464 <span class="table-detail">4 datasets</span></td></tr>
+            <tr><th scope="row">Colonoscopy</th><td>Kvasir-SEG</td><td>100</td><td>581 <span class="table-detail">4 datasets</span></td></tr>
+            <tr><th scope="row">Brain MRI</th><td>BTMRI</td><td>1,005</td><td>1,000 <span class="table-detail">1 dataset</span></td></tr>
+            <tr><th scope="row">Dermoscopy</th><td>ISIC</td><td>379</td><td>41 <span class="table-detail">1 dataset</span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="2">3,648 test images</th><td>1,562</td><td>2,086 <span class="table-detail">10 datasets</span></td></tr>
+          </tfoot>
+        </table>
+        <ul class="section-links link-list">
+          <li><a href="#datasets">Full dataset splits and prompt statistics</a></li>
+          <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/data.md#download">Dataset setup</a></li>
+          <li><a href="https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg#download-the-datasets">MedCLIPSeg archives</a></li>
+        </ul>
+      </div>
+      <details class="notation project-detail" id="datasets">
+        <summary id="datasets-title">Dataset splits and prompt statistics</summary>
+        <div class="project-detail-body">
+          <p>Four source datasets supply training and validation images. Their test splits and the ten target datasets supply all 3,648 evaluation images. These tables report the splits and prompt statistics in Appendix C of the paper.</p>
+          <p class="note" id="dataset-scroll-hint">Scroll the table horizontally on narrow screens.</p>
+          <div class="table-region" role="region" aria-label="Benchmark dataset splits" aria-describedby="dataset-scroll-hint" tabindex="0">
+            <table class="data-table full-scores dataset-inventory">
+              <caption><span>Table 4. Dataset splits and image sizes</span></caption>
+              <thead><tr><th scope="col">Dataset</th><th scope="col">Role</th><th scope="col">Test images</th><th scope="col">Empty test masks</th><th scope="col">Train / validation images</th><th scope="col">Median long side (px)</th></tr></thead>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="6"><span>Breast ultrasound</span></th></tr>
+                <tr><th scope="row">BUSI</th><td>Source</td><td>78</td><td>13</td><td>624 / 78</td><td>564</td></tr>
+                <tr><th scope="row">BUSBRA</th><td>Target</td><td>282</td><td>0</td><td>—</td><td>405</td></tr>
+                <tr><th scope="row">BUSUC</th><td>Target</td><td>122</td><td>0</td><td>—</td><td>256</td></tr>
+                <tr><th scope="row">BUID</th><td>Target</td><td>35</td><td>0</td><td>—</td><td>560</td></tr>
+                <tr><th scope="row">UDIAT</th><td>Target</td><td>25</td><td>0</td><td>—</td><td>524</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="6"><span>Colonoscopy</span></th></tr>
+                <tr><th scope="row">Kvasir-SEG</th><td>Source</td><td>100</td><td>0</td><td>800 / 100</td><td>621</td></tr>
+                <tr><th scope="row">CVC-ColonDB</th><td>Target</td><td>360</td><td>0</td><td>—</td><td>574</td></tr>
+                <tr><th scope="row">CVC-ClinicDB</th><td>Target</td><td>61</td><td>0</td><td>—</td><td>384</td></tr>
+                <tr><th scope="row">CVC-300</th><td>Target</td><td>60</td><td>0</td><td>—</td><td>574</td></tr>
+                <tr><th scope="row">BKAI</th><td>Target</td><td>100</td><td>0</td><td>—</td><td>1,280</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="6"><span>Brain MRI</span></th></tr>
+                <tr><th scope="row">BTMRI</th><td>Source</td><td>1,005</td><td>405</td><td>2,738 / 1,321</td><td>512</td></tr>
+                <tr><th scope="row">BRISC</th><td>Target</td><td>1,000</td><td>140</td><td>—</td><td>512</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="6"><span>Dermoscopy</span></th></tr>
+                <tr><th scope="row">ISIC</th><td>Source</td><td>379</td><td>0</td><td>810 / 90</td><td>1,024</td></tr>
+                <tr><th scope="row">UWaterloo</th><td>Target</td><td>41</td><td>0</td><td>—</td><td>1,024</td></tr>
+              </tbody>
+              <tfoot><tr class="featured"><th scope="row" colspan="2">Total</th><td>3,648</td><td>558</td><td>—</td><td>—</td></tr></tfoot>
+            </table>
+          </div>
+          <p class="dataset-sources note">The median sizes shown are the preprint’s values. For BUSBRA, BUID, UDIAT and BTMRI, the preprint used samples of 30 training images. The repository’s check uses all training images and reports <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#values-of-the-paper-that-are-not-regenerated">different medians for those four datasets</a>.</p>
+          <div class="appendix-subsection" id="prompt-statistics">
+            <h3>Prompt clues and overlap</h3>
+            <p>Breast ultrasound and colonoscopy captions include clues computed from reference masks. The table reports the paper’s keyword counts on training sentences from both source and target datasets, using those sentences alone. The released parser uses a broader vocabulary for some categories. The reproducibility notes record where the counts differ.</p>
+            <div class="table-region" role="region" aria-label="Training prompt clue frequencies" aria-describedby="dataset-scroll-hint" tabindex="0">
+              <table class="data-table compact-table">
+                <caption>Table 5. Training sentences with each clue (%)</caption>
+                <thead><tr><th scope="col">Dataset</th><th scope="col">Location</th><th scope="col">Size</th><th scope="col">Count</th><th scope="col">Shape</th><th scope="col">Colour</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">BUSI</th><td>83</td><td>83</td><td>83</td><td>83</td><td>0</td></tr>
+                  <tr><th scope="row">BUSBRA, BUSUC, BUID, UDIAT</th><td>100</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                  <tr><th scope="row">Kvasir-SEG</th><td>100</td><td>100</td><td>100</td><td>75</td><td>88</td></tr>
+                  <tr><th scope="row">CVC-ColonDB, CVC-ClinicDB, CVC-300, BKAI</th><td>100</td><td>100</td><td>99–100</td><td>35–53</td><td>90–97</td></tr>
+                  <tr><th scope="row">ISIC</th><td>100</td><td>100</td><td>100</td><td>70</td><td>97</td></tr>
+                  <tr><th scope="row">UWaterloo</th><td>100</td><td>0</td><td>0</td><td>0</td><td>100</td></tr>
+                  <tr><th scope="row">BTMRI</th><td>53</td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
+                  <tr><th scope="row">BRISC</th><td>79</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>54 of the 60 CVC-300 test images are pixel-identical to CVC-ColonDB test images. The paired results include sensitivity checks for this overlap and for exact or near copies of source training and validation images.</p>
+            <p class="section-links"><a href="#paired-results">Sensitivity checks</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/data.md">Sources and dataset terms</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#values-of-the-paper-that-are-not-regenerated">Prompt count notes</a></p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="paper-section paper-band" id="qualitative" aria-labelledby="qualitative-title">
+      <div class="reading-width" id="example">
+        <h2 id="qualitative-title"><span id="example-title">Qualitative comparisons</span></h2>
+        <p>Figure 3 shows the images with the largest Dice gains over the MedCLIPSeg re-run. These are best cases by construction. Across all 3,648 test images, REFORM scored higher on 1,852 and lower on 1,197.</p>
+      </div>
+      <div class="research-carousel qualitative-carousel" data-carousel data-item="example" aria-labelledby="qualitative-title" role="region" aria-roledescription="carousel">
+        <div class="carousel-track" id="qualitative-track" data-track tabindex="0" role="group" aria-label="Browse examples with the Left and Right Arrow keys">
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="BUSI source test split" role="group" aria-roledescription="slide" aria-label="1 of 14, BUSI source test split">
+            <a class="carousel-plate" href="assets/figures/qualitative/01-busi.webp" aria-label="Open example 1 at full size, BUSI source test split"><img src="assets/figures/qualitative/01-busi.webp" width="768" height="377" alt="BUSI source test split. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">BUSI*</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.48</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.68</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="BUSBRA" role="group" aria-roledescription="slide" aria-label="2 of 14, BUSBRA">
+            <a class="carousel-plate" href="assets/figures/qualitative/02-busbra.webp" aria-label="Open example 2 at full size, BUSBRA"><img src="assets/figures/qualitative/02-busbra.webp" width="768" height="377" alt="BUSBRA. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">BUSBRA</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.00</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.73</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="BUSBRA" role="group" aria-roledescription="slide" aria-label="3 of 14, BUSBRA">
+            <a class="carousel-plate" href="assets/figures/qualitative/03-busbra.webp" aria-label="Open example 3 at full size, BUSBRA"><img src="assets/figures/qualitative/03-busbra.webp" width="768" height="377" alt="BUSBRA. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">BUSBRA</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.04</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.62</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="BUSBRA" role="group" aria-roledescription="slide" aria-label="4 of 14, BUSBRA">
+            <a class="carousel-plate" href="assets/figures/qualitative/04-busbra.webp" aria-label="Open example 4 at full size, BUSBRA"><img src="assets/figures/qualitative/04-busbra.webp" width="768" height="377" alt="BUSBRA. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">BUSBRA</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.40</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.92</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="BUID" role="group" aria-roledescription="slide" aria-label="5 of 14, BUID">
+            <a class="carousel-plate" href="assets/figures/qualitative/05-buid.webp" aria-label="Open example 5 at full size, BUID"><img src="assets/figures/qualitative/05-buid.webp" width="768" height="377" alt="BUID. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">BUID</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.70</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.86</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="Kvasir-SEG source test split" role="group" aria-roledescription="slide" aria-label="6 of 14, Kvasir-SEG source test split">
+            <a class="carousel-plate" href="assets/figures/qualitative/06-kvasir-seg.webp" aria-label="Open example 6 at full size, Kvasir-SEG source test split"><img src="assets/figures/qualitative/06-kvasir-seg.webp" width="768" height="377" alt="Kvasir-SEG source test split. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">Kvasir-SEG*</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.51</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.71</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="CVC-ColonDB" role="group" aria-roledescription="slide" aria-label="7 of 14, CVC-ColonDB">
+            <a class="carousel-plate" href="assets/figures/qualitative/07-cvc-colondb.webp" aria-label="Open example 7 at full size, CVC-ColonDB"><img src="assets/figures/qualitative/07-cvc-colondb.webp" width="768" height="377" alt="CVC-ColonDB. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">CVC-ColonDB</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.00</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.78</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="CVC-ClinicDB" role="group" aria-roledescription="slide" aria-label="8 of 14, CVC-ClinicDB">
+            <a class="carousel-plate" href="assets/figures/qualitative/08-cvc-clinicdb.webp" aria-label="Open example 8 at full size, CVC-ClinicDB"><img src="assets/figures/qualitative/08-cvc-clinicdb.webp" width="768" height="377" alt="CVC-ClinicDB. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">CVC-ClinicDB</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.14</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.93</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="CVC-300" role="group" aria-roledescription="slide" aria-label="9 of 14, CVC-300">
+            <a class="carousel-plate" href="assets/figures/qualitative/09-cvc-300.webp" aria-label="Open example 9 at full size, CVC-300"><img src="assets/figures/qualitative/09-cvc-300.webp" width="768" height="377" alt="CVC-300. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">CVC-300</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.00</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.70</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="BKAI" role="group" aria-roledescription="slide" aria-label="10 of 14, BKAI">
+            <a class="carousel-plate" href="assets/figures/qualitative/10-bkai.webp" aria-label="Open example 10 at full size, BKAI"><img src="assets/figures/qualitative/10-bkai.webp" width="768" height="377" alt="BKAI. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">BKAI</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.13</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.91</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="BTMRI source test split" role="group" aria-roledescription="slide" aria-label="11 of 14, BTMRI source test split">
+            <a class="carousel-plate" href="assets/figures/qualitative/11-btmri.webp" aria-label="Open example 11 at full size, BTMRI source test split"><img src="assets/figures/qualitative/11-btmri.webp" width="768" height="377" alt="BTMRI source test split. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">BTMRI*</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.00</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.82</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="BRISC" role="group" aria-roledescription="slide" aria-label="12 of 14, BRISC">
+            <a class="carousel-plate" href="assets/figures/qualitative/12-brisc.webp" aria-label="Open example 12 at full size, BRISC"><img src="assets/figures/qualitative/12-brisc.webp" width="768" height="377" alt="BRISC. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">BRISC</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.01</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.89</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="ISIC source test split" role="group" aria-roledescription="slide" aria-label="13 of 14, ISIC source test split">
+            <a class="carousel-plate" href="assets/figures/qualitative/13-isic.webp" aria-label="Open example 13 at full size, ISIC source test split"><img src="assets/figures/qualitative/13-isic.webp" width="768" height="377" alt="ISIC source test split. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">ISIC*</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.72</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.93</span></span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide qualitative-slide" data-slide data-slide-name="ISIC source test split" role="group" aria-roledescription="slide" aria-label="14 of 14, ISIC source test split">
+            <a class="carousel-plate" href="assets/figures/qualitative/14-isic.webp" aria-label="Open example 14 at full size, ISIC source test split"><img src="assets/figures/qualitative/14-isic.webp" width="768" height="377" alt="ISIC source test split. Reference and prediction outlines over the original image for the MedCLIPSeg re-run (left) and REFORM (right)." loading="lazy" decoding="async"></a>
+            <figcaption>
+              <strong class="carousel-case-name">ISIC*</strong>
+              <div class="carousel-scores">
+                <span>MedCLIPSeg <span class="carousel-dice">Dice 0.44</span></span>
+                <span>REFORM <span class="carousel-dice">Dice 0.61</span></span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="carousel-controls" data-controls hidden>
+          <button class="carousel-arrow previous" type="button" data-previous aria-label="Previous example" aria-controls="qualitative-track"></button>
+          <div class="carousel-pagination">
+            <div class="carousel-dots" data-dots role="group" aria-label="Choose an example"></div>
+            <span class="carousel-position" data-position role="status" aria-atomic="true"></span>
+          </div>
+          <button class="carousel-arrow next" type="button" data-next aria-label="Next example" aria-controls="qualitative-track"></button>
+        </div>
+      </div>
+      <div class="reading-width carousel-notes">
+        <p class="note">Red outlines mark the reference masks, green outlines mark the predictions, and an asterisk marks a source dataset. Additional BUSBRA and ISIC examples replace UDIAT, BUSUC and UWaterloo as in the paper.</p>
+        <p class="section-links"><a href="assets/figures/qualitative/figure-03-full.webp">Open the complete Figure 3</a> · <a href="#sources">Image sources</a></p>
+      </div>
     </section>
 
     <section class="paper-section frame" id="results" aria-labelledby="results-title">
@@ -141,27 +633,29 @@
         </table>
         <p class="note" id="dice-note">REFORM’s absolute scores have 95% confidence intervals of 78.09–81.30 across targets and 81.00–83.58 across all sets.</p>
         <ul class="section-links link-list">
-          <li><a href="figures.html#benchmark">Dataset-level scores</a></li>
-          <li><a href="figures.html#published-baselines">All published baselines</a></li>
+          <li><a href="#benchmark">Dataset-level scores</a></li>
+          <li><a href="#published-baselines">All published baselines</a></li>
           <li><a href="assets/benchmark.csv" download>Download scores (CSV)</a></li>
         </ul>
       </div>
-      <figure class="research-figure results-plate">
-        <a class="plate-link" href="assets/figures/figure-08-benchmark-analysis.webp" aria-label="Open Figure 8 at full size"><img src="assets/figures/figure-08-benchmark-analysis.webp" width="1776" height="648" alt="Three benchmark panels show paired Dice differences by dataset, gains from patch fusion over one whole-image view, and ensemble Dice with and without count and location rules." loading="lazy"></a>
-        <figcaption>Figure 8. Paired differences with the MedCLIPSeg re-run, gains from multi-patch fusion on two-block development plug-ins, and ensemble results with and without count and location rules. Both ensemble variants retain calibration. <a href="figures.html#paired-results">Paired estimates and sensitivity checks</a></figcaption>
-      </figure>
-      <figure class="research-figure paired-plot">
-        <img src="assets/evidence/paired-dice-compact.svg" width="360" height="404" alt="REFORM minus the MedCLIPSeg re-run, with 90% confidence intervals. Ten target datasets +0.73 [−0.38, +1.97]. All test sets +0.44 [−0.39, +1.33]. Excluding CVC-300 −0.08 [−1.26, +1.22]. Excluding source overlaps +0.74 [−0.40, +1.90]." loading="lazy">
-        <figcaption>Paired differences in Dice points. The sensitivity analyses omit CVC-300 or exclude test images that are exact or near copies of source training or validation images. <a href="figures.html#benchmark-analysis">Full benchmark figure</a>.</figcaption>
-      </figure>
+      <div id="benchmark-analysis">
+        <figure class="research-figure results-plate">
+          <a class="plate-link" href="assets/figures/figure-08-benchmark-analysis.webp" aria-label="Open Figure 8 at full size"><img src="assets/figures/figure-08-benchmark-analysis.webp" width="1776" height="648" alt="Three benchmark panels show paired Dice differences by dataset, gains from patch fusion over one whole-image view, and ensemble Dice with and without count and location rules." loading="lazy"></a>
+          <figcaption>Figure 8. Paired differences with the MedCLIPSeg re-run, gains from multi-patch fusion on two-block development plug-ins, and ensemble results with and without count and location rules. Both ensemble variants retain calibration. <a href="#paired-results">Paired estimates and sensitivity checks</a></figcaption>
+        </figure>
+        <figure class="research-figure paired-plot">
+          <img src="assets/evidence/paired-dice-compact.svg" width="360" height="404" alt="REFORM minus the MedCLIPSeg re-run, with 90% confidence intervals. Ten target datasets +0.73 [−0.38, +1.97]. All test sets +0.44 [−0.39, +1.33]. Excluding CVC-300 −0.08 [−1.26, +1.22]. Excluding source overlaps +0.74 [−0.40, +1.90]." loading="lazy">
+          <figcaption>Paired differences in Dice points. The sensitivity analyses omit CVC-300 or exclude test images that are exact or near copies of source training or validation images. <a href="assets/figures/figure-08-benchmark-analysis.webp">Open Figure 8 at full size</a>.</figcaption>
+        </figure>
+      </div>
       <div class="reading-width">
         <p>The estimated mean difference against the MedCLIPSeg re-run was +0.73 Dice points across the 10 targets (90% confidence interval −0.38 to +1.97) and +0.44 across all 14 sets (−0.39 to +1.33). Both intervals lie above the post hoc −2-point non-inferiority margin and include zero. They reflect test-image sampling with one training seed per method. Earlier results on these test sets informed some design choices. The non-inferiority finding concerns this benchmark.</p>
         <h3 class="results-subhead">Component ablations</h3>
         <p>Multi-patch reconstruction improved target Dice by 2.65–5.73 points across four matched development comparisons. In Open-PMC-CLIP, modality-specific augmentation added 2.52 points (95% paired interval 1.43–3.62) and learned reliability added 0.46 (0.10–0.82). The final ensemble gained 1.17 points over its strongest single plug-in (0.34–2.04).</p>
         <ul class="section-links link-list">
-          <li><a href="figures.html#component-ablations">Full component ablations</a></li>
+          <li><a href="#component-ablations">Full component ablations</a></li>
           <li><a href="assets/evidence/paired-dice.svg" download>Download paired-Dice chart (SVG)</a></li>
-          <li><a href="figures.html#training">Training analyses</a></li>
+          <li><a href="#training">Training analyses</a></li>
         </ul>
         <details class="result-note" id="limitations">
           <summary>Evaluation limits and inference cost</summary>
@@ -181,10 +675,281 @@
             <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#check-results-and-redraw-figures">Check results and redraw figures</a></li>
             <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#evaluate-from-fused-maps">Evaluate from fused maps</a></li>
             <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#recompute-maps-or-train-from-scratch">Run inference or training</a></li>
-            <li><a href="figures.html#sources">Data, checkpoints and scripts</a></li>
+            <li><a href="#sources">Data, checkpoints and scripts</a></li>
           </ul>
         </section>
       </div>
+      <details class="notation project-detail" id="benchmark">
+        <summary id="benchmark-title">Full benchmark scores and analyses</summary>
+        <div class="project-detail-body">
+          <p>Dice is measured per image and averaged within each dataset. The 10-target and 14-set means weight each dataset equally. A source row reports the test split of the dataset used for training and validation.</p>
+          <p class="note" id="table-hint">Scroll the score table horizontally on narrow screens. <a href="assets/benchmark.csv" download>Download the full score table (CSV)</a>.</p>
+          <div class="table-region" role="region" aria-label="Dataset-level Dice table" aria-describedby="table-hint" tabindex="0">
+            <table class="data-table full-scores">
+              <caption><span>Mean Dice (%) by test set</span></caption>
+              <thead><tr><th scope="col">Dataset</th><th scope="col">Role</th><th scope="col">Images</th><th scope="col">REFORM<br>ensemble</th><th scope="col">BiomedCLIP</th><th scope="col">Open-PMC-<br>CLIP</th><th scope="col">UniMed-CLIP</th><th scope="col">PubMedCLIP</th><th scope="col">MedCLIPSeg<br>(published)</th></tr></thead>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="9"><span>Breast ultrasound</span></th></tr>
+                <tr><th scope="row">BUSI</th><td>Source</td><td>78</td><td>83.30</td><td>81.03</td><td>81.75</td><td>80.70</td><td>80.97</td><td>85.72</td></tr>
+                <tr><th scope="row">BUSBRA</th><td>Target</td><td>282</td><td>78.25</td><td>69.26</td><td>76.78</td><td>71.80</td><td>57.39</td><td>75.06</td></tr>
+                <tr><th scope="row">BUSUC</th><td>Target</td><td>122</td><td>81.52</td><td>76.27</td><td>83.70</td><td>78.39</td><td>69.38</td><td>84.37</td></tr>
+                <tr><th scope="row">BUID</th><td>Target</td><td>35</td><td>75.07</td><td>71.42</td><td>78.33</td><td>71.06</td><td>66.88</td><td>78.99</td></tr>
+                <tr><th scope="row">UDIAT</th><td>Target</td><td>25</td><td>77.32</td><td>72.57</td><td>74.68</td><td>73.65</td><td>67.38</td><td>74.64</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="9"><span>Colonoscopy</span></th></tr>
+                <tr><th scope="row">Kvasir-SEG</th><td>Source</td><td>100</td><td>89.75</td><td>87.47</td><td>88.27</td><td>87.66</td><td>85.45</td><td>90.15</td></tr>
+                <tr><th scope="row">CVC-ColonDB</th><td>Target</td><td>360</td><td>71.21</td><td>64.85</td><td>68.92</td><td>64.96</td><td>64.22</td><td>71.90</td></tr>
+                <tr><th scope="row">CVC-ClinicDB</th><td>Target</td><td>61</td><td>82.21</td><td>74.80</td><td>80.78</td><td>77.89</td><td>77.81</td><td>80.80</td></tr>
+                <tr><th scope="row">CVC-300</th><td>Target</td><td>60</td><td>88.85</td><td>84.39</td><td>84.97</td><td>80.91</td><td>85.66</td><td>80.82</td></tr>
+                <tr><th scope="row">BKAI</th><td>Target</td><td>100</td><td>80.54</td><td>78.79</td><td>73.48</td><td>75.57</td><td>81.19</td><td>79.15</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="9"><span>Brain MRI</span></th></tr>
+                <tr><th scope="row">BTMRI</th><td>Source</td><td>1,005</td><td>89.83</td><td>88.03</td><td>89.32</td><td>88.89</td><td>86.33</td><td>88.03</td></tr>
+                <tr><th scope="row">BRISC</th><td>Target</td><td>1,000</td><td>84.35</td><td>82.41</td><td>83.82</td><td>83.73</td><td>78.55</td><td>80.92</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="9"><span>Dermoscopy</span></th></tr>
+                <tr><th scope="row">ISIC</th><td>Source</td><td>379</td><td>92.37</td><td>92.28</td><td>91.90</td><td>91.80</td><td>92.21</td><td>92.54</td></tr>
+                <tr><th scope="row">UWaterloo</th><td>Target</td><td>41</td><td>78.05</td><td>80.93</td><td>80.25</td><td>72.49</td><td>74.80</td><td>83.53</td></tr>
+              </tbody>
+              <tfoot>
+                <tr class="featured"><th scope="row">10 targets</th><td></td><td>2,086</td><td>79.74</td><td>75.57</td><td>78.57</td><td>75.04</td><td>72.33</td><td>79.02</td></tr>
+                <tr class="featured"><th scope="row">All 14 sets</th><td></td><td>3,648</td><td>82.33</td><td>78.89</td><td>81.21</td><td>78.54</td><td>76.30</td><td>81.90</td></tr>
+                <tr><th scope="row">All 14, 95% CI</th><td></td><td></td><td>81.00–83.58</td><td>77.51–80.23</td><td>79.91–82.48</td><td>77.03–79.94</td><td>74.93–77.64</td><td>—</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="dataset-sources note">Each plug-in column reports REFORM with one encoder. The ensemble’s 95% interval across the 10 targets is 78.09–81.30%. The published baseline is from <a href="https://arxiv.org/abs/2602.20423">Koleilat et al.</a> The paired analysis below uses the REFORM authors’ re-run of the official MedCLIPSeg code and checkpoints.</p>
+          <p class="note">The test sets include 13 empty reference masks in BUSI, 405 in BTMRI and 140 in BRISC. See <a href="#datasets">Table 4</a> for split sizes and image dimensions.</p>
+
+          <details class="notation result-note" id="published-baselines">
+            <summary>All published baselines (paper Table 1)</summary>
+            <p class="note" id="baseline-table-note">Scroll across the table to compare all 11 published methods from MedCLIPSeg’s benchmark with REFORM. The published CLIP-based methods use UniMed-CLIP. An asterisk marks a source test split. The best-plug-in column selects the highest-scoring REFORM plug-in separately for each dataset using its test results.</p>
+            <div class="table-region" role="region" aria-label="All published benchmark comparisons" aria-describedby="baseline-table-note" tabindex="0">
+              <table class="data-table full-scores full-baselines">
+                <caption><span>Mean Dice (%) for the complete comparison</span></caption>
+              <thead><tr><th scope="col">Dataset</th><th scope="col">LViT</th><th scope="col">CLIPSeg</th><th scope="col">DenseCLIP</th><th scope="col">ZegCLIP</th><th scope="col">SAN</th><th scope="col">MaPLe</th><th scope="col">MaPLe + Decoder</th><th scope="col">VLSM-Adapter</th><th scope="col">CausalCLIPSeg</th><th scope="col">CAT-Seg</th><th scope="col">MedCLIPSeg</th><th scope="col">Best REFORM plug-in</th><th scope="col">REFORM ensemble</th></tr></thead>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="14"><span>Breast ultrasound</span></th></tr>
+                <tr><th scope="row">BUSI*</th><td>75.32</td><td>80.95</td><td>71.85</td><td>72.08</td><td>77.99</td><td>66.37</td><td>80.49</td><td>80.90</td><td>76.11</td><td>81.83</td><td>85.72</td><td>81.75</td><td>83.30</td></tr>
+                <tr><th scope="row">BUSBRA</th><td>59.41</td><td>63.66</td><td>53.34</td><td>61.08</td><td>64.37</td><td>50.08</td><td>55.89</td><td>68.48</td><td>55.87</td><td>70.94</td><td>75.06</td><td>76.78</td><td>78.25</td></tr>
+                <tr><th scope="row">BUSUC</th><td>67.95</td><td>75.03</td><td>70.97</td><td>73.57</td><td>74.15</td><td>71.52</td><td>64.96</td><td>82.37</td><td>69.12</td><td>81.48</td><td>84.37</td><td>83.70</td><td>81.52</td></tr>
+                <tr><th scope="row">BUID</th><td>53.51</td><td>68.43</td><td>63.53</td><td>71.75</td><td>58.13</td><td>70.77</td><td>60.66</td><td>75.26</td><td>64.49</td><td>73.37</td><td>78.99</td><td>78.33</td><td>75.07</td></tr>
+                <tr><th scope="row">UDIAT</th><td>65.60</td><td>56.67</td><td>54.93</td><td>52.41</td><td>61.98</td><td>57.81</td><td>59.44</td><td>69.16</td><td>48.90</td><td>70.30</td><td>74.64</td><td>74.68</td><td>77.32</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="14"><span>Colonoscopy</span></th></tr>
+                <tr><th scope="row">Kvasir-SEG*</th><td>85.29</td><td>81.98</td><td>79.32</td><td>78.46</td><td>83.16</td><td>76.12</td><td>83.46</td><td>85.89</td><td>78.77</td><td>86.43</td><td>90.15</td><td>88.27</td><td>89.75</td></tr>
+                <tr><th scope="row">CVC-ColonDB</th><td>60.01</td><td>59.93</td><td>56.38</td><td>53.46</td><td>61.82</td><td>48.09</td><td>61.53</td><td>63.51</td><td>41.65</td><td>68.49</td><td>71.90</td><td>68.92</td><td>71.21</td></tr>
+                <tr><th scope="row">CVC-ClinicDB</th><td>75.27</td><td>71.49</td><td>68.08</td><td>69.75</td><td>74.46</td><td>59.64</td><td>71.20</td><td>76.09</td><td>57.54</td><td>70.35</td><td>80.80</td><td>80.78</td><td>82.21</td></tr>
+                <tr><th scope="row">CVC-300</th><td>70.22</td><td>72.74</td><td>64.71</td><td>60.73</td><td>80.36</td><td>63.80</td><td>74.62</td><td>75.24</td><td>45.77</td><td>78.12</td><td>80.82</td><td>85.66</td><td>88.85</td></tr>
+                <tr><th scope="row">BKAI</th><td>67.17</td><td>66.46</td><td>61.63</td><td>65.60</td><td>69.31</td><td>56.94</td><td>66.93</td><td>71.59</td><td>52.56</td><td>74.35</td><td>79.15</td><td>81.19</td><td>80.54</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="14"><span>Brain MRI</span></th></tr>
+                <tr><th scope="row">BTMRI*</th><td>81.41</td><td>86.33</td><td>70.30</td><td>76.65</td><td>85.27</td><td>75.40</td><td>85.08</td><td>85.03</td><td>81.71</td><td>84.86</td><td>88.03</td><td>89.32</td><td>89.83</td></tr>
+                <tr><th scope="row">BRISC</th><td>71.86</td><td>77.61</td><td>34.12</td><td>66.31</td><td>71.60</td><td>45.19</td><td>71.46</td><td>68.92</td><td>53.96</td><td>76.28</td><td>80.92</td><td>83.82</td><td>84.35</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="modality"><th scope="rowgroup" colspan="14"><span>Dermoscopy</span></th></tr>
+                <tr><th scope="row">ISIC*</th><td>91.21</td><td>90.55</td><td>89.29</td><td>81.45</td><td>91.39</td><td>88.31</td><td>90.10</td><td>91.30</td><td>89.47</td><td>91.27</td><td>92.54</td><td>92.28</td><td>92.37</td></tr>
+                <tr><th scope="row">UWaterloo</th><td>58.87</td><td>80.19</td><td>53.39</td><td>38.60</td><td>82.51</td><td>69.12</td><td>81.83</td><td>82.17</td><td>48.73</td><td>82.02</td><td>83.53</td><td>80.93</td><td>78.05</td></tr>
+              </tbody>
+              <tfoot>
+                <tr class="featured"><th scope="row">10 targets</th><td>64.99</td><td>69.22</td><td>58.11</td><td>61.33</td><td>69.87</td><td>59.30</td><td>66.85</td><td>73.28</td><td>53.86</td><td>74.57</td><td>79.02</td><td>79.48</td><td>79.74</td></tr>
+                <tr class="featured"><th scope="row">All 14 sets</th><td>70.22</td><td>73.72</td><td>63.70</td><td>65.85</td><td>74.04</td><td>64.23</td><td>71.98</td><td>76.85</td><td>61.76</td><td>77.86</td><td>81.90</td><td>81.88</td><td>82.33</td></tr>
+              </tfoot>
+              </table>
+            </div>
+            <p class="note">The <a href="https://github.com/REFORM-segment/REFORM/blob/main/REFORM-paper.pdf">REFORM preprint</a> reports these values in Table 1. The <a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/paper_tables.py">table script</a> recomputes the means from the <a href="https://github.com/REFORM-segment/REFORM/blob/main/reference/published_table2.csv">published baseline scores (CSV)</a> and <a href="https://github.com/REFORM-segment/REFORM/tree/main/reference/results">REFORM per-image results</a>.</p>
+          </details>
+          <section class="appendix-subsection" id="paired-results" aria-labelledby="paired-results-title">
+            <h3 id="paired-results-title">Paired differences and sensitivity analyses</h3>
+            <p>The REFORM ensemble and the MedCLIPSeg re-run are paired on the same images. The re-run is within 0.07 Dice points of the published score on every test set. The intervals use 2,000 shared bootstrap draws of images within datasets. Each method used one training seed. The 90% intervals clear the post hoc −2-point non-inferiority margin and span zero.</p>
+            <div class="table-region" role="region" aria-label="Paired Dice differences and intervals" tabindex="0">
+              <table class="data-table">
+                <caption>REFORM minus the MedCLIPSeg re-run (Dice points)</caption>
+                <thead><tr><th scope="col">Test sets</th><th scope="col">Difference</th><th scope="col">90% CI</th><th scope="col">95% CI</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">10 targets</th><td>+0.73</td><td>[−0.38, +1.97]</td><td>[−0.61, +2.24]</td></tr>
+                  <tr><th scope="row">All 14 sets</th><td>+0.44</td><td>[−0.39, +1.33]</td><td>[−0.52, +1.51]</td></tr>
+                  <tr><th scope="row">9 targets, excluding CVC-300</th><td>−0.08</td><td>[−1.26, +1.22]</td><td>[−1.53, +1.48]</td></tr>
+                  <tr><th scope="row">10 targets, excluding source train or validation overlaps</th><td>+0.74</td><td>[−0.40, +1.90]</td><td>[−0.64, +2.14]</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="dataset-sources note">The last row excludes exact and near copies. The 95% limits in the table come from the repository’s paired analysis. In the preprint’s separate analysis with datasets as the sampling unit, the 95% interval widens to [−2.0, +3.5] Dice points on the 10 targets. See the <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/evaluation-and-statistics.md">evaluation and sensitivity methods</a>.</p>
+
+            <details class="notation result-note" id="same-encoder">
+              <summary>Comparison on shared encoders</summary>
+              <p>In MedCLIPSeg’s published encoder ablation, its single model scores higher than the corresponding REFORM plug-in on all three shared encoders. The paired analysis above uses the four-member REFORM ensemble and MedCLIPSeg on UniMed-CLIP.</p>
+              <table class="data-table">
+                <caption>Mean Dice (%) across the 10 targets</caption>
+                <thead><tr><th scope="col">Encoder</th><th scope="col">MedCLIPSeg (published)</th><th scope="col">REFORM plug-in</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">UniMed-CLIP</th><td>79.02</td><td>75.04</td></tr>
+                  <tr><th scope="row">BiomedCLIP</th><td>77.08</td><td>75.57</td></tr>
+                  <tr><th scope="row">PubMedCLIP</th><td>73.05</td><td>72.33</td></tr>
+                </tbody>
+              </table>
+              <p class="note">Values come from the <a href="https://github.com/REFORM-segment/REFORM/blob/main/reference/published_medclipseg_table5.json">published MedCLIPSeg encoder ablation</a> and <a href="#benchmark">REFORM dataset-level scores</a>.</p>
+            </details>
+
+            <details class="notation result-note" id="method-comparison">
+              <summary>REFORM and MedCLIPSeg method comparison (paper Tables 9–10)</summary>
+              <p class="note" id="comparison-table-note">This comparison follows Appendix G of the <a href="https://github.com/REFORM-segment/REFORM/blob/main/REFORM-paper.pdf">REFORM preprint</a>. Scroll across the table on narrow screens.</p>
+              <div class="table-region" role="region" aria-label="Comparison of the REFORM and MedCLIPSeg methods" aria-describedby="comparison-table-note" tabindex="0">
+                <table class="data-table text-table compact-table">
+                  <caption>Architecture, training, inference and results</caption>
+                  <thead><tr><th scope="col">Aspect</th><th scope="col">MedCLIPSeg</th><th scope="col">REFORM</th></tr></thead>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="3">Architecture and inference (Table 9)</th></tr>
+                    <tr><th scope="row">Backbone</th><td>One UniMed-CLIP ViT-B/16 encoder, also used by the CLIP-based baselines in its Table 2.</td><td>Four frozen medical VLMs, one external plug-in per encoder and source dataset. The final system ensembles the four members.</td></tr>
+                    <tr><th scope="row">VLM weights</th><td>The backbone is frozen. The adapters, mask head and upsampling layers are trained.</td><td>The backbone is frozen. Its weight fingerprint is identical before and after each training run.</td></tr>
+                    <tr><th scope="row">VLM computation</th><td>Adapters before blocks 1–10 in both towers add residual updates to the input tokens. Gradients pass through the frozen blocks.</td><td>The plug-in reads patch tokens after blocks 4, 8 and 12 and the text tower’s outputs. Gradients stop at those features. Position embeddings are interpolated to the encoder input size.</td></tr>
+                    <tr><th scope="row">Image–text interaction</th><td>Bidirectional cross-attention inside the encoder at ten depths, with 256-dimensional probabilistic keys and values whose means and variances are learned.</td><td>Two or four external fusion blocks with self-attention and bidirectional cross-attention at width 256, plus feature-wise modulation and a text spatial prior.</td></tr>
+                    <tr><th scope="row">Mask decoder</th><td>Two transposed-convolution blocks upsample final patch tokens. A dot product with a text-derived vector gives the mask scores.</td><td>A convolutional decoder uses a pixel stem, spatial prior and coordinate channels. The plug-in also has auxiliary and reliability heads. The presence head reads only the sentence embedding.</td></tr>
+                    <tr><th scope="row">Uncertainty</th><td>Probabilistic attention, 30 stochastic passes and an entropy map.</td><td>The reliability head predicts pixel-wise squared error. Learned reliability can use it to weight patch contributions during fusion.</td></tr>
+                    <tr><th scope="row">Empty images</th><td>Thresholds the mean probability at 0.5.</td><td>A presence score below 0.5 produces an empty mask.</td></tr>
+                    <tr><th scope="row">Test-time inference</th><td>Thirty stochastic passes on the whole image.</td><td>Modality-specific policies select about 12–102 patches per VLM. REFORM reconstructs one map per encoder, ensembles four maps and applies the text-guided decision layer.</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr class="modality"><th scope="rowgroup" colspan="3">Text, training, cost and results (Table 10)</th></tr>
+                    <tr><th scope="row">Use of text</th><td>Uses the supplied sentence. Under-descriptive prompts reduce source-test and target mean Dice from 89.11% and 79.02% to 66.91% and 49.38%, respectively (MedCLIPSeg Table 4).</td><td>Uses the same sentences, parses their clues and can choose a source-style rewrite for each image. The final decision can use count and location rules.</td></tr>
+                    <tr><th scope="row">Training loss</th><td>Dice and cross-entropy weighted 0.5 each, plus a soft contrastive term weighted 0.1.</td><td>Cross-entropy and soft Dice weighted 0.5 each, plus auxiliary (0.4), presence (0.2) and reliability (1) terms.</td></tr>
+                    <tr><th scope="row">Optimisation</th><td>Adam at 3 × 10<sup>−4</sup> with cosine decay, 100 epochs and batch size 24.</td><td>AdamW at 2 × 10<sup>−4</sup> with warm-up and cosine decay, 20–60 epochs per source and batch size 16.</td></tr>
+                    <tr><th scope="row">Augmentation</th><td>Random rotation.</td><td>Geometric, photometric and modality-specific augmentation, with word, clue and full-text dropout.</td></tr>
+                    <tr><th scope="row">Model selection</th><td>Uses the last epoch’s checkpoint.</td><td>Uses the checkpoint with the best source-validation score.</td></tr>
+                    <tr><th scope="row">Trainable parameters</th><td>18.7 million.</td><td>4.3–7.0 million per plug-in, about 22.5 million per source for the four-member ensemble.</td></tr>
+                    <tr><th scope="row">Inference workload</th><td>Thirty passes of the adapted model per image.</td><td>About 92–295 selected patch votes per image across the four encoders on source validation, depending on modality.</td></tr>
+                    <tr><th scope="row">Mean Dice (%)</th><td>79.02 on the 10 targets and 81.90 across all 14 test sets (published).</td><td>79.74 on the 10 targets and 82.33 across all 14 test sets.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="note">Selected patch votes describe the workload reported in the paper. The released predictor can encode additional candidate crops before fusion, and wall-clock latency was unmeasured. See the <a href="https://arxiv.org/abs/2602.20423">MedCLIPSeg paper</a> and <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md">REFORM reproduction guide</a>.</p>
+            </details>
+          </section>
+
+          <details class="notation result-note" id="component-ablations">
+            <summary>Component ablations (paper Table 2)</summary>
+            <p>The changes are in Dice points. They use the 10-target mean unless indicated. Brackets give 95% paired bootstrap intervals. Ranges show effects across encoders. Some comparisons use earlier development plug-ins.</p>
+            <div class="table-region" role="region" aria-label="Component ablations" tabindex="0">
+              <table class="data-table text-table">
+                <caption>Effect of each component or alternative</caption>
+                <thead><tr><th scope="col">Component</th><th scope="col">Comparison</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                  <tr class="modality"><th scope="rowgroup" colspan="3">Kept in the final method</th></tr>
+                  <tr><th scope="row">Multi-patch reconstruction</th><td>One whole-image view, four VLMs</td><td>+2.65 to +5.73</td></tr>
+                  <tr><th scope="row">Modality-specific augmentation</th><td>Open-PMC-CLIP without this augmentation</td><td>+2.52 [+1.43, +3.62]</td></tr>
+                  <tr><th scope="row">Four-VLM ensemble</th><td>Best single plug-in, Open-PMC-CLIP</td><td>+1.17 [+0.34, +2.04]</td></tr>
+                  <tr><th scope="row">Per-image prompt choice</th><td>Always use the original, three VLMs</td><td>+0.26 to +2.19</td></tr>
+                  <tr><th scope="row">Count and location rules</th><td>Retain calibration alone, three VLMs</td><td>+0.78 to +1.02</td></tr>
+                  <tr><th scope="row">Modality-specific patch policy</th><td>One fixed policy, three VLMs</td><td>+0.41 to +1.28</td></tr>
+                  <tr><th scope="row">Best validation checkpoint</th><td>Last training epoch, three VLMs</td><td>+0.50 to +1.43</td></tr>
+                  <tr><th scope="row">Clue dropout in training</th><td>Open-PMC-CLIP without clue dropout</td><td>+0.54 [−0.13, +1.24]</td></tr>
+                  <tr><th scope="row">Learned reliability</th><td>Uniform reliability on the same Open-PMC-CLIP patches</td><td>+0.46 [+0.10, +0.82]</td></tr>
+                  <tr><th scope="row">Expected-Dice threshold</th><td>Fixed 0.5 threshold, three VLMs</td><td>+0.57 to +1.87 for the 14-set mean</td></tr>
+                  <tr><th scope="row">Calibration</th><td>With and without calibration, four VLMs</td><td>−0.06 to +0.70</td></tr>
+                </tbody>
+                <tbody>
+                  <tr class="modality"><th scope="rowgroup" colspan="3">Alternatives evaluated during development</th></tr>
+                  <tr><th scope="row">Learned threshold</th><td>Expected-Dice threshold</td><td>No gain, lower Dice on held-out sources</td></tr>
+                  <tr><th scope="row">Size rule and patch weighting</th><td>Source validation and policy search</td><td>Size rule retained only for UniMed-CLIP. Size-word weighting selected in 3 of 28 searches.</td></tr>
+                  <tr><th scope="row">Always rewrite the prompt</th><td>Per-image prompt choice</td><td>Lower Dice for UniMed-CLIP and PubMedCLIP</td></tr>
+                  <tr><th scope="row">Larger plug-ins</th><td>Standard plug-in, four VLMs</td><td>−1.47 to +1.40</td></tr>
+                  <tr><th scope="row">Deeper fusion</th><td>Fusion depth on source validation</td><td>At most 0.6 points on source validation</td></tr>
+                  <tr><th scope="row">Denser MRI budgets</th><td>Alternative patch budgets for two VLMs</td><td>At most 0.01 points of change</td></tr>
+                  <tr><th scope="row">Native encoder input size</th><td>Final ensemble</td><td>−0.46 [−1.50, +0.45]</td></tr>
+                  <tr><th scope="row">Per-modality constants and weights</th><td>Final ensemble</td><td>−0.03 [−0.35, +0.29]</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note"><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/ablations.md">Exact experimental settings, archived results and re-run instructions</a>.</p>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <section class="paper-section frame" id="training" aria-labelledby="training-title">
+      <div class="reading-width">
+        <h2 id="training-title">Training and development</h2>
+        <p>Source-validation traces describe model selection and training behaviour. The development path uses an earlier series of configurations and compares scores on the benchmark test sets. Select a figure to open it at full size.</p>
+      </div>
+      <div class="research-carousel training-carousel" data-carousel data-item="figure" aria-labelledby="training-title" role="region" aria-roledescription="carousel">
+        <div class="carousel-track" id="training-track" data-track tabindex="0" role="group" aria-label="Browse figures with the Left and Right Arrow keys">
+          <figure class="carousel-slide training-slide" data-slide data-slide-name="Figure 4. Source-validation curves" role="group" aria-roledescription="slide" aria-label="1 of 5, Figure 4. Source-validation curves">
+            <a class="carousel-plate" href="assets/figures/figure-04-training-curves.webp" aria-label="Open Figure 4 at full size"><img src="assets/figures/figure-04-training-curves.webp" width="1777" height="1743" alt="Sixteen panels compare source-validation proxy Dice at two encoder input sizes across four encoders and four source datasets." loading="lazy"></a>
+            <figcaption><strong>Figure 4. Source-validation curves.</strong> The curves show single-view proxy Dice over training epochs at two encoder input sizes. Checkpoint selection uses this proxy. The input size was selected using validation Dice from the full fused pipeline.</figcaption>
+          </figure>
+          <figure class="carousel-slide training-slide" data-slide data-slide-name="Figure 5. Open-PMC-CLIP training ablations" role="group" aria-roledescription="slide" aria-label="2 of 5, Figure 5. Open-PMC-CLIP training ablations">
+            <a class="carousel-plate" href="assets/figures/figure-05-training-ablations.webp" aria-label="Open Figure 5 at full size"><img src="assets/figures/figure-05-training-ablations.webp" width="1779" height="970" alt="Validation proxy Dice and training loss for the full Open-PMC-CLIP plug-in and three variants on four sources." loading="lazy"></a>
+            <figcaption><strong>Figure 5. Open-PMC-CLIP training ablations.</strong> The full model is compared with variants without modality-specific augmentation, without clue dropout, and at the native encoder input size. Removing modality-specific augmentation barely changes the source-validation curves and reduces mean Dice on the targets by 2.52 points.</figcaption>
+          </figure>
+          <figure class="carousel-slide training-slide" data-slide data-slide-name="Figure 6. Plug-in capacity" role="group" aria-roledescription="slide" aria-label="3 of 5, Figure 6. Plug-in capacity">
+            <a class="carousel-plate" href="assets/figures/figure-06-plugin-capacity.webp" aria-label="Open Figure 6 at full size"><img src="assets/figures/figure-06-plugin-capacity.webp" width="1777" height="1767" alt="Sixteen panels compare validation proxy Dice over training for standard and larger plug-ins on four encoders and four source sets." loading="lazy"></a>
+            <figcaption><strong>Figure 6. Plug-in capacity.</strong> The larger plug-ins change the fusion width, attention head count, decoder and pixel stem. They improve more quickly in early epochs and reach similar validation proxy Dice by the end of training.</figcaption>
+          </figure>
+          <figure class="carousel-slide training-slide" data-slide data-slide-name="Figure 7. Plug-in training time" role="group" aria-roledescription="slide" aria-label="4 of 5, Figure 7. Plug-in training time">
+            <a class="carousel-plate" href="assets/figures/figure-07-training-time.webp" aria-label="Open Figure 7 at full size"><img src="assets/figures/figure-07-training-time.webp" width="1771" height="837" alt="Training time in minutes for plug-ins by encoder and source, with points for 88 training runs." loading="lazy"></a>
+            <figcaption><strong>Figure 7. Plug-in training time.</strong> The 88 runs on RTX 4090 or RTX PRO 4500 GPUs totalled about 440 GPU-minutes. Black bars mark median run times by configuration.</figcaption>
+          </figure>
+          <figure class="carousel-slide training-slide" data-slide data-slide-name="Figure 9. Development path" role="group" aria-roledescription="slide" aria-label="5 of 5, Figure 9. Development path">
+            <a class="carousel-plate" href="assets/figures/figure-09-development.webp" aria-label="Open Figure 9 at full size"><img src="assets/figures/figure-09-development.webp" width="1774" height="735" alt="Benchmark Dice for successive Open-PMC-CLIP development configurations and the final four-VLM ensemble." loading="lazy"></a>
+            <figcaption><strong>Figure 9. Development path.</strong> A sequence of Open-PMC-CLIP configurations, followed by the four-model ensemble. Solid and dashed lines give the 14-set and 10-target means. Dotted lines show published MedCLIPSeg scores. Earlier results on the reused test sets informed some choices, and the gains depend on the order of changes.</figcaption>
+          </figure>
+        </div>
+        <div class="carousel-controls" data-controls hidden>
+          <button class="carousel-arrow previous" type="button" data-previous aria-label="Previous figure" aria-controls="training-track"></button>
+          <div class="carousel-pagination">
+            <div class="carousel-dots" data-dots role="group" aria-label="Choose a figure"></div>
+            <span class="carousel-position" data-position role="status" aria-atomic="true"></span>
+          </div>
+          <button class="carousel-arrow next" type="button" data-next aria-label="Next figure" aria-controls="training-track"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section frame" id="sources" aria-labelledby="sources-title">
+      <div class="reading-width">
+        <h2 id="sources-title">Source data and scripts</h2>
+        <p>The <a href="https://github.com/REFORM-segment/REFORM/blob/main/REFORM-paper.pdf">REFORM preprint (PDF)</a> contains all numbered tables and figures. The <a href="https://github.com/REFORM-segment/REFORM">code repository</a> includes the archived results and commands to reproduce the analyses.</p>
+      </div>
+      <ul class="artifact-list">
+        <li><a href="assets/benchmark.csv" download>Dataset-level score table (CSV)</a> with both the REFORM and published MedCLIPSeg results.</li>
+        <li><a href="https://github.com/REFORM-segment/REFORM/tree/main/reference">Reference records</a> with per-image Dice, paired re-run scores, decision settings, patch policies and training curves.</li>
+        <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/artifacts.md">Checkpoints and fused maps</a> with configured archive hosts and checksum instructions.</li>
+        <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md">Reproduction guide</a> with commands for checking scores, evaluating released maps, running inference and training.</li>
+        <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/index.md">Repository documentation</a> covering installation, the CLI, configuration, encoders, evaluation and troubleshooting.</li>
+        <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/paper_figures.py">Paper figure generation</a>, <a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/paired_dice_plot.py">paired Dice plot generation</a> and <a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/paper_tables.py">paper-table checks</a> for the archived results.</li>
+        <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/assets/figures/README.md">Figure sources and image reuse details</a> for the web plates.</li>
+        <li><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/data.md">Benchmark data guide</a> with dataset terms, pinned revisions and overlap checks.</li>
+      </ul>
+
+      <section class="appendix-subsection" id="paper-tables" aria-labelledby="paper-tables-title">
+        <h3 id="paper-tables-title">Find the paper tables</h3>
+        <p>Table numbers refer to the <a href="https://github.com/REFORM-segment/REFORM/blob/main/REFORM-paper.pdf">REFORM preprint (PDF)</a>. The links lead to the relevant web section, data files or scripts.</p>
+        <div class="table-region" role="region" aria-label="Index of manuscript tables" tabindex="0">
+          <table class="data-table text-table">
+            <caption>Tables 1–11 and their sources</caption>
+            <thead><tr><th scope="col">Table</th><th scope="col">Contents</th><th scope="col">Web view and repository resources</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>Single-source benchmark and 11 published baselines</td><td><a href="#published-baselines">Full benchmark comparison</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/reference/published_table2.csv">Published baseline scores</a></td></tr>
+              <tr><th scope="row">2</th><td>Component ablations</td><td><a href="#component-ablations">Component changes</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/ablations.md">Ablation settings and archives</a></td></tr>
+              <tr><th scope="row">3</th><td>Decision-layer choices on source validation</td><td><a href="#decision-settings">Decision rules, calibration and location weights</a></td></tr>
+              <tr><th scope="row">4</th><td>Dataset sizes, mask counts and image dimensions</td><td><a href="#datasets">Dataset splits and image sizes</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/scripts/data_tables.py">Dataset table script</a></td></tr>
+              <tr><th scope="row">5</th><td>Clue types in training sentences</td><td><a href="#prompt-statistics">Prompt clue frequencies</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#values-of-the-paper-that-are-not-regenerated">Differences from the current parser</a></td></tr>
+              <tr><th scope="row">6</th><td>Notation for REFORM’s components</td><td><a href="#symbol-key">Symbol glossary</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/method.md">Method and implementation</a></td></tr>
+              <tr><th scope="row">7</th><td>Patch composition by encoder and source</td><td><a href="#patch-policies">Patch budgets and composition</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/segmentator.md">Patch selection and search procedure</a></td></tr>
+              <tr><th scope="row">8</th><td>Patch weighting by encoder and source</td><td><a href="#patch-policies">Reliability and weighting choices</a> · <a href="https://github.com/REFORM-segment/REFORM/tree/main/reference/policies">Stored patch policies</a></td></tr>
+              <tr><th scope="row">9</th><td>Model architecture and inference comparison</td><td><a href="#method-comparison">Architecture and inference</a> · <a href="#same-encoder">Comparison on shared encoders</a></td></tr>
+              <tr><th scope="row">10</th><td>Text, training, cost and results comparison</td><td><a href="#method-comparison">Text, training, cost and results</a> · <a href="#training">Training analyses</a></td></tr>
+              <tr><th scope="row">11</th><td>Four plug-ins and their ensemble by test set</td><td><a href="#benchmark">Dataset-level scores</a> · <a href="assets/benchmark.csv" download>Score CSV</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/results.md">Aggregate confidence intervals</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </section>
 
     <section class="paper-section reading-width" id="citation" aria-labelledby="citation-title">
@@ -207,7 +972,7 @@
 
   <footer class="site-footer">
     <div class="reading-width paper-footer">
-      <p><a href="https://github.com/REFORM-segment/REFORM/blob/main/LICENSE">Code · Apache 2.0</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/LICENSE-ARTIFACTS.md">Artifacts · CC BY-NC 4.0</a> · <a href="figures.html#sources">Figure provenance</a></p>
+      <p><a href="https://github.com/REFORM-segment/REFORM/blob/main/LICENSE">Code · Apache 2.0</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/LICENSE-ARTIFACTS.md">Artifacts · CC BY-NC 4.0</a> · <a href="#sources">Figure provenance</a></p>
       <a href="#top">Back to top</a>
     </div>
   </footer>

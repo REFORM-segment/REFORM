@@ -49,7 +49,7 @@ The means clear the post hoc −2-point margin, and every interval includes zero
 both paired tests find higher Dice for REFORM on BUSBRA, CVC-300, BTMRI and BRISC, and higher Dice for
 MedCLIPSeg on BUSUC. REFORM has higher Dice on 1,852 images, lower Dice on 1,197, and equal Dice on 599.
 
-The [featured Kvasir-SEG image](index.html#example) is the largest-gain case from that source-test split
+The [Kvasir-SEG example from Figure 3](assets/figures/qualitative/06-kvasir-seg.webp) is the largest-gain case from that source-test split
 (0.7134 vs 0.5063 Dice). Across the entire 100-image Kvasir-SEG test split, the corresponding averages
 are 89.75% for REFORM and 90.14% for the MedCLIPSeg re-run. See the [figure provenance](assets/figures/README.md)
 and the committed [REFORM](../reference/results/ensemble/per_image_dsc.csv.gz) and
@@ -67,4 +67,4 @@ With the count and location rules disabled and calibration retained, the ensembl
 the 10 targets and 81.66 across all 14 sets. The rules add +0.81 and +0.67 Dice points respectively
 (95% paired intervals [+0.53, +1.08] and [+0.46, +0.89]). In both variants the models still use the
 supplied captions, which include mask-derived information for breast ultrasound and colonoscopy.
-See the [full ablation table](ablations.md) and [Figure 8](figures.html#benchmark).
+See the [full ablation table](ablations.md) and [Figure 8](index.html#benchmark-analysis).

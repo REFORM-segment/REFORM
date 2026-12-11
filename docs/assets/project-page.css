@@ -1,0 +1,129 @@
+.project-detail {
+  margin: 1.65rem auto 0;
+  padding: 0;
+  border: 0;
+}
+
+.project-detail > summary {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: .72rem 0;
+  border-block: 1px solid var(--rule);
+}
+
+.project-detail-body { padding-top: 1rem; }
+.project-detail-body > p:first-child { max-width: var(--measure); margin-inline: auto; }
+.project-detail .equations { margin-inline: auto; }
+.project-detail .equation { overflow-x: auto; }
+
+.research-carousel {
+  width: min(48rem, calc(100% - 2 * var(--gutter)));
+  margin: 1.45rem auto 0;
+}
+
+.training-carousel { width: min(50rem, 100%); }
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.carousel-track:focus-visible { outline-offset: -2px; }
+.research-carousel[data-ready] .carousel-track { scrollbar-width: none; }
+.research-carousel[data-ready] .carousel-track::-webkit-scrollbar { display: none; }
+.carousel-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.carousel-plate { display: block; }
+.carousel-plate:focus-visible { outline-offset: -2px; }
+.qualitative-slide img { width: 100%; }
+.qualitative-slide figcaption { padding: .6rem 0 0; text-align: center; }
+.carousel-case-name { display: block; color: var(--ink); font-size: 1.04rem; }
+
+.carousel-scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin-top: .32rem;
+  color: var(--ink);
+  font-size: .85rem;
+  font-weight: 620;
+}
+
+.carousel-dice { display: block; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.carousel-notes { margin-top: .95rem; }
+.carousel-notes p + p { margin-top: .55rem; }
+
+.training-slide .carousel-plate {
+  display: grid;
+  place-items: center;
+  height: clamp(12rem, 54vw, 32rem);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.training-slide img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.training-slide figcaption { max-width: var(--measure); margin: .65rem auto 0; }
+
+.carousel-controls {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .82rem;
+}
+
+.carousel-controls[hidden] { display: none; }
+.carousel-pagination { justify-self: center; display: grid; justify-items: center; }
+.carousel-dots { display: grid; grid-auto-columns: 1.5rem; grid-auto-flow: column; }
+.carousel-position { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+
+.carousel-arrow,
+.carousel-dot {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.carousel-arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #9e8282;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.carousel-arrow:hover { background: var(--warm); }
+.carousel-arrow::before {
+  width: .57rem;
+  height: .57rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  content: "";
+  transform: translateX(-.1rem) rotate(45deg);
+}
+
+.carousel-arrow.previous::before { transform: translateX(.1rem) rotate(-135deg); }
+.carousel-dot { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: transparent; }
+.carousel-dot:focus-visible { outline-offset: -2px; }
+.carousel-dot::before { width: .49rem; height: .49rem; border: 1px solid #9e8282; border-radius: 50%; content: ""; }
+.carousel-dot:hover::before { border-color: var(--accent); }
+.carousel-dot[aria-current]::before { width: .62rem; height: .62rem; border-color: var(--accent); background: var(--accent); }
+
+#sources > .artifact-list { max-width: var(--measure); margin-inline: auto; }
+
+@media (max-width: 35rem) {
+  .qualitative-carousel .carousel-dots { grid-template-columns: repeat(7, 1.5rem); grid-auto-flow: row; }
+}
+
+@media (max-width: 20rem) {
+  .carousel-controls { column-gap: .1rem; }
+}
+
+@media (max-width: 18rem) {
+  .qualitative-carousel .carousel-controls { grid-template-columns: 2.75rem 1fr 2.75rem; }
+  .qualitative-carousel .carousel-pagination { grid-column: 1 / -1; grid-row: 2; }
+  .qualitative-carousel .carousel-arrow.next { grid-column: 3; grid-row: 1; }
+}

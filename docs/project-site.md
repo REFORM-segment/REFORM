@@ -1,6 +1,6 @@
 # Project website
 
-The website lives in [`docs/index.html`](index.html). The [research appendix](figures.html) contains the figures, equations, and manuscript tables, with links to the paper, data, and reproduction scripts. The site uses static HTML, CSS, and JavaScript. Python's standard-library HTTP server is enough for a local preview.
+The project page lives in [`docs/index.html`](index.html). It includes the [architecture and equations](index.html#architecture), [manuscript table index](index.html#paper-tables), and [source data and scripts](index.html#sources). The site uses static HTML, CSS, and JavaScript. Python's standard-library HTTP server is enough for a local preview.
 
 ## Preview locally
 
@@ -28,7 +28,7 @@ Open <http://127.0.0.1:8001/docs/>. Relative asset links should work in both pre
 
 `docs/.nojekyll` tells GitHub Pages to serve the static site directly. Keep site asset URLs relative to `docs/index.html` and keep links to repository-only files pointed at their GitHub pages.
 
-When changing HTML and layout CSS together, use a new stylesheet filename in both HTML pages. Keep the prior stylesheet available so cached copies of the previous HTML can still load their matching styles.
+When changing the project page and its layout CSS together, use a new stylesheet filename. Keep the prior stylesheet available so cached copies of the previous HTML can still load their matching styles.
 
 If you publish from a fork or configure a custom domain, update the absolute social preview URL to match the address shown in Pages settings.
 
