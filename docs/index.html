@@ -20,8 +20,10 @@
   <link rel="stylesheet" href="assets/katex-0.19.1/katex.min.css">
   <link rel="stylesheet" href="assets/project-page.css?v=20261212">
   <link rel="stylesheet" href="assets/paper-math.css">
+  <link rel="stylesheet" href="assets/figure-viewer.css">
   <script src="assets/site.js" defer></script>
   <script src="assets/project-page.js" defer></script>
+  <script src="assets/figure-viewer.js" defer></script>
   <script src="assets/katex-0.19.1/katex.min.js" defer></script>
   <script src="assets/paper-math.js" defer></script>
 </head>
@@ -64,7 +66,12 @@
   <main id="main" tabindex="-1">
     <section class="teaser" aria-label="Research overview">
       <figure class="frame" id="pipeline-figure" aria-describedby="figure-1-caption">
-        <img id="pipeline-link" src="assets/figures/figure-01-workflow.png" width="2975" height="1891" alt="REFORM workflow from an image and text description to a segmentation mask. The lower half shows a symbol key and an expanded view of the trainable plug-in." fetchpriority="high">
+        <a id="pipeline-link" class="teaser-figure-link" href="assets/figures/figure-01-workflow.png" aria-label="Enlarge Figure 1, REFORM workflow">
+          <img src="assets/figures/figure-01-workflow.png" width="2975" height="1891" alt="REFORM workflow from an image and text description to a segmentation mask. The lower half shows a symbol key and an expanded view of the trainable plug-in." fetchpriority="high">
+          <svg class="zoom-cue" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>
+          </svg>
+        </a>
       </figure>
       <nav class="reading-width section-index" aria-label="On this page">
         <a href="#method">Method</a>
@@ -954,5 +961,21 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
+  <dialog id="figure-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-help">
+    <p id="viewer-help" hidden>Pinch or use the plus and minus keys to zoom. Drag or use the arrow keys to pan. Press 0 to fit the figure and Escape to close.</p>
+    <div class="viewer-stage" tabindex="0" autofocus></div>
+    <div class="viewer-bar">
+      <strong id="viewer-title">Figure 1<span> · REFORM workflow</span></strong>
+      <div class="viewer-zoom">
+        <button type="button" data-zoom-out aria-label="Zoom out" title="Zoom out (−)">−</button>
+        <output aria-label="Zoom level"></output>
+        <button type="button" data-zoom-in aria-label="Zoom in" title="Zoom in (+)">+</button>
+        <button type="button" data-fit aria-label="Fit figure to screen" title="Fit figure to screen (0)">Fit</button>
+      </div>
+      <button type="button" data-close aria-label="Close viewer" title="Close viewer (Esc)">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+  </dialog>
 </body>
 </html>
