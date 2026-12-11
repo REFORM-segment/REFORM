@@ -19,7 +19,7 @@ and uses them to select a mask.
 ## How REFORM builds a mask
 
 <p align="center">
-  <a href="https://reform-segment.github.io/REFORM/#architecture"><img src="docs/assets/reform-overview.svg" width="490" alt="Overlapping patch predictions are combined by edge-aware fusion into one relevance map. Click for the architecture and equations."></a>
+  <a href="docs/assets/figures/figure-01-method.webp"><img src="docs/assets/figures/figure-01-method.webp" alt="REFORM pipeline from a medical image and text prompt to a segmentation mask. Plug-ins use frozen features to estimate foreground probability and error on overlapping patches. Four encoders' fused relevance maps feed the final mask decision."></a>
 </p>
 
 1. **Read frozen features.** Each plug-in takes intermediate image tokens and text features
