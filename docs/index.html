@@ -34,10 +34,10 @@
       <p class="publication-meta">Preprint, December 2026 <span aria-hidden="true">·</span> * Joint senior authorship</p>
       <nav aria-label="Research resources">
         <ul class="resources">
-          <li><a class="button primary" href="https://github.com/REFORM-segment/REFORM/blob/main/REFORM-paper.pdf">Paper (PDF)</a></li>
+          <li><a class="button primary" href="https://github.com/REFORM-segment/REFORM/blob/main/REFORM-paper.pdf" aria-label="Paper (PDF)">Paper</a></li>
           <li><a class="button" href="https://github.com/REFORM-segment/REFORM">Code</a></li>
-          <li><a class="button" href="https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg">Benchmark data</a></li>
-          <li><a class="button" href="https://huggingface.co/REFORM-segment/REFORM">Models and maps</a></li>
+          <li><a class="button" href="#benchmark-setup" aria-label="Data used in the REFORM benchmark">Data</a></li>
+          <li><a class="button" href="https://huggingface.co/REFORM-segment/REFORM" aria-label="Models and fused maps from REFORM">Models</a></li>
         </ul>
       </nav>
     </div>
@@ -88,7 +88,7 @@
 
     <section class="paper-section reading-width" id="benchmark-setup" aria-labelledby="benchmark-setup-title">
       <h2 id="benchmark-setup-title">Dataset overview</h2>
-      <p>We follow MedCLIPSeg’s single-source protocol. Each modality has one source dataset for training and validation. Evaluation covers its source test split and other datasets from the same modality, for 3,648 test images across 14 sets.</p>
+      <p>REFORM uses 14 datasets from the distribution released by Koleilat et al. with <a href="https://arxiv.org/abs/2602.20423">MedCLIPSeg</a>. Each modality has one source dataset for training and validation. Evaluation covers that source’s test split and other datasets of the same modality, for 3,648 test images with one text prompt per image.</p>
       <table class="data-table protocol-table">
         <caption>Test sets by modality</caption>
         <thead>
@@ -104,7 +104,7 @@
           <tr><th scope="row" colspan="2">Total</th><td>1,562</td><td>10</td><td>2,086</td></tr>
         </tfoot>
       </table>
-      <p class="section-links"><a href="figures.html#benchmark">Dataset-level scores</a> · <a href="assets/benchmark.csv" download>Download benchmark CSV</a></p>
+      <p class="section-links"><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/data.md#download">REFORM data setup and download instructions</a> · <a href="https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg#download-the-datasets">MedCLIPSeg dataset archives</a></p>
     </section>
 
     <section class="paper-section paper-band" id="example" aria-labelledby="example-title">
@@ -135,6 +135,7 @@
           </tbody>
         </table>
         <p class="note" id="dice-note">REFORM’s absolute scores have 95% confidence intervals of 78.09–81.30 across targets and 81.00–83.58 across all sets.</p>
+        <p class="section-links"><a href="figures.html#benchmark">Dataset-level scores</a> · <a href="assets/benchmark.csv" download>Download scores (CSV)</a></p>
       </div>
       <figure class="research-figure results-plate">
         <img src="assets/figures/figure-08-benchmark-analysis.webp" width="1776" height="648" alt="Three benchmark panels show paired Dice differences by dataset, gains from patch fusion over one whole-image view, and ensemble Dice with and without count and location rules." loading="lazy">

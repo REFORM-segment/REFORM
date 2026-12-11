@@ -31,10 +31,12 @@ python scripts/download_data.py
 In PowerShell, set the path with `$env:REFORM_DATA_ROOT = "$PWD/data/medclipseg"`. Use
 `--datasets Kvasir CVC300` for the [README example](../README.md#run-a-trained-plug-in).
 
-The [MedCLIPSeg dataset distribution](https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg)
-provides the benchmark images, masks, and prompts under CC BY-NC 4.0. The script fetches
-the revision in [`configs/data.yaml`](../configs/data.yaml), verifies each ZIP by SHA-256,
-and checks the number of test images after extraction.
+The [MedCLIPSeg dataset archives](https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg#download-the-datasets)
+provide the benchmark images, masks, and prompts under CC BY-NC 4.0. The upstream card describes
+MedCLIPSeg’s 16-dataset study, which also included chest X-ray (QaTa-COV19) and pancreas ultrasound (EUS).
+The REFORM downloader selects the 14 archives in the table above at the revision pinned in
+[`configs/data.yaml`](../configs/data.yaml), verifies each ZIP by SHA-256, and checks the number of test
+images after extraction.
 
 ## Layout
 
