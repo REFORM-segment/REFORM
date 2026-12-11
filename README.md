@@ -19,7 +19,7 @@ and uses them to select a mask.
 ## How REFORM builds a mask
 
 <p align="center">
-  <a href="docs/assets/figures/figure-01-method.webp"><img src="docs/assets/figures/figure-01-method.webp" alt="REFORM pipeline from a medical image and text prompt to a segmentation mask. Plug-ins use frozen features to estimate foreground probability and error on overlapping patches. Four encoders' fused relevance maps feed the final mask decision."></a>
+  <a href="docs/assets/figures/figure-01-workflow.png"><img src="docs/assets/figures/figure-01-workflow.png" alt="REFORM workflow from an image and text description to a segmentation mask, with a symbol key and an expanded view of the trainable plug-in."></a>
 </p>
 
 1. **Read frozen features.** Each plug-in takes intermediate image tokens and text features

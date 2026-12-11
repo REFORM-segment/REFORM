@@ -1,11 +1,12 @@
 # REFORM figure sources
 
-The web plates were adapted from the REFORM preprint by Tahir Miri, Arhun Abdullazade, Gautam Machiraju, Sanmi Koyejo and Christoph Lippert. The manuscript attributes its original artwork under CC BY 4.0. Third-party benchmark images retain their own terms.
+The manuscript-derived web plates come from the REFORM preprint by Tahir Miri, Arhun Abdullazade, Gautam Machiraju, Sanmi Koyejo and Christoph Lippert. The manuscript attributes its original artwork under CC BY 4.0. Third-party benchmark images retain their own terms.
 
 | Figures | Source and web treatment |
 | --- | --- |
-| 1–2 | Manuscript pp. 4–5. Schematic tiles replace the input-image insets. On phones, the homepage shows a simplified fusion diagram and links to the full Figure 1 plate. |
-| 3 | Manuscript p. 10. The [complete plate](qualitative/figure-03-full.webp) preserves the paper’s arrangement and labels. The [carousel pairs](qualitative/manifest.json) place the original MedCLIPSeg and REFORM panels side by side at their native resolution, with the manuscript’s contours and Dice scores. The paper substitutes additional BUSBRA and ISIC cases for UDIAT, BUSUC and UWaterloo. |
+| 1 | The [supplied workflow image](figure-01-workflow.png) contains the pipeline, symbol key and an expanded plug-in view. The homepage and repository README use the same 2,975 × 1,891 image. The website reproduces the Figure 1 caption from manuscript p. 4. |
+| 2 | Manuscript p. 5. A schematic tile replaces the input-image inset. |
+| 3 | Manuscript p. 10. The [complete plate](qualitative/figure-03-full.webp) preserves the paper’s arrangement and labels. The [carousel pairs](qualitative/manifest.json) place the original MedCLIPSeg and REFORM panels side by side at their native resolution with the manuscript’s contours. The manuscript’s Dice scores appear below each pair. The paper substitutes additional BUSBRA and ISIC cases for UDIAT, BUSUC and UWaterloo. |
 | 4–7 | Manuscript pp. 25–28. The original validation curves, ablations, capacity and timing plots are cropped to their figure boundaries, with the axes and legends retained. |
 | 8–9 | Manuscript pp. 34–35. The original benchmark comparison and development plots are cropped to their figure boundaries, with the axes and legends retained. |
 

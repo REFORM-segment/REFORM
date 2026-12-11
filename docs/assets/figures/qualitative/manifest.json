@@ -16,7 +16,8 @@
     "panel_width": 377,
     "divider_width": 14,
     "left": "MedCLIPSeg re-run",
-    "right": "REFORM"
+    "right": "REFORM",
+    "score_treatment": "The slide graphics omit the redundant vector Dice overlays. The native embedded image pixels beneath those overlays were restored from Figure 3 without touching the prediction or reference outlines. Scores are displayed below each slide in HTML and remain on the unmodified full plate."
   },
   "slides": [
     {
