@@ -8,6 +8,8 @@
   stroke-linejoin: round;
 }
 
+.method-figure figcaption { color: inherit; font: inherit; }
+
 .development-figure { margin-block: 1.45rem; }
 .development-figure img { width: 100%; }
 

@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/reform-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/research-20261211.css">
   <link rel="stylesheet" href="assets/katex-0.19.1/katex.min.css">
-  <link rel="stylesheet" href="assets/project-page.css?v=20261212">
+  <link rel="stylesheet" href="assets/project-page.css?v=20261212-2">
   <link rel="stylesheet" href="assets/paper-math.css">
   <link rel="stylesheet" href="assets/figure-viewer.css">
   <script src="assets/site.js" defer></script>
@@ -92,10 +92,10 @@
       <div class="reading-width">
         <h2 id="method-title">Method overview</h2>
         <p id="figure-1-caption">Figure 1: <strong>Overview of the REFORM framework.</strong> Given a medical image <span data-tex="I"><var>I</var></span> and its textual description <span data-tex="T_0"><var>T<sub>0</sub></var></span>, modality-specific image patches and adaptively selected prompts are processed by frozen medical VLMs. External trainable plug-ins operate on read-only VLM representations to generate patch-level segmentation probabilities <span data-tex="P_j"><var>P<sub>j</sub></var></span>, pixel-wise error estimates <span data-tex="\hat{E}_j"><var>Ê<sub>j</sub></var></span>, and text-derived presence scores <span data-tex="\pi_v"><var>π<sub>v</sub></var></span>. Regional predictions are fused through error-weighted, regularised inverse reconstruction and ensembled across four medical VLMs. A text-guided decision layer incorporating spatial and count constraints produces the final segmentation mask <span data-tex="M"><var>M</var></span>.</p>
-        <p id="figure-2-caption">Figure 2: <strong>REFORM segmentation plug-in.</strong> Intermediate visual tokens and textual representations from a frozen medical VLM are integrated through multi-level feature projection, bidirectional cross-modal attention, and feature-wise linear modulation (FiLM). The decoded features are combined with local pixel features, a text-derived spatial prior, and global image coordinates. Three prediction heads produce patch-level segmentation probabilities <span data-tex="P_j"><var>P<sub>j</sub></var></span>, pixel-wise error estimates <span data-tex="\hat{E}_j"><var>Ê<sub>j</sub></var></span>, and a text-derived presence score <span data-tex="\pi"><var>π</var></span>. The reliability head operates on detached features, while the presence head operates exclusively on the sentence embedding. All trainable components reside outside the frozen VLM.</p>
       </div>
-      <figure class="research-figure method-figure" id="plug-in-figure" aria-describedby="figure-2-caption">
+      <figure class="research-figure method-figure" id="plug-in-figure">
         <a class="plate-link" href="assets/figures/figure-02-plugin.webp" aria-label="Open Figure 2 at full size"><img src="assets/figures/figure-02-plugin.webp" width="1741" height="845" alt="The external plug-in projects and combines intermediate image and text tokens with attention and feature modulation. Its heads estimate patch probabilities, squared errors, and finding presence." loading="lazy"></a>
+        <figcaption id="figure-2-caption">Figure 2: <strong>REFORM segmentation plug-in.</strong> Intermediate visual tokens and textual representations from a frozen medical VLM are integrated through multi-level feature projection, bidirectional cross-modal attention, and feature-wise linear modulation (FiLM). The decoded features are combined with local pixel features, a text-derived spatial prior, and global image coordinates. Three prediction heads produce patch-level segmentation probabilities <span data-tex="P_j"><var>P<sub>j</sub></var></span>, pixel-wise error estimates <span data-tex="\hat{E}_j"><var>Ê<sub>j</sub></var></span>, and a text-derived presence score <span data-tex="\pi"><var>π</var></span>. The reliability head operates on detached features, while the presence head operates exclusively on the sentence embedding. All trainable components reside outside the frozen VLM.</figcaption>
       </figure>
       <details class="notation project-detail" id="architecture">
         <summary id="architecture-title">Architecture and equations</summary>
