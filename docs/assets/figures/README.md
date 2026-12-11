@@ -1,10 +1,10 @@
 # REFORM figure sources
 
-The web plates were adapted from the unpublished REFORM manuscript by Tahir Miri, Arhun Abdullazade, Gautam Machiraju, Sanmi Koyejo and Christoph Lippert. The manuscript attributes its original artwork under CC BY 4.0. Third-party benchmark images retain their own terms.
+The web plates were adapted from the REFORM preprint by Tahir Miri, Arhun Abdullazade, Gautam Machiraju, Sanmi Koyejo and Christoph Lippert. The manuscript attributes its original artwork under CC BY 4.0. Third-party benchmark images retain their own terms.
 
 | Figures | Source and web treatment |
 | --- | --- |
-| 1–2 | Manuscript pp. 4–5. The architecture labels and paths are retained. Schematic tiles replace the input-image insets. |
+| 1–2 | Manuscript pp. 4–5. Schematic tiles replace the input-image insets. On phones, the homepage shows a simplified fusion diagram and links to the full Figure 1 plate. |
 | 3 | Manuscript p. 10. The full plate shows the original reference and predicted contours, labels and scores over plain backgrounds. The separately displayed Kvasir-SEG pair retains the image and overlays, with acquisition text masked. |
 | 4–7 | Manuscript pp. 25–28. The original validation curves, ablations, capacity and timing plots are cropped to their figure boundaries, with the axes and legends retained. |
 | 8–9 | Manuscript pp. 34–35. The original benchmark comparison and development plots are cropped to their figure boundaries, with the axes and legends retained. |
