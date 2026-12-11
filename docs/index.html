@@ -46,10 +46,17 @@
   <main id="main" tabindex="-1">
     <section class="teaser" aria-label="Research overview">
       <figure class="frame">
-        <img src="assets/figures/figure-01-method.webp" width="1793" height="594" alt="The REFORM pipeline reads image and text features from a frozen vision–language encoder, predicts probability and error on overlapping patches, and reconstructs one map per encoder. The ensemble combines these maps before choosing the final mask." fetchpriority="high">
-        <figcaption class="reading-width">Figure 1. REFORM pipeline. The input-image insets are schematic. <a href="assets/figures/figure-01-method.webp">Open full-size figure</a>.</figcaption>
+        <a class="teaser-figure-link" href="assets/figures/figure-01-method.webp" aria-labelledby="pipeline-link" aria-describedby="pipeline-caption">
+          <picture>
+            <source media="(max-width: 36rem)" srcset="assets/reform-overview.svg" width="560" height="411">
+            <img src="assets/figures/figure-01-method.webp" width="1793" height="594" alt="Overlapping patch predictions from frozen vision–language model features are fused into a single relevance map per encoder." fetchpriority="high">
+          </picture>
+          <span class="teaser-figure-action" id="pipeline-link">Open Figure 1 at full size</span>
+        </a>
+        <figcaption class="reading-width" id="pipeline-caption">REFORM estimates foreground probability and error in overlapping patches. When learned reliability is enabled, higher estimated error reduces a prediction’s weight in fusion. The views are schematic.</figcaption>
       </figure>
       <p class="teaser-deck reading-width">REFORM turns a medical image and a sentence describing a finding into a segmentation mask. Its trainable components run outside the frozen vision–language encoders.</p>
+      <p class="section-links reading-width"><a href="#results">View results</a></p>
     </section>
 
     <section class="paper-section reading-width" id="takeaways" aria-labelledby="takeaways-title">
@@ -82,7 +89,7 @@
       </div>
       <figure class="research-figure method-figure">
         <img src="assets/figures/figure-02-plugin.webp" width="1741" height="845" alt="The external plug-in projects and combines intermediate image and text tokens with attention and feature modulation. Its heads estimate patch probabilities, squared errors, and finding presence." loading="lazy">
-        <figcaption>Figure 2. The external plug-in with a schematic input patch. The reliability head reads detached features, and the presence head reads the sentence embedding. <a href="assets/figures/figure-02-plugin.webp">Open full-size figure</a> · <a href="figures.html#architecture">Architecture and equations</a></figcaption>
+        <figcaption>Figure 2. The external plug-in with a schematic input patch. The reliability head reads detached features, and the presence head reads the sentence embedding. <a href="assets/figures/figure-02-plugin.webp">Open Figure 2 at full size</a> · <a href="figures.html#architecture">Architecture and equations</a></figcaption>
       </figure>
     </section>
 
@@ -124,7 +131,7 @@
     <section class="paper-section frame" id="results" aria-labelledby="results-title">
       <div class="reading-width">
         <h2 id="results-title">Results</h2>
-        <p>Dice measures mask overlap. The table gives each dataset equal weight within its group. The paired chart uses the MedCLIPSeg re-run on the same images.</p>
+        <p>Dice measures how closely a prediction overlaps the reference mask. It is 1 when both masks are empty and 0 when only one is empty. Each dataset has equal weight in the means below. The table uses published MedCLIPSeg scores, and the paired analysis uses a re-run on the same test images as REFORM.</p>
         <table class="data-table summary-table" aria-describedby="dice-note">
           <caption>Mean Dice (%) by test-set group</caption>
           <thead><tr><th scope="col">Model</th><th scope="col">10 targets</th><th scope="col">All 14 sets</th></tr></thead>
@@ -139,29 +146,32 @@
       </div>
       <figure class="research-figure results-plate">
         <img src="assets/figures/figure-08-benchmark-analysis.webp" width="1776" height="648" alt="Three benchmark panels show paired Dice differences by dataset, gains from patch fusion over one whole-image view, and ensemble Dice with and without count and location rules." loading="lazy">
-        <figcaption>Figure 8. Paired differences and ablations. The left panel compares REFORM with the MedCLIPSeg re-run. The other panels isolate patch fusion and text rules. <a href="assets/figures/figure-08-benchmark-analysis.webp">Open full-size figure</a>.</figcaption>
+        <figcaption>Figure 8. Paired differences and ablations. The left panel compares REFORM with the MedCLIPSeg re-run. The other panels isolate patch fusion and text rules. <a href="assets/figures/figure-08-benchmark-analysis.webp">Open Figure 8 at full size</a>.</figcaption>
       </figure>
       <figure class="research-figure paired-plot">
         <img src="assets/evidence/paired-dice-compact.svg" width="360" height="404" alt="REFORM minus the MedCLIPSeg re-run, with 90% confidence intervals. Ten target datasets +0.73 [−0.38, +1.97]. All test sets +0.44 [−0.39, +1.33]. Excluding CVC-300 −0.08 [−1.26, +1.22]. Excluding source overlaps +0.74 [−0.40, +1.90]." loading="lazy">
         <figcaption>Paired differences in Dice points. The sensitivity analyses omit CVC-300 or target images that duplicate or nearly duplicate source training or validation images. <a href="figures.html#benchmark-analysis">Full benchmark figure</a>.</figcaption>
       </figure>
       <div class="reading-width">
-        <p>Both paired intervals for the primary comparisons clear the post hoc −2-point non-inferiority margin and include zero. The intervals reflect test-image sampling with one training seed per method. After Holm correction across 14 tests, REFORM scored higher on four test sets and the MedCLIPSeg re-run scored higher on BUSUC.</p>
-        <p>In a matched Open-PMC-CLIP ablation, learned reliability gained 0.46 target Dice points over uniform reliability (95% paired interval 0.10–0.82).</p>
+        <p>The estimated mean difference against the MedCLIPSeg re-run was +0.73 Dice points across the 10 targets (90% confidence interval −0.38 to +1.97) and +0.44 across all 14 sets (−0.39 to +1.33). Both intervals clear the post hoc −2-point non-inferiority margin and span zero. They reflect test-image sampling with one training seed per method. Earlier results on these test sets informed some design choices.</p>
+        <p>In a matched Open-PMC-CLIP ablation, learned reliability gained 0.46 target Dice points over uniform reliability (95% paired interval 0.10–0.82). Turning off the ensemble’s count and location rules lowered mean Dice to 78.93% on targets and 81.66% across all sets, with prompts, the presence gate, and calibration retained.</p>
         <p class="section-links"><a href="assets/evidence/paired-dice.svg">Paired estimates and sensitivity analyses</a> · <a href="figures.html#training">Training analyses</a></p>
         <details class="result-note" id="limitations">
-          <summary>Evaluation scope and inference cost</summary>
+          <summary>Evaluation details and inference cost</summary>
           <ul>
             <li>Breast ultrasound and colonoscopy captions use clues derived from reference masks. Disabling the count and location rules leaves those captions, the presence gate, and calibration in place.</li>
             <li>54 of 60 CVC-300 test images are pixel-identical to CVC-ColonDB test images.</li>
-            <li>Earlier results informed some design choices, and the parser was developed with target-dataset training sentences in view.</li>
+            <li>The text parser was developed with target-dataset training sentences in view.</li>
+            <li>After Holm correction across 14 tests, REFORM scored higher on BUSBRA, CVC-300, BTMRI, and BRISC. The MedCLIPSeg re-run scored higher on BUSUC.</li>
             <li>On source validation, ensemble policies selected an average of 92–295 patch votes per image, depending on modality. The released predictor can encode additional crops before fusion. Wall-clock latency was unmeasured.</li>
           </ul>
         </details>
 
-        <div class="result-note" id="reproduce">
-          <p><strong>Reproduce the benchmark.</strong> Audit the committed per-image scores or rerun inference and training with the documented inputs. <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md">Reproduction guide</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/artifacts.md">Artifact checksums and archives</a></p>
-        </div>
+        <section class="result-note" id="reproduce" aria-labelledby="reproduce-title">
+          <h3 id="reproduce-title">Reproduce the benchmark</h3>
+          <p>Check the reported scores from the committed records or rerun evaluation with the released maps.</p>
+          <p class="section-links"><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#check-results-and-redraw-figures">Check results and redraw figures</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#evaluate-from-fused-maps">Evaluate from fused maps</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/artifacts.md">Archives and checksums</a></p>
+        </section>
       </div>
     </section>
 

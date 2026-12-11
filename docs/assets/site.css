@@ -73,8 +73,10 @@ figcaption, .note { color: var(--muted); font-size: .88rem; line-height: 1.55; }
 
 .teaser { padding-block: 1.15rem 1.4rem; background: #fcfaf9; border-block: 1px solid #eee6e3; text-align: center; }
 .teaser .frame { width: min(76rem, calc(100% - 2 * var(--gutter))); }
+.teaser-figure-link { display: block; }
 .teaser img { width: 100%; }
-.teaser figcaption { margin-top: .95rem; }
+.teaser-figure-action { display: inline-flex; align-items: center; min-height: 2.25rem; margin-top: .3rem; font-size: .88rem; font-weight: 620; text-decoration: underline; text-underline-offset: .19em; }
+.teaser-figure-link:hover .teaser-figure-action { text-decoration-thickness: .14em; }
 .teaser-deck { margin-top: 1.02rem; color: var(--ink); font-size: clamp(1rem, 1.47vw, 1.17rem); font-weight: 520; line-height: 1.58; }
 .paper-section { padding-block: clamp(2rem, 3.6vw, 3rem); }
 .paper-section h2 { text-align: center; }
