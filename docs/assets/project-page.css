@@ -1,3 +1,21 @@
+.resources .button { gap: .4rem; padding-inline: .72rem; }
+.resources svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.development-figure { margin-block: 1.45rem; }
+.development-figure img { width: 100%; }
+
+@media (max-width: 23rem) {
+  .resources { display: grid; grid-template-columns: repeat(2, minmax(6rem, max-content)); }
+  .resources .button { width: 100%; }
+}
+
 .project-detail {
   margin: 1.65rem auto 0;
   padding: 0;
@@ -126,4 +144,52 @@
   .qualitative-carousel .carousel-controls { grid-template-columns: 2.75rem 1fr 2.75rem; }
   .qualitative-carousel .carousel-pagination { grid-column: 1 / -1; grid-row: 2; }
   .qualitative-carousel .carousel-arrow.next { grid-column: 3; grid-row: 1; }
+}
+
+.paper-table { margin: 1.35rem auto 0; }
+.paper-table figcaption { margin-bottom: .8rem; }
+.manuscript-appendix { max-width: var(--measure); }
+.paper-table-hint { display: none; margin-bottom: .6rem; }
+
+.manuscript-table { border-collapse: separate; border-spacing: 0; }
+.manuscript-table-main { min-width: 60rem; }
+.manuscript-table-appendix { min-width: 36rem; }
+.manuscript-table th, .manuscript-table td { padding: .43rem .4rem; }
+.manuscript-table th:first-child { padding-inline: .55rem .85rem; }
+.manuscript-table :is(th, td):last-child { padding-inline-end: .55rem; }
+.manuscript-table thead th {
+  border-block-start: 1px solid var(--muted);
+  vertical-align: bottom;
+  line-height: 1.35;
+}
+
+.manuscript-table thead th:first-child,
+.manuscript-table th[scope="row"] {
+  position: sticky;
+  z-index: 1;
+  inset-inline-start: 0;
+  border-inline-end: 1px solid var(--rule);
+  background: var(--paper);
+  white-space: nowrap;
+}
+
+.manuscript-table .modality th {
+  background: var(--band);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.manuscript-table .modality span { position: sticky; inset-inline-start: .55rem; }
+.manuscript-table tbody:last-of-type tr:last-child > * { border-bottom: 0; }
+.manuscript-table tfoot th { font-weight: 560; }
+.manuscript-table tfoot tr:first-child > * { border-block-start: 1px solid var(--muted); }
+.manuscript-table tfoot tr:last-child > * { border-bottom-color: var(--muted); }
+.manuscript-table u { text-underline-offset: .17em; }
+
+@media (max-width: 65rem) {
+  .paper-table-hint-main { display: block; }
+}
+
+@media (max-width: 39rem) {
+  .paper-table-hint-appendix { display: block; }
 }

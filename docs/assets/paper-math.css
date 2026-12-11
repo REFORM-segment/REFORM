@@ -1,0 +1,33 @@
+.equation [data-display-tex] {
+  width: max-content;
+  min-width: 100%;
+}
+
+.equation [data-display-tex]:not(:has(.katex-display)) {
+  width: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.equation .katex-display {
+  margin-block: .25rem;
+  font-size: clamp(.9rem, 1.65vw, 1.075rem);
+}
+
+.equation .katex-html:has(> .katex-tag) {
+  padding-inline: 2.4em;
+}
+
+[data-tex] > .katex {
+  font-size: 1.08em;
+}
+
+@media (max-width: 30rem) {
+  .equation .katex-html:has(> .katex-tag) {
+    padding-inline: 0 1.7em;
+  }
+
+  .equation-compact .katex-display {
+    font-size: .83rem;
+  }
+}
