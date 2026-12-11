@@ -47,16 +47,14 @@
   <main id="main" tabindex="-1">
     <section class="teaser" aria-label="Research overview">
       <figure class="frame">
-        <a class="teaser-figure-link" href="assets/figures/figure-01-method.webp" aria-labelledby="pipeline-link" aria-describedby="pipeline-caption">
+        <a class="teaser-figure-link" href="assets/figures/figure-01-method.webp" aria-labelledby="pipeline-link">
           <picture>
             <source media="(max-width: 40rem)" srcset="assets/reform-overview.svg" width="560" height="411">
             <img src="assets/figures/figure-01-method.webp" width="1793" height="594" alt="Overlapping patch predictions from frozen vision–language model features are fused into a single relevance map per encoder." fetchpriority="high">
           </picture>
           <span class="teaser-figure-action" id="pipeline-link">Open Figure 1 at full size</span>
         </a>
-        <figcaption class="reading-width" id="pipeline-caption">REFORM estimates foreground probability and error in overlapping patches. When learned reliability is enabled, higher estimated error reduces a prediction’s weight in fusion. The views are schematic.</figcaption>
       </figure>
-      <p class="teaser-deck reading-width">REFORM turns a medical image and a sentence describing a finding into a segmentation mask. Its trainable components run outside the frozen vision–language encoders.</p>
       <nav class="reading-width section-index" aria-label="On this page">
         <a href="#method">Method</a>
         <a href="#benchmark-setup">Datasets</a>
@@ -66,22 +64,9 @@
       </nav>
     </section>
 
-    <section class="paper-section reading-width" id="takeaways" aria-labelledby="takeaways-title">
-      <h2 id="takeaways-title">Key takeaways</h2>
-      <ul class="takeaways">
-        <li>One external plug-in design reads intermediate image and text features from four pretrained medical vision–language models (VLMs).</li>
-        <li>Edge-aware reconstruction joins overlapping patch predictions. In four development comparisons, it gained 2.65–5.73 target Dice points over one whole-image view.</li>
-        <li>The final ensemble reached 79.74% mean Dice on 10 target datasets and 82.33% across all 14 test sets.</li>
-        <li>Both paired 90% confidence intervals against the MedCLIPSeg re-run cleared the post hoc −2-point non-inferiority margin and included zero.</li>
-      </ul>
-    </section>
-
-    <section class="paper-section" id="abstract" aria-labelledby="abstract-title">
-      <div class="reading-width">
-        <h2 id="abstract-title">Abstract</h2>
-        <p>REFORM segments a finding described in text while keeping medical vision–language encoder weights frozen. An external plug-in reads intermediate image and text features and estimates the foreground probability and squared error at each patch pixel. At inference, a policy selected on source validation data chooses overlapping crops. A regularised reconstruction combines their regional predictions into one relevance map per encoder. The final ensemble averages the maps and presence scores of four VLMs before applying a text-guided mask decision.</p>
-        <p>In a single-source benchmark spanning breast ultrasound, colonoscopy, brain MRI, and dermoscopy, REFORM reached 79.74% mean Dice across 10 target datasets and 82.33% across all 14 test sets. On the same images, the paired differences against a MedCLIPSeg re-run were +0.73 and +0.44 Dice points, respectively. The 90% confidence intervals included zero and cleared the post hoc −2-point margin.</p>
-      </div>
+    <section class="paper-section reading-width" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>The growing adoption of internally hosted large language models (LLMs) and vision–language models (VLMs) by healthcare institutions points towards a future in which institutionally maintained foundation models become standard clinical AI infrastructure. In this setting, to preserve data privacy, operational stability, and the integrity of validated clinical workflows, any downstream application must be able to extend existing models without fine-tuning, retraining, or modification. However, existing medical image segmentation methods rely predominantly on backbone fine-tuning or internal adaptation, limiting their applicability under such constraints. We introduce REFORM, a read-only segmentation framework that operates exclusively outside pretrained medical VLMs. A lightweight trainable plug-in transforms frozen visual and textual representations into regional segmentation predictions and pixel-wise error estimates. At inference, overlapping image regions are encoded, and their predictions are fused into a global segmentation map through reliability-weighted, regularised inverse reconstruction. Modality-specific patch selection and adaptive textual guidance incorporating semantic and spatial information further refine the segmentation. Evaluated under a single-source domain generalisation protocol spanning four medical imaging modalities and 14 datasets, our four-VLM ensemble achieves mean Dice scores of 79.74% across ten target datasets and 82.33% across all datasets, non-inferior within 2 Dice points, in a paired comparison on the same test images, to the state-of-the-art MedCLIPSeg (CVPR 2026), which relies on internal backbone adaptation and achieves 79.02% and 81.90%, respectively. These results demonstrate the effectiveness of reliability-weighted multi-patch reconstruction for achieving competitive text-guided medical image segmentation without learned internal modifications to pretrained VLM backbones.</p>
     </section>
 
     <section class="paper-section frame" id="method" aria-labelledby="method-title">
@@ -89,15 +74,15 @@
         <h2 id="method-title">Method overview</h2>
         <p>REFORM needs intermediate image and text features from the frozen encoder. It trains a separate plug-in for each encoder and source dataset, then chooses patch and fusion settings on source validation images.</p>
         <ol class="method-steps">
-          <li><strong>Choose the prompt and patches.</strong> The frozen text encoder scores whether the original or source-style rewrite is closer to the source training sentences. A per-encoder policy selects from grid, random and superpixel-derived crops.</li>
+          <li><strong>Choose the prompt and patches.</strong> The rewrite is used only if the VLM’s own text encoder finds it closer to the source training sentences than the original. A policy for each VLM and source dataset selects from grid, random and superpixel-derived crops.</li>
           <li><strong>Predict on each patch.</strong> The external plug-in combines tapped image features with text tokens. Separate heads estimate foreground probability, squared error and finding presence.</li>
-          <li><strong>Reconstruct one map per encoder.</strong> The solver reconciles overlapping predictions while preserving image edges. With learned reliability enabled, larger estimated errors reduce a patch pixel’s weight.</li>
-          <li><strong>Combine maps and choose a mask.</strong> The final ensemble averages maps and presence scores from BiomedCLIP, Open-PMC-CLIP, UniMed-CLIP, and PubMedCLIP. It uses a presence gate, an expected-Dice threshold, and selected text rules.</li>
+          <li><strong>Reconstruct one map per encoder.</strong> Regularised inverse reconstruction combines overlapping predictions with an edge-aware term. When the policy uses learned reliability, larger estimated errors reduce a patch pixel’s weight.</li>
+          <li><strong>Combine maps and choose a mask.</strong> The final model averages the relevance maps and presence scores from BiomedCLIP, Open-PMC-CLIP, UniMed-CLIP, and PubMedCLIP with equal weights. The decision layer is re-derived on the ensemble’s validation maps.</li>
         </ol>
       </div>
       <figure class="research-figure method-figure">
         <a class="plate-link" href="assets/figures/figure-02-plugin.webp" aria-label="Open Figure 2 at full size"><img src="assets/figures/figure-02-plugin.webp" width="1741" height="845" alt="The external plug-in projects and combines intermediate image and text tokens with attention and feature modulation. Its heads estimate patch probabilities, squared errors, and finding presence." loading="lazy"></a>
-        <figcaption>Figure 2. The reliability head reads detached features, and the presence head reads the sentence embedding. <a href="figures.html#architecture">Architecture and equations</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/method.md">Implementation notes</a></figcaption>
+        <figcaption>Figure 2. REFORM segmentation plug-in. The reliability head operates on detached features, while the presence head operates exclusively on the sentence embedding. The input inset is schematic. <a href="figures.html#architecture">Architecture and equations</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/method.md">Implementation notes</a></figcaption>
       </figure>
     </section>
 
@@ -129,7 +114,7 @@
     <section class="paper-section paper-band" id="example" aria-labelledby="example-title">
       <div class="reading-width">
         <h2 id="example-title">Qualitative examples</h2>
-        <p>On the Kvasir-SEG image below, REFORM recovered more of the outlined region than the MedCLIPSeg re-run. This was REFORM’s largest Dice gain among the 100 Kvasir-SEG source-test images. Across the full split, mean Dice was 89.75% for REFORM and 90.14% for the re-run.</p>
+        <p>Figure 3 selects the image with the largest Dice gain over the MedCLIPSeg re-run for each represented test set. The pair below is the Kvasir-SEG source-test example. For all 100 images in that split, Table 1 reports mean Dice of 89.75% for REFORM and 90.15% for the published MedCLIPSeg result.</p>
       </div>
       <figure class="case-study">
         <div class="comparison-pair" role="group" aria-label="Kvasir-SEG source-test comparison">
@@ -143,7 +128,7 @@
     <section class="paper-section frame" id="results" aria-labelledby="results-title">
       <div class="reading-width">
         <h2 id="results-title">Results</h2>
-        <p>Dice measures how closely a prediction overlaps the reference mask. It is 1 when both masks are empty and 0 when only one is empty. Each dataset has equal weight in the means below. The paired analysis compares the four-encoder REFORM ensemble with a MedCLIPSeg re-run that inserts adapters inside a single frozen UniMed-CLIP encoder.</p>
+        <p>Following MedCLIPSeg, per-image Dice is 1 when both masks are empty and 0 when only one is empty. Dice is averaged within each dataset, and each dataset has equal weight in the means below. The paired analysis uses a re-run of MedCLIPSeg’s official code and public checkpoints on the same test images. MedCLIPSeg inserts adapters into its frozen UniMed-CLIP encoder.</p>
         <table class="data-table summary-table" aria-describedby="dice-note">
           <caption>Mean Dice (%) by test-set group</caption>
           <thead><tr><th scope="col">Model</th><th scope="col">10 targets</th><th scope="col">All 14 sets</th></tr></thead>
@@ -163,15 +148,15 @@
       </div>
       <figure class="research-figure results-plate">
         <a class="plate-link" href="assets/figures/figure-08-benchmark-analysis.webp" aria-label="Open Figure 8 at full size"><img src="assets/figures/figure-08-benchmark-analysis.webp" width="1776" height="648" alt="Three benchmark panels show paired Dice differences by dataset, gains from patch fusion over one whole-image view, and ensemble Dice with and without count and location rules." loading="lazy"></a>
-        <figcaption>Figure 8. Paired differences and ablations. The left panel compares REFORM with the MedCLIPSeg re-run. The other panels isolate patch fusion and text rules. <a href="figures.html#paired-results">Paired estimates and sensitivity checks</a></figcaption>
+        <figcaption>Figure 8. Paired differences with the MedCLIPSeg re-run, gains from multi-patch fusion on two-block development plug-ins, and ensemble results with and without count and location rules. Both ensemble variants retain calibration. <a href="figures.html#paired-results">Paired estimates and sensitivity checks</a></figcaption>
       </figure>
       <figure class="research-figure paired-plot">
         <img src="assets/evidence/paired-dice-compact.svg" width="360" height="404" alt="REFORM minus the MedCLIPSeg re-run, with 90% confidence intervals. Ten target datasets +0.73 [−0.38, +1.97]. All test sets +0.44 [−0.39, +1.33]. Excluding CVC-300 −0.08 [−1.26, +1.22]. Excluding source overlaps +0.74 [−0.40, +1.90]." loading="lazy">
-        <figcaption>Paired differences in Dice points. The sensitivity analyses omit CVC-300 or target images that duplicate or nearly duplicate source training or validation images. <a href="figures.html#benchmark-analysis">Full benchmark figure</a>.</figcaption>
+        <figcaption>Paired differences in Dice points. The sensitivity analyses omit CVC-300 or exclude test images that are exact or near copies of source training or validation images. <a href="figures.html#benchmark-analysis">Full benchmark figure</a>.</figcaption>
       </figure>
       <div class="reading-width">
-        <p>The estimated mean difference against the MedCLIPSeg re-run was +0.73 Dice points across the 10 targets (90% confidence interval −0.38 to +1.97) and +0.44 across all 14 sets (−0.39 to +1.33). Both intervals clear the post hoc −2-point non-inferiority margin and span zero. They reflect test-image sampling with one training seed per method. Earlier results on these test sets informed some design choices.</p>
-        <h3 class="results-subhead">What contributed to the result</h3>
+        <p>The estimated mean difference against the MedCLIPSeg re-run was +0.73 Dice points across the 10 targets (90% confidence interval −0.38 to +1.97) and +0.44 across all 14 sets (−0.39 to +1.33). Both intervals lie above the post hoc −2-point non-inferiority margin and include zero. They reflect test-image sampling with one training seed per method. Earlier results on these test sets informed some design choices. The non-inferiority finding concerns this benchmark.</p>
+        <h3 class="results-subhead">Component ablations</h3>
         <p>Multi-patch reconstruction improved target Dice by 2.65–5.73 points across four matched development comparisons. In Open-PMC-CLIP, modality-specific augmentation added 2.52 points (95% paired interval 1.43–3.62) and learned reliability added 0.46 (0.10–0.82). The final ensemble gained 1.17 points over its strongest single plug-in (0.34–2.04).</p>
         <ul class="section-links link-list">
           <li><a href="figures.html#component-ablations">Full component ablations</a></li>
@@ -185,7 +170,7 @@
             <li>54 of 60 CVC-300 test images are pixel-identical to CVC-ColonDB test images.</li>
             <li>The text parser was developed with target-dataset training sentences in view.</li>
             <li>After Holm correction across 14 tests, REFORM scored higher on BUSBRA, CVC-300, BTMRI, and BRISC. The MedCLIPSeg re-run scored higher on BUSUC.</li>
-            <li>On source validation, ensemble policies selected an average of 92–295 patch votes per image, depending on modality. The released predictor can encode additional crops before fusion. Wall-clock latency was unmeasured.</li>
+            <li>On source validation, the ensemble encodes about 92 patches per image for breast ultrasound, 156 for colonoscopy, 295 for brain MRI and 203 for dermoscopy, plus one fusion solve per member. Wall-clock time per image was unmeasured.</li>
           </ul>
         </details>
 

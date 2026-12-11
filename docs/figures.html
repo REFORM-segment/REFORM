@@ -79,12 +79,12 @@
           </tfoot>
         </table>
       </div>
-      <p class="dataset-sources note">Each plug-in column reports REFORM with one encoder. The published baseline is from <a href="https://arxiv.org/abs/2602.20423">Koleilat et al.</a> The paired analysis below uses the REFORM authors’ re-run of the official MedCLIPSeg implementation.</p>
+      <p class="dataset-sources note">Each plug-in column reports REFORM with one encoder. The ensemble’s 95% interval across the 10 targets is 78.09–81.30%. The published baseline is from <a href="https://arxiv.org/abs/2602.20423">Koleilat et al.</a> The paired analysis below uses the REFORM authors’ re-run of the official MedCLIPSeg code and checkpoints.</p>
       <p class="note">The test sets include 13 empty reference masks in BUSI, 405 in BTMRI and 140 in BRISC. See <a href="#datasets">Table 4</a> for split sizes and image dimensions.</p>
 
       <details class="notation result-note" id="published-baselines">
         <summary>All published baselines (paper Table 1)</summary>
-        <p class="note" id="baseline-table-note">Scroll across the table to compare all 11 published methods from MedCLIPSeg’s benchmark with REFORM. An asterisk marks a source test split. The best-plug-in column selects the highest-scoring REFORM plug-in separately for each dataset using its test results.</p>
+        <p class="note" id="baseline-table-note">Scroll across the table to compare all 11 published methods from MedCLIPSeg’s benchmark with REFORM. The published CLIP-based methods use UniMed-CLIP. An asterisk marks a source test split. The best-plug-in column selects the highest-scoring REFORM plug-in separately for each dataset using its test results.</p>
         <div class="table-region" role="region" aria-label="All published benchmark comparisons" aria-describedby="baseline-table-note" tabindex="0">
           <table class="data-table full-scores full-baselines">
             <caption><span>Mean Dice (%) for the complete comparison</span></caption>
@@ -126,13 +126,13 @@
       <div class="figure-grid results-figures" id="benchmark-analysis">
         <figure class="figure-wide">
           <a href="assets/figures/figure-08-benchmark-analysis.webp" aria-label="Open Figure 8 at full size"><img src="assets/figures/figure-08-benchmark-analysis.webp" width="1776" height="648" alt="Three plots show paired Dice differences by dataset, gains from patch fusion compared with a whole-image view by modality, and ensemble Dice with and without count and location rules." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
-          <figcaption><strong>Figure 8. Paired results and ablations.</strong> The left panel uses the REFORM authors’ re-run of MedCLIPSeg and shows 90% and 95% intervals for the means. The centre panel compares two-block development plug-ins with and without multi-patch fusion. The right panel compares the final ensemble with and without count and location rules, retaining calibration.</figcaption>
+          <figcaption><strong>Figure 8. Paired results and ablations.</strong> The left panel compares REFORM with the MedCLIPSeg re-run. Filled test-set markers survive Holm correction, and the aggregate estimates show both 90% and 95% intervals. The centre panel compares multi-patch fusion with a whole-image view using matched two-block development plug-ins. The right panel keeps calibration in both REFORM variants and uses published MedCLIPSeg scores as the reference.</figcaption>
         </figure>
       </div>
 
       <section class="appendix-subsection" id="paired-results" aria-labelledby="paired-results-title">
         <h3 id="paired-results-title">Paired differences and sensitivity analyses</h3>
-        <p>The REFORM ensemble and the MedCLIPSeg re-run are paired on the same images. The intervals resample images within each dataset, using 2,000 shared bootstrap draws. The 90% intervals clear the post hoc −2-point non-inferiority margin and span zero.</p>
+        <p>The REFORM ensemble and the MedCLIPSeg re-run are paired on the same images. The re-run is within 0.07 Dice points of the published score on every test set. The intervals use 2,000 shared bootstrap draws of images within datasets. Each method used one training seed. The 90% intervals clear the post hoc −2-point non-inferiority margin and span zero.</p>
         <div class="table-region" role="region" aria-label="Paired Dice differences and intervals" tabindex="0">
           <table class="data-table">
             <caption>REFORM minus the MedCLIPSeg re-run (Dice points)</caption>
@@ -145,7 +145,7 @@
             </tbody>
           </table>
         </div>
-        <p class="dataset-sources note">The last comparison excludes exact and near copies. When datasets are the sampling unit, the manuscript’s separate analysis gives a wider 95% interval of [−2.0, +3.5] Dice points on the 10 targets. See the <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/evaluation-and-statistics.md">evaluation and sensitivity methods</a>.</p>
+        <p class="dataset-sources note">The last row excludes exact and near copies. The 95% limits in the table come from the repository’s paired analysis. In the preprint’s separate analysis with datasets as the sampling unit, the 95% interval widens to [−2.0, +3.5] Dice points on the 10 targets. See the <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/evaluation-and-statistics.md">evaluation and sensitivity methods</a>.</p>
 
         <details class="notation result-note" id="same-encoder">
           <summary>Comparison on shared encoders</summary>
@@ -175,7 +175,7 @@
                 <tr><th scope="row">VLM weights</th><td>The backbone is frozen. The adapters, mask head and upsampling layers are trained.</td><td>The backbone is frozen. Its weight fingerprint is identical before and after each training run.</td></tr>
                 <tr><th scope="row">VLM computation</th><td>Adapters before blocks 1–10 in both towers add residual updates to the input tokens. Gradients pass through the frozen blocks.</td><td>The plug-in reads patch tokens after blocks 4, 8 and 12 and the text tower’s outputs. Gradients stop at those features. Position embeddings are interpolated to the encoder input size.</td></tr>
                 <tr><th scope="row">Image–text interaction</th><td>Bidirectional cross-attention inside the encoder at ten depths, with 256-dimensional probabilistic keys and values whose means and variances are learned.</td><td>Two or four external fusion blocks with self-attention and bidirectional cross-attention at width 256, plus feature-wise modulation and a text spatial prior.</td></tr>
-                <tr><th scope="row">Mask decoder</th><td>Two transposed-convolution blocks upsample final patch tokens. A dot product with a text-derived vector gives the mask scores.</td><td>A convolutional decoder uses a pixel stem, spatial-prior and coordinate channels. It feeds mask, auxiliary, presence and reliability heads.</td></tr>
+                <tr><th scope="row">Mask decoder</th><td>Two transposed-convolution blocks upsample final patch tokens. A dot product with a text-derived vector gives the mask scores.</td><td>A convolutional decoder uses a pixel stem, spatial prior and coordinate channels. The plug-in also has auxiliary and reliability heads. The presence head reads only the sentence embedding.</td></tr>
                 <tr><th scope="row">Uncertainty</th><td>Probabilistic attention, 30 stochastic passes and an entropy map.</td><td>The reliability head predicts pixel-wise squared error. Learned reliability can use it to weight patch contributions during fusion.</td></tr>
                 <tr><th scope="row">Empty images</th><td>Thresholds the mean probability at 0.5.</td><td>A presence score below 0.5 produces an empty mask.</td></tr>
                 <tr><th scope="row">Test-time inference</th><td>Thirty stochastic passes on the whole image.</td><td>Modality-specific policies select about 12–102 patches per VLM. REFORM reconstructs one map per encoder, ensembles four maps and applies the text-guided decision layer.</td></tr>
@@ -215,14 +215,14 @@
               <tr><th scope="row">Best validation checkpoint</th><td>Last training epoch, three VLMs</td><td>+0.50 to +1.43</td></tr>
               <tr><th scope="row">Clue dropout in training</th><td>Open-PMC-CLIP without clue dropout</td><td>+0.54 [−0.13, +1.24]</td></tr>
               <tr><th scope="row">Learned reliability</th><td>Uniform reliability on the same Open-PMC-CLIP patches</td><td>+0.46 [+0.10, +0.82]</td></tr>
-              <tr><th scope="row">Expected-Dice threshold</th><td>Fixed 0.5 threshold, three VLMs</td><td>+0.57 to +1.87 on all 14 sets</td></tr>
+              <tr><th scope="row">Expected-Dice threshold</th><td>Fixed 0.5 threshold, three VLMs</td><td>+0.57 to +1.87 for the 14-set mean</td></tr>
               <tr><th scope="row">Calibration</th><td>With and without calibration, four VLMs</td><td>−0.06 to +0.70</td></tr>
             </tbody>
             <tbody>
               <tr class="modality"><th scope="rowgroup" colspan="3">Alternatives evaluated during development</th></tr>
               <tr><th scope="row">Learned threshold</th><td>Expected-Dice threshold</td><td>No gain, lower Dice on held-out sources</td></tr>
               <tr><th scope="row">Size rule and patch weighting</th><td>Source validation and policy search</td><td>Size rule retained only for UniMed-CLIP. Size-word weighting selected in 3 of 28 searches.</td></tr>
-              <tr><th scope="row">Always rewrite the prompt</th><td>Per-image prompt handling</td><td>Lower Dice for UniMed-CLIP and PubMedCLIP</td></tr>
+              <tr><th scope="row">Always rewrite the prompt</th><td>Per-image prompt choice</td><td>Lower Dice for UniMed-CLIP and PubMedCLIP</td></tr>
               <tr><th scope="row">Larger plug-ins</th><td>Standard plug-in, four VLMs</td><td>−1.47 to +1.40</td></tr>
               <tr><th scope="row">Deeper fusion</th><td>Fusion depth on source validation</td><td>At most 0.6 points on source validation</td></tr>
               <tr><th scope="row">Denser MRI budgets</th><td>Alternative patch budgets for two VLMs</td><td>At most 0.01 points of change</td></tr>
@@ -274,9 +274,10 @@
           <tfoot><tr class="featured"><th scope="row" colspan="2">Total</th><td>3,648</td><td>558</td><td>—</td><td>—</td></tr></tfoot>
         </table>
       </div>
+      <p class="dataset-sources note">The median sizes shown are the preprint’s values. For BUSBRA, BUID, UDIAT and BTMRI, the preprint used samples of 30 training images. The repository’s check uses all training images and reports <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#values-of-the-paper-that-are-not-regenerated">different medians for those four datasets</a>.</p>
       <div class="appendix-subsection" id="prompt-statistics">
         <h3>Prompt clues and overlap</h3>
-        <p>Breast ultrasound and colonoscopy captions include clues computed from reference masks. The table uses the paper’s keyword counts on training sentences. The released parser uses a broader vocabulary for some categories, and its reproducibility notes record where the counts differ.</p>
+        <p>Breast ultrasound and colonoscopy captions include clues computed from reference masks. The table reports the paper’s keyword counts on training sentences from both source and target datasets, using those sentences alone. The released parser uses a broader vocabulary for some categories. The reproducibility notes record where the counts differ.</p>
         <div class="table-region" role="region" aria-label="Training prompt clue frequencies" aria-describedby="dataset-scroll-hint" tabindex="0">
           <table class="data-table compact-table">
             <caption>Table 5. Training sentences with each clue (%)</caption>
@@ -293,7 +294,7 @@
             </tbody>
           </table>
         </div>
-        <p>54 of the 60 CVC-300 test images are pixel-identical to CVC-ColonDB images. The paired results include sensitivity checks for this overlap and for exact or near copies of source training and validation images.</p>
+        <p>54 of the 60 CVC-300 test images are pixel-identical to CVC-ColonDB test images. The paired results include sensitivity checks for this overlap and for exact or near copies of source training and validation images.</p>
         <p class="section-links"><a href="#paired-results">Sensitivity checks</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/data.md">Sources and dataset terms</a> · <a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/reproducibility.md#values-of-the-paper-that-are-not-regenerated">Prompt count notes</a></p>
       </div>
     </section>
@@ -301,7 +302,7 @@
     <section class="frame section" id="qualitative" aria-labelledby="qualitative-title">
       <div class="section-head">
         <h2 id="qualitative-title">Qualitative comparisons</h2>
-        <p>Figure 3 highlights eligible cases with large Dice gains over the MedCLIPSeg re-run. The selection requires a nonempty reference mask. Across all 3,648 test images, REFORM scored higher on 1,852, lower on 1,197 and tied on 599.</p>
+        <p>Figure 3 selects the largest Dice gains over the MedCLIPSeg re-run within each eligible test set. The selection script uses cases with a nonempty reference mask. Across all 3,648 test images, REFORM scored higher on 1,852, lower on 1,197 and tied on 599.</p>
       </div>
       <div class="figure-grid">
         <figure class="figure-wide">
@@ -321,11 +322,11 @@
       <div class="figure-grid">
         <figure class="figure-wide">
           <a href="assets/figures/figure-01-method.webp" aria-label="Open Figure 1 at full size"><img src="assets/figures/figure-01-method.webp" width="1793" height="594" alt="Full REFORM pipeline from image and prompt through modality-specific patches, frozen VLM and external plug-in, fusion, four-model ensemble and mask selection." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
-          <figcaption><strong>Figure 1. REFORM pipeline.</strong> Per-image prompt selection and modality-specific patches feed the frozen model. Per-patch predictions are reconstructed and ensembled before the mask decision. The image inputs are shown schematically.</figcaption>
+          <figcaption><strong>Figure 1. REFORM pipeline.</strong> Frozen medical VLMs process modality-specific patches and adaptively selected prompts. External plug-ins produce patch probabilities, pixel-wise error estimates and text-derived presence scores. Inverse reconstruction fuses the patch predictions for each VLM. The ensemble averages the four relevance maps and presence scores before the text-guided mask decision. Schematic tiles replace the manuscript’s input-image insets.</figcaption>
         </figure>
         <figure class="figure-wide">
           <a href="assets/figures/figure-02-plugin.webp" aria-label="Open Figure 2 at full size"><img src="assets/figures/figure-02-plugin.webp" width="1741" height="845" alt="Plug-in showing token projections, bidirectional attention, feature modulation, pixel features and heads for probability, error and presence." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
-          <figcaption><strong>Figure 2. External plug-in.</strong> The reliability head reads detached features. The presence head reads the sentence embedding. All trainable components are outside the encoder. The input patch is shown schematically.</figcaption>
+          <figcaption><strong>Figure 2. External plug-in.</strong> Multi-level projection, bidirectional cross-attention and feature-wise modulation integrate the frozen VLM features. The decoded features are combined with local pixel features, a text-derived spatial prior and original-image coordinates. The reliability head reads detached features. The presence head reads only the sentence embedding. All trainable components sit outside the frozen VLM. A schematic tile replaces the manuscript’s input-patch inset.</figcaption>
         </figure>
       </div>
       <div class="equations">
@@ -334,7 +335,7 @@
           <div class="equation">
             <div class="equation-line"><math display="block"><mrow><msub><mi>ω</mi><mi>j</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo><mo>∝</mo><msub><mi>ϖ</mi><mi>j</mi></msub><msub><mi>θ</mi><mi>j</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo><mfrac><mi>τ</mi><mrow><mi>τ</mi><mo>+</mo><msub><mover accent="true"><mi>E</mi><mo>^</mo></mover><mi>j</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo></mrow></mfrac></mrow></math></div>
           </div>
-          <p>At cell <var>p</var> in patch <var>j</var>, <var>ϖ<sub>j</sub></var> is the patch prior and <var>θ<sub>j</sub></var> tapers interior patch borders. The learned reliability term uses predicted squared error and the median positive error <var>τ</var> from the selected patches. Policies with uniform reliability set this term to one. The final weights are normalised to mean one.</p>
+          <p>At cell <var>p</var> in patch <var>j</var>, <var>ϖ<sub>j</sub></var> is the patch prior and <var>θ<sub>j</sub></var> tapers interior patch borders. The manuscript defines <var>τ</var> as the image’s median predicted error. The released code takes the median of predicted squared errors above 10<sup>−8</sup> across the selected patch votes, with a fallback of 1. Uniform-reliability policies set the reliability factor to 1. The weights are normalised to mean one over all patch votes.</p>
         </div>
         <div>
           <h3>Inverse reconstruction (Eq. 2)</h3>
@@ -351,7 +352,7 @@
           <div class="equation">
             <div class="equation-line"><math display="block"><mrow><msup><mi>k</mi><mo>∗</mo></msup><mo>=</mo><munder><mrow><mi mathvariant="normal">arg max</mi></mrow><mi>k</mi></munder><mfrac><mrow><mn>2</mn><munder><mo>∑</mo><mrow><mi>i</mi><mo>≤</mo><mi>k</mi></mrow></munder><msub><mi>q</mi><mi>i</mi></msub></mrow><mrow><mi>k</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
           </div>
-          <p>A presence score below 0.5 returns an empty mask. Otherwise, the decision layer ranks probabilities <var>q<sub>i</sub></var> on a copy of the map with a long side of at most 256 pixels. It finds the rank <var>k</var> that maximises the ratio-of-expectations approximation to Dice and keeps original-resolution pixels whose probabilities are at least the probability at that rank. An optional count rule keeps the named number of connected components with the greatest summed probability, when that many are present.</p>
+          <p>A text-derived presence score below 0.5 returns an empty mask. The manuscript’s expected-Dice criterion ranks probabilities <var>q<sub>i</sub></var> and chooses the rank <var>k</var> that maximises the ratio-of-expectations approximation above. The released code searches on a copy with a long side of at most 256 pixels, then keeps original-resolution pixels whose probabilities are at least the selected cutoff. If the size rule is enabled and the named size has a source-derived area range, the search uses that range or the nearest candidate. The count rule keeps up to the number of findings named in the prompt, taking the connected components with the greatest summed probability.</p>
         </div>
         <details class="notation" id="plugin-equations">
           <summary>Plug-in equations and training loss</summary>
@@ -367,7 +368,7 @@
                 <mover accent="true"><mi>e</mi><mo>^</mo></mover><mo>=</mo><mi>GELU</mi><mo>(</mo><msub><mi>W</mi><mi>e</mi></msub><mi>LN</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>)</mo></mrow></math>
             </div>
           </div>
-          <p>The plug-in projects patch tokens <var>F<sub>j</sub><sup>(ℓ)</sup></var> from image encoder blocks 4, 8 and 12, and uses group normalisation (GN) after summing the projections. Linear maps project the text token states <var>t</var> and the frozen sentence embedding <var>e</var>. LN denotes layer normalisation.</p>
+          <p>The plug-in projects frozen patch tokens <var>F<sub>j</sub><sup>(ℓ)</sup></var> from image encoder blocks 4, 8 and 12 with 1 × 1 convolutions, then sums the projections and applies group normalisation (GN). It projects the text token states <var>t</var> linearly and applies layer normalisation (LN), a linear projection and GELU to the frozen sentence embedding <var>e</var>.</p>
           <div class="equation" role="group" aria-label="Fusion block updates in execution order">
             <div class="equation-line">
               <math display="block"><mrow><msub><mi>F</mi><mi>j</mi></msub><mo>←</mo><msub><mi>F</mi><mi>j</mi></msub><mo>+</mo><mi>SA</mi>
@@ -401,7 +402,7 @@
                 <msub><mi>ρ</mi><mi>j</mi></msub><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>κ</mi><mi>Π</mi><mo>(</mo><msub><mi>c</mi><mi>j</mi></msub><mo>(</mo><mi>u</mi><mo>)</mo><mo>)</mo></mrow></math>
             </div>
           </div>
-          <p>Feature-wise linear modulation (FiLM) applies a channel scale and offset from the sentence. The spatial prior samples the learned 16 × 16 map <var>Π</var> at the original-image coordinates <var>c<sub>j</sub>(u)</var> of decoder pixel <var>u</var>.</p>
+          <p>Feature-wise linear modulation (FiLM) applies a channel scale and offset from the sentence. The spatial prior bilinearly samples the learned 16 × 16 map <var>Π</var> at the original-image coordinates <var>c<sub>j</sub>(u)</var> of decoder pixel <var>u</var>.</p>
           <h3>Segmentation, error and presence heads</h3>
           <div class="equation" role="group" aria-label="Segmentation, squared error and text-only presence outputs">
             <div class="equation-line">
@@ -416,7 +417,7 @@
               <math display="block"><mrow><mi>π</mi><mo>=</mo><mi>σ</mi><mo>(</mo><mi>MLP</mi><mo>(</mo><mi>LN</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>)</mo><mo>)</mo></mrow></math>
             </div>
           </div>
-          <p>The patch features <var>z<sub>j</sub></var> combine decoder and local pixel features, the spatial prior, and original-image coordinates. <var>U</var> bilinearly upsamples logits to patch size before the sigmoid <var>σ</var>. The stop-gradient operator <var>sg</var> detaches the error head’s input. The presence head estimates whether the finding is present from the frozen sentence embedding alone.</p>
+          <p>The patch features <var>z<sub>j</sub></var> concatenate decoder output, local pixel features, the spatial prior and original-image coordinates. The equations show the released implementation, where <var>U</var> bilinearly upsamples logits to patch size before the sigmoid <var>σ</var>. The stop-gradient operator <var>sg</var> detaches the error head’s input. The presence head estimates whether the finding is present in the image from the frozen sentence embedding alone.</p>
           <h3>Training objective</h3>
           <div class="equation" role="group" aria-label="Training loss with auxiliary segmentation, presence and reliability">
             <div class="equation-line">
@@ -432,7 +433,7 @@
                 <msub><mi>P</mi><mi>j</mi></msub><mo>)</mo><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
             </div>
           </div>
-          <p>The main and auxiliary heads both use the segmentation loss. The presence loss uses binary cross-entropy on examples with text retained. The reliability head uses binary cross-entropy with continuous target <var>y<sub>err</sub></var>, the squared difference between the detached prediction and reference mask <var>y<sub>j</sub></var>.</p>
+          <p>The main and auxiliary heads both use the segmentation loss. The presence loss uses binary cross-entropy on examples with text retained, with the label derived from the full-image reference mask. The reliability head uses binary cross-entropy with continuous target <var>y<sub>err</sub></var>, the squared difference between the detached prediction and patch reference mask <var>y<sub>j</sub></var>.</p>
           <p class="section-link"><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/method.md#plug-in-equations">Equation notes and implementation references</a></p>
         </details>
         <details class="notation" id="decision-equations">
@@ -452,17 +453,24 @@
             <div class="equation-line"><math display="block"><mrow><msub><mi>H</mi><mi mathvariant="normal">cal</mi></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mi>a</mi><mi mathvariant="normal">logit</mi><mo>(</mo><mi>H</mi><mo>)</mo><mo>+</mo><mi>b</mi><mo>)</mo></mrow></math></div>
             <div class="equation-line"><math display="block"><mrow><msub><mi>H</mi><mi mathvariant="normal">loc</mi></msub><mo>=</mo><msub><mi>H</mi><mi mathvariant="normal">cal</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>+</mo><mi>α</mi><mi>Z</mi><mo>)</mo></mrow></math></div>
           </div>
-          <p>The decision layer can calibrate the ensemble relevance map <var>H</var> with source-fitted parameters <var>a</var> and <var>b</var>. The location prior <var>Z</var> comes from the prompt and has strength <var>α</var>. It acts on the calibrated map or on <var>H</var> directly when calibration is skipped. Both operations precede thresholding when enabled. Here <var>σ</var> is the sigmoid.</p>
+          <p>The decision layer can calibrate the ensemble relevance map <var>H</var> with parameters <var>a</var> and <var>b</var> fitted per source dataset. The zone map <var>Z</var> uses Gaussian weights around regions named in the original benchmark sentence, with strength <var>α</var> selected per source. It acts on the calibrated map or on <var>H</var> directly when calibration is skipped. Both operations precede thresholding when enabled. Here <var>σ</var> is the sigmoid.</p>
           <h3>Dice similarity coefficient</h3>
           <div class="equation">
-            <div class="equation-line"><math display="block"><mrow><mi mathvariant="normal">Dice</mi><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mo>|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>|</mo></mrow><mrow><mo>|</mo><mi>A</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>B</mi><mo>|</mo></mrow></mfrac></mrow></math></div>
+            <div class="equation-line">
+              <math display="block"><mrow><mi mathvariant="normal">Dice</mi><mo>(</mo><mi>G</mi><mo>,</mo><mi>M</mi><mo>)</mo><mo>=</mo><mo stretchy="true">{</mo>
+                <mtable columnalign="left" columnspacing="0.3em">
+                  <mtr><mtd><mn>1</mn></mtd><mtd><mrow><mi>G</mi><mo>=</mo><mi>M</mi><mo>=</mo><mi>∅</mi></mrow></mtd></mtr>
+                  <mtr><mtd><mn>0</mn></mtd><mtd><mrow><mi>G</mi><mo>=</mo><mi>∅</mi><mo>,</mo><mi>M</mi><mo>≠</mo><mi>∅</mi></mrow></mtd></mtr>
+                  <mtr><mtd><mfrac><mrow><mn>2</mn><mo>|</mo><mi>G</mi><mo>∩</mo><mi>M</mi><mo>|</mo></mrow><mrow><mo>|</mo><mi>G</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>M</mi><mo>|</mo></mrow></mfrac></mtd><mtd><mtext>otherwise</mtext></mtd></mtr>
+                </mtable></mrow></math>
+            </div>
           </div>
-          <p><var>A</var> is the predicted mask and <var>B</var> is its reference. The evaluator resizes the prediction to the reference size by nearest neighbour and rounds each image’s Dice to four decimals. The ratio applies when at least one mask contains foreground. A pair of empty masks scores 1.</p>
+          <p><var>G</var> is the reference mask and <var>M</var> is the prediction. The evaluator resizes the prediction to the reference size by nearest neighbour and rounds each image’s Dice to four decimals. Two empty masks score 1. If exactly one mask is empty, the score is 0.</p>
           <p class="section-link"><a href="https://github.com/REFORM-segment/REFORM/blob/main/docs/evaluation-and-statistics.md">Evaluation rules and statistical comparisons</a></p>
         </details>
         <details class="notation" id="decision-settings">
           <summary>Decision settings by model</summary>
-          <p>Calibration and location strength are listed in the order BUSI, Kvasir, BTMRI and ISIC. Every model uses the presence gate and expected-Dice threshold. The last column gives mean source-validation Dice for the full pipeline.</p>
+          <p>Calibration and location strength are listed in the order BUSI, Kvasir, BTMRI and ISIC. Every model uses the presence gate and expected-Dice threshold. The last column gives the full pipeline’s source-validation Dice, weighting the four sources equally.</p>
           <div class="table-region" role="region" aria-label="Decision settings by model" tabindex="0">
             <table class="data-table compact-table">
               <caption>Table 3. Final decision settings selected on source validation data</caption>
@@ -509,7 +517,7 @@
                 <tr><th scope="row"><var>s</var>, <var>h̄<sub>s</sub></var></th><td>Superpixel and the mean of <var>h</var> in that superpixel</td></tr>
                 <tr><th scope="row"><var>a</var>, <var>b</var></th><td>Platt calibration parameters</td></tr>
                 <tr><th scope="row"><var>α</var>, <var>Z</var></th><td>Location-prior strength and zone map</td></tr>
-                <tr><th scope="row"><var>q<sub>1</sub> ≥ q<sub>2</sub> ≥ …</var>, <var>k</var></th><td>Map probabilities in decreasing order and candidate cutoff rank for expected Dice</td></tr>
+                <tr><th scope="row"><var>q<sub>1</sub> ≥ q<sub>2</sub> ≥ …</var>, <var>k</var></th><td>Map probabilities in decreasing order and candidate mask size, expressed as a cutoff rank in the released search</td></tr>
                 <tr><th scope="row"><var>N</var></th><td>Number of findings named in the sentence</td></tr>
                 <tr><th scope="row"><var>G</var>, <var>M</var></th><td>Reference and predicted masks</td></tr>
               </tbody>
@@ -600,24 +608,24 @@
       </div>
       <div class="figure-grid">
         <figure>
-          <a href="assets/figures/figure-04-training-curves.webp" aria-label="Open Figure 4 at full size"><img src="assets/figures/figure-04-training-curves.webp" width="1777" height="1743" alt="Sixteen source-validation proxy-Dice curves by encoder and source, comparing final runs with an alternative encoder-input setting." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
-          <figcaption><strong>Figure 4. Source-validation curves.</strong> Validation proxy Dice across epochs for each VLM and source dataset, including the encoder input-size comparison.</figcaption>
+          <a href="assets/figures/figure-04-training-curves.webp" aria-label="Open Figure 4 at full size"><img src="assets/figures/figure-04-training-curves.webp" width="1777" height="1743" alt="Sixteen panels compare source-validation proxy Dice at two encoder input sizes across four encoders and four source datasets." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
+          <figcaption><strong>Figure 4. Source-validation curves.</strong> The curves show single-view proxy Dice over training epochs at two encoder input sizes. Checkpoint selection uses this proxy. The input size was selected using validation Dice from the full fused pipeline.</figcaption>
         </figure>
         <figure>
           <a href="assets/figures/figure-06-plugin-capacity.webp" aria-label="Open Figure 6 at full size"><img src="assets/figures/figure-06-plugin-capacity.webp" width="1777" height="1767" alt="Sixteen panels compare validation proxy Dice over training for standard and larger plug-ins on four encoders and four source sets." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
-          <figcaption><strong>Figure 6. Plug-in capacity.</strong> Source-validation proxy Dice for standard and larger plug-ins. The larger configuration changes the fusion width, attention heads and decoder width.</figcaption>
+          <figcaption><strong>Figure 6. Plug-in capacity.</strong> The larger plug-ins change the fusion width, attention head count, decoder and pixel stem. They improve more quickly in early epochs and reach similar validation proxy Dice by the end of training.</figcaption>
         </figure>
         <figure>
           <a href="assets/figures/figure-05-training-ablations.webp" aria-label="Open Figure 5 at full size"><img src="assets/figures/figure-05-training-ablations.webp" width="1779" height="970" alt="Validation proxy Dice and training loss for the full Open-PMC-CLIP plug-in and three variants on four sources." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
-          <figcaption><strong>Figure 5. Open-PMC-CLIP training ablations.</strong> Full model, no modality-specific augmentation, no clue dropout and native encoder input size.</figcaption>
+          <figcaption><strong>Figure 5. Open-PMC-CLIP training ablations.</strong> The full model is compared with variants without modality-specific augmentation, without clue dropout, and at the native encoder input size. Removing modality-specific augmentation barely changes the source-validation curves and reduces mean Dice on the targets by 2.52 points.</figcaption>
         </figure>
         <figure>
           <a href="assets/figures/figure-07-training-time.webp" aria-label="Open Figure 7 at full size"><img src="assets/figures/figure-07-training-time.webp" width="1771" height="837" alt="Training time in minutes for plug-ins by encoder and source, with points for 88 training runs." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
-          <figcaption><strong>Figure 7. Plug-in training time.</strong> Measurements for 88 training runs on RTX 4090 or RTX PRO 4500 GPUs.</figcaption>
+          <figcaption><strong>Figure 7. Plug-in training time.</strong> The 88 runs on RTX 4090 or RTX PRO 4500 GPUs totalled about 440 GPU-minutes. Black bars mark median run times by configuration.</figcaption>
         </figure>
         <figure class="figure-wide">
           <a href="assets/figures/figure-09-development.webp" aria-label="Open Figure 9 at full size"><img src="assets/figures/figure-09-development.webp" width="1774" height="735" alt="Benchmark Dice for successive Open-PMC-CLIP development configurations and the final four-VLM ensemble." loading="lazy"><span class="figure-open" aria-hidden="true">Open full size</span></a>
-          <figcaption><strong>Figure 9. Development path.</strong> A sequence of Open-PMC-CLIP configurations, ending with the four-model ensemble. The increments depend on the order of changes. Earlier test results informed some subsequent choices.</figcaption>
+          <figcaption><strong>Figure 9. Development path.</strong> A sequence of Open-PMC-CLIP configurations, followed by the four-model ensemble. Solid and dashed lines give the 14-set and 10-target means. Dotted lines show published MedCLIPSeg scores. Earlier results on the reused test sets informed some choices, and the gains depend on the order of changes.</figcaption>
         </figure>
       </div>
     </section>
